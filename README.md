@@ -14,7 +14,8 @@ a fixed-size rollout state instead of a growing Transformer KV cache?
 > This is an experimental research codebase, not an official LeWM or RWKV
 > release. The current CUDA adapter trains with RWKV-v7 sequence kernels, but
 > MPC evaluation still re-runs the latest three-token context at each predicted
-> step. A true stateful O(1)-memory rollout kernel remains future work.
+> step. A [separate PushT experiment](docs/pusht-sadl-intact/README.md)
+> evaluates continuous RWKV state with SADL and an INTACT action head.
 
 ## Project goals
 
@@ -262,6 +263,27 @@ bash eval_tworoom.sh outputs/tworoom_stage2_ds/epoch_8
 
 ## Results
 
+### SADL + INTACT on PushT · interim results
+
+[Four-model report, curves and CSV files](docs/pusht-sadl-intact/README.md) ·
+**702 updates per model, one training seed.**
+
+At epoch 6 of 10, full-episode RWKV-v7 (I-RSF) reduced one-block MSE by
+19.5% relative to predicting no change. Shuffling the last action
+block raised its MSE by 22.2%. Both measurements use BatchNorm
+statistics estimated on training data. Carrying state through a full
+episode lowered MSE by 1.12% compared with evaluating the same
+weights on a three-block window.
+
+The Transformer beat persistence with its running BN statistics (MSE ratio
+0.825) and fell behind after calibration (1.732). The choice of BN statistics
+matters when comparing backbones.
+
+The experiment also measures encoder diversity and tests the INTACT action
+head in direct closed-loop control. CEM evaluation is pending. The report
+outlines a hybrid of recurrent state and local attention as a proposed
+follow-up. The v22 results below use a separate training and planning protocol.
+
 ### Comparison with official LeWM
 
 The official reference values come from the
@@ -360,11 +382,11 @@ train_deepspeed.py              Four-GPU DeepSpeed trainer
 
 ## Known limitations
 
-- PushT has one RWKV-LeWM training run; independent training-seed statistics
+- The PushT v22 comparison uses one training run. Independent seed statistics
   comparable to LeWM's three-seed result are still needed.
 - The TwoRoom five-seed number varies evaluation randomness for one checkpoint,
   not training randomness.
-- The CUDA backend currently exposes sequence-oriented kernels. MPC keeps a
+- The published v22 CUDA backend uses sequence kernels. Its MPC keeps a
   three-token sliding context instead of using a true one-step recurrent kernel.
 - Only TwoRoom and PushT have completed result tables.
 - No pretrained weights or datasets are distributed in this repository.
