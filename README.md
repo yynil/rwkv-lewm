@@ -266,17 +266,17 @@ bash eval_tworoom.sh outputs/tworoom_stage2_ds/epoch_8
 ### SADL + INTACT on PushT · interim results
 
 [Four-model report, curves and CSV files](docs/pusht-sadl-intact/README.md) ·
-**585 updates per model, one training seed.**
+**702 updates per model, one training seed.**
 
-At epoch 5 of 10, full-episode RWKV-v7 (I-RSF) reduced one-block MSE by
-15.4% relative to predicting no change. Shuffling the last action
-block raised its MSE by 19.1%. Both measurements use BatchNorm
+At epoch 6 of 10, full-episode RWKV-v7 (I-RSF) reduced one-block MSE by
+19.5% relative to predicting no change. Shuffling the last action
+block raised its MSE by 22.2%. Both measurements use BatchNorm
 statistics estimated on training data. Carrying state through a full
-episode lowered MSE by 0.73% compared with evaluating the same
+episode lowered MSE by 1.12% compared with evaluating the same
 weights on a three-block window.
 
 The Transformer beat persistence with its running BN statistics (MSE ratio
-0.891) and fell behind after calibration (1.730). The choice of BN statistics
+0.825) and fell behind after calibration (1.732). The choice of BN statistics
 matters when comparing backbones.
 
 The experiment also measures encoder diversity and tests the INTACT action

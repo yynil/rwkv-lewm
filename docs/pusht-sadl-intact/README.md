@@ -1,16 +1,16 @@
-# PushT at the midpoint · SADL + INTACT
+# PushT interim results · SADL + INTACT
 
-**Epoch 5/10 · 585/1,170 updates per model · one training seed (3072)**
+**Epoch 6/10 · 702/1,170 updates per model · one training seed (3072)**
 
-At epoch 5 of 10, full-episode RWKV-v7 (I-RSF) reduced one-block MSE by
-15.4% relative to predicting no change. Shuffling the last action
-block raised its MSE by 19.1%. Both measurements use BatchNorm
+At epoch 6 of 10, full-episode RWKV-v7 (I-RSF) reduced one-block MSE by
+19.5% relative to predicting no change. Shuffling the last action
+block raised its MSE by 22.2%. Both measurements use BatchNorm
 statistics estimated on training data. Carrying state through a full
-episode lowered MSE by 0.73% compared with evaluating the same
+episode lowered MSE by 1.12% compared with evaluating the same
 weights on a three-block window.
 
 The Transformer beat persistence with its running BN statistics (MSE ratio
-0.891) and fell behind after calibration (1.730). The choice of BN statistics
+0.825) and fell behind after calibration (1.732). The choice of BN statistics
 matters when comparing backbones.
 
 Why combine these objectives? SIGReg acts on projected latents (Z). A useful
@@ -36,10 +36,10 @@ same BN setting. The persistence, shuffled and Direct columns use calibrated BN.
 
 | Model | Raw MSE | Raw ratio | Cal. MSE | Persistence | Cal. ratio | Shuffled MSE | Direct hits |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| I-TS | 0.0562 | 0.891 | 0.1461 | 0.0844 | 1.730 | 0.1520 | 8/111 |
-| I-RS | 0.0631 | 0.856 | 0.0750 | 0.0907 | 0.827 | 0.0894 | 10/111 |
-| I-RSF | 0.0629 | 0.899 | 0.0743 | 0.0878 | 0.846 | 0.0885 | 11/111 |
-| I-RS8 | 0.0615 | 0.895 | 0.0718 | 0.0853 | 0.842 | 0.0867 | 10/111 |
+| I-TS | 0.0670 | 0.825 | 0.1390 | 0.0803 | 1.732 | 0.1452 | 10/111 |
+| I-RS | 0.0694 | 0.804 | 0.0681 | 0.0875 | 0.779 | 0.0854 | 10/111 |
+| I-RSF | 0.0906 | 0.850 | 0.0758 | 0.0942 | 0.805 | 0.0926 | 10/111 |
+| I-RS8 | 0.0891 | 0.845 | 0.0723 | 0.0910 | 0.794 | 0.0910 | 13/111 |
 
 Persistence copies the current latent. A ratio (MSE / persistence) below 1 beats that baseline.
 Absolute latent errors depend on the scale of each learned representation.
@@ -56,9 +56,13 @@ Negative changes favor continuous evaluation.
 
 | Model | Sliding MSE | Continuous MSE | Change vs sliding |
 | --- | ---: | ---: | ---: |
-| I-RS | 0.07502 | 0.07954 | +6.02% |
-| I-RSF | 0.07483 | 0.07428 | -0.73% |
-| I-RS8 | 0.07183 | 0.07182 | -0.01% |
+| I-RS | 0.06813 | 0.07407 | +8.72% |
+| I-RSF | 0.07668 | 0.07582 | -1.12% |
+| I-RS8 | 0.07271 | 0.07231 | -0.56% |
+
+For I-RSF, the 1.12% reduction in latent MSE did not carry over to the
+block position readout. Its error rose from 38.31 to 38.76 pixels when
+switching from sliding to continuous evaluation.
 
 ### How often does the action head reach the goal?
 
@@ -72,9 +76,9 @@ block angle error under 20°. These cases and this controller differ from the
 
 | Paired Direct contrast | Difference (percentage points) | 95% interval |
 | --- | ---: | ---: |
-| I-RS − I-TS | +1.8 | [-2.7, +6.3] |
-| I-RSF − I-RS | +0.9 | [-5.4, +7.2] |
-| I-RS8 − I-RSF | -0.9 | [-7.2, +5.4] |
+| I-RS − I-TS | 0.0 | [-7.2, +6.3] |
+| I-RSF − I-RS | 0.0 | [-4.5, +4.5] |
+| I-RS8 − I-RSF | +2.7 | [-1.8, +7.2] |
 
 All three intervals include zero. These cases do not resolve a difference
 in Direct success between the paired models.
@@ -92,10 +96,10 @@ eigenvalues. A higher rank alone does not establish better control.
 
 | Model | H energy | H rank | Z energy | Z rank | Block error (px) | Angle error |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| I-TS | 134.41 | 9.31 | 122.33 | 7.01 | 49.7 | 47.2° |
-| I-RS | 135.88 | 9.01 | 120.73 | 7.08 | 43.0 | 43.6° |
-| I-RSF | 136.36 | 8.89 | 122.68 | 7.17 | 44.3 | 44.8° |
-| I-RS8 | 139.50 | 8.50 | 120.72 | 7.12 | 41.7 | 44.3° |
+| I-TS | 159.81 | 10.37 | 123.91 | 7.58 | 48.8 | 46.1° |
+| I-RS | 157.40 | 10.00 | 127.21 | 7.68 | 38.0 | 43.9° |
+| I-RSF | 171.92 | 10.98 | 125.98 | 8.22 | 38.8 | 44.2° |
+| I-RS8 | 171.56 | 10.93 | 125.09 | 8.14 | 39.3 | 44.1° |
 
 Physical errors come from a ridge readout fitted on training latents and
 applied to the predicted next Z. They measure one-block prediction with that
@@ -105,19 +109,19 @@ readout. Multi-block open-loop errors are still pending.
 
 | Model | Mean loss | Train MSE | Median gradient | P95 gradient | Clipped updates |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| I-TS | 0.1578 | 0.0718 | 2.06 | 3.89 | 117/117 |
-| I-RS | 0.1693 | 0.0749 | 2.72 | 4.54 | 117/117 |
-| I-RSF | 0.1653 | 0.0734 | 2.56 | 4.10 | 117/117 |
-| I-RS8 | 0.1662 | 0.0719 | 2.60 | 4.18 | 117/117 |
+| I-TS | 0.1283 | 0.0612 | 2.05 | 3.24 | 117/117 |
+| I-RS | 0.1381 | 0.0633 | 2.30 | 3.42 | 117/117 |
+| I-RSF | 0.1345 | 0.0627 | 2.25 | 3.46 | 117/117 |
+| I-RS8 | 0.1371 | 0.0622 | 2.26 | 3.68 | 117/117 |
 
-The table summarizes epoch 5, with equal weight per optimizer update and
+The table summarizes epoch 6, with equal weight per optimizer update and
 gradient norms recorded before clipping at 1. The full BPTT run recorded a
-nonzero state gradient across segment boundaries in 584/585 updates.
+nonzero state gradient across segment boundaries in 701/702 updates.
 The truncated run recorded zero throughout. Both carry forward state through
 the entire episode.
 
-After the handoff at update 488, the next 97 batches averaged 15.89 seconds
-per batch for all four models together (196.2 unique transitions per second).
+After the handoff at update 488, the next 214 batches averaged 16.50 seconds
+per batch for all four models together (188.9 unique transitions per second).
 Peak PyTorch memory allocated during those updates was 3.54 GiB. These
 timings exclude validation and checkpoint writes.
 
