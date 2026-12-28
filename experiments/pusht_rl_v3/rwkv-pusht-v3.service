@@ -1,0 +1,17 @@
+[Unit]
+Description=PushT V3 paired SFT and direct Flow policy optimization
+ConditionPathExists=!%h/projects/pusht-hybrid-rl-v3/runs/complete.json
+StartLimitIntervalSec=7200
+StartLimitBurst=4
+[Service]
+WorkingDirectory=%h/projects/pusht-hybrid-rl-v3
+Environment=CUDA_VISIBLE_DEVICES= RL_HOME=%h/projects/pusht-hybrid-rl-v3 LEWM_ROOT=%h/projects/rwkv-lewm
+ExecStart=/bin/bash -ec 'exec bash code/launch.sh code/dispatch.py >> logs/service.log 2>&1'
+Nice=5
+CPUQuota=500%
+IOWeight=10
+Restart=on-failure
+RestartSec=100
+RestartPreventExitStatus=42
+[Install]
+WantedBy=default.target

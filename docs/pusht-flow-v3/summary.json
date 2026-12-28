@@ -1,0 +1,198 @@
+{
+  "stage": "waiting for cap16 release",
+  "cuda_verified": false,
+  "sft_done": 0,
+  "rl_done": 0,
+  "interactions": 0,
+  "selected": [],
+  "runs": [
+    {
+      "arm": "A",
+      "seed": 1000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "A",
+      "seed": 2000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "A",
+      "seed": 3000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "A",
+      "seed": 4000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "B",
+      "seed": 1000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "B",
+      "seed": 2000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "B",
+      "seed": 3000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "B",
+      "seed": 4000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "C",
+      "seed": 1000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "C",
+      "seed": 2000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "C",
+      "seed": 3000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "C",
+      "seed": 4000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "D",
+      "seed": 1000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "D",
+      "seed": 2000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "D",
+      "seed": 3000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "D",
+      "seed": 4000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "E",
+      "seed": 1000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "E",
+      "seed": 2000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "E",
+      "seed": 3000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "E",
+      "seed": 4000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "F",
+      "seed": 1000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "F",
+      "seed": 2000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "F",
+      "seed": 3000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    },
+    {
+      "arm": "F",
+      "seed": 4000,
+      "sft": [],
+      "rl": [],
+      "dev32": []
+    }
+  ],
+  "groups": {
+    "A": {
+      "trainable": 1277056
+    },
+    "B": {
+      "trainable": 1440179
+    },
+    "C": {
+      "trainable": 8242483
+    },
+    "D": {
+      "trainable": 25973491
+    },
+    "E": {
+      "trainable": 9328563
+    },
+    "F": {
+      "trainable": 27059571
+    }
+  }
+}
