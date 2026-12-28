@@ -2,8 +2,8 @@
   {
     "seed": 1000,
     "sft_step": 20000,
-    "updates": 48,
-    "interactions": 435917,
+    "updates": 96,
+    "interactions": 869367,
     "dev": {
       "dev-16": {
         "n": 32,
@@ -25,6 +25,27 @@
         "rate": 0.25,
         "steps": 8552,
         "mean_coverage": 0.8776185303448111
+      },
+      "dev-64": {
+        "n": 32,
+        "hits": 6,
+        "rate": 0.1875,
+        "steps": 9040,
+        "mean_coverage": 0.8191136582260311
+      },
+      "dev-80": {
+        "n": 32,
+        "hits": 5,
+        "rate": 0.15625,
+        "steps": 8897,
+        "mean_coverage": 0.8256917945648911
+      },
+      "dev-96": {
+        "n": 32,
+        "hits": 8,
+        "rate": 0.25,
+        "steps": 8721,
+        "mean_coverage": 0.7957529581456664
       }
     },
     "sft": {
@@ -33,6 +54,13 @@
       "rate": 0.07,
       "steps": 29384,
       "mean_coverage": 0.6884432282021032
+    },
+    "rl": {
+      "n": 100,
+      "hits": 20,
+      "rate": 0.2,
+      "steps": 27793,
+      "mean_coverage": 0.7751007414107457
     }
   }
 ]

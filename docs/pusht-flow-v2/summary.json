@@ -1,0 +1,79 @@
+[
+  {
+    "seed": 1000,
+    "sft_step": 20000,
+    "updates": 96,
+    "interactions": 869312,
+    "dev": {
+      "dev-16": {
+        "n": 32,
+        "hits": 5,
+        "rate": 0.15625,
+        "steps": 8994,
+        "mean_coverage": 0.7851475380088753
+      },
+      "dev-32": {
+        "n": 32,
+        "hits": 7,
+        "rate": 0.21875,
+        "steps": 8669,
+        "mean_coverage": 0.745761799209315
+      },
+      "dev-48": {
+        "n": 32,
+        "hits": 7,
+        "rate": 0.21875,
+        "steps": 8533,
+        "mean_coverage": 0.7682026630149666
+      },
+      "dev-64": {
+        "n": 32,
+        "hits": 7,
+        "rate": 0.21875,
+        "steps": 8865,
+        "mean_coverage": 0.7803000904772629
+      },
+      "dev-80": {
+        "n": 32,
+        "hits": 4,
+        "rate": 0.125,
+        "steps": 9107,
+        "mean_coverage": 0.7263732183754895
+      },
+      "dev-96": {
+        "n": 32,
+        "hits": 9,
+        "rate": 0.28125,
+        "steps": 8554,
+        "mean_coverage": 0.7941437712851622
+      }
+    },
+    "sft": {
+      "n": 100,
+      "hits": 14,
+      "rate": 0.14,
+      "steps": 28730,
+      "mean_coverage": 0.7776234466646489
+    },
+    "rl": {
+      "n": 100,
+      "hits": 10,
+      "rate": 0.1,
+      "steps": 29067,
+      "mean_coverage": 0.768051284261304
+    }
+  },
+  {
+    "seed": 2000,
+    "sft_step": 20000,
+    "updates": 0,
+    "interactions": 0,
+    "sft": {
+      "n": 100,
+      "hits": 20,
+      "rate": 0.2,
+      "steps": 28053,
+      "mean_coverage": 0.751682254357615
+    }
+  }
+]

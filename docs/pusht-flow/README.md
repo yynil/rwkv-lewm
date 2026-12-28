@@ -8,6 +8,6 @@ The published vision-adapted SmolVLA mean is 68% on this task. This run uses a p
 
 | Seed | SFT steps | SFT hits | PPO updates | RL interactions | PPO hits | SFT / PPO mean peak coverage |
 |---|---:|---:|---:|---:|---:|---:|
-| 1000 | 20000 | 7 | 48 | 435917 | — | 0.688 / — |
+| 1000 | 20000 | 7 | 96 | 869367 | 20 | 0.688 / 0.775 |
 
 ![Learning curves and fixed test outcomes](curves.png)
