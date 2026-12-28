@@ -8,33 +8,33 @@ Eight-layer Hybrid 3∶1, SADL 0.01, full BPTT. A trains only the world model. B
 
 ### Hybrid A/B/C
 
-**Validation in progress** · 234/1,170 paired updates · 2/10 training epochs · 1/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 09:38 UTC+8.
+**Validation in progress** · 351/1,170 paired updates · 3/10 training epochs · 2/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 10:09 UTC+8.
 
-Epoch 2 validation has 4/6 full passes. The paired comparison is released after both BN settings finish for every arm.
+Epoch 3 validation has 2/6 full passes. The paired comparison is released after both BN settings finish for every arm.
 
-| Epoch 1 Direct | Successes out of 111 |
+| Epoch 2 Direct | Successes out of 111 |
 | --- | --- |
 | B | 1 |
-| C | 0 |
+| C | 2 |
 
 Last 100 committed updates. The clip column measures the fraction of pre-clip norms above 1.
 
 | Arm | World loss | Prediction MSE | Action loss | Clip | Seconds/batch | Peak MiB |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 0.34732 | 0.15019 | 0.00000 | 100.0% | 2.93 | 3642 |
-| B | 0.35360 | 0.15360 | 0.01705 | 100.0% | 4.36 | 3767 |
-| C | 0.34732 | 0.15019 | 0.06832 | 100.0% | 4.27 | 3704 |
+| A | 0.24766 | 0.10637 | 0.00000 | 100.0% | 2.94 | 3692 |
+| B | 0.26094 | 0.11230 | -0.00245 | 100.0% | 4.32 | 3782 |
+| C | 0.24766 | 0.10637 | 0.06155 | 100.0% | 4.24 | 3732 |
 
-Validation at epoch 1 on 396,021 windows. Raw and calibrated BN use identical weights. Calibration uses 8,192 train-only windows.
+Validation at epoch 2 on 396,021 windows. Raw and calibrated BN use identical weights. Calibration uses 8,192 train-only windows.
 
 | Arm | BN | Carry MSE | Persistence | Wrong action | Sliding MSE | H rank | Z rank |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | raw | 1.89568 | 0.22666 | 1.89566 | 1.89532 | 8.38 | 7.92 |
-| A | cal | 0.18433 | 0.20719 | 0.18439 | 0.18439 | 8.38 | 8.62 |
-| B | raw | 1.0375 | 0.33245 | 1.03764 | 1.03741 | 7.34 | 7.78 |
-| B | cal | 0.1829 | 0.20545 | 0.18372 | 0.1829 | 7.34 | 8.32 |
-| C | raw | 1.89568 | 0.22666 | 1.89566 | 1.89532 | 8.38 | 7.92 |
-| C | cal | 0.18433 | 0.20719 | 0.18439 | 0.18439 | 8.38 | 8.62 |
+| A | raw | 0.15155 | 0.14168 | 0.15302 | 0.15056 | 10.13 | 6.95 |
+| A | cal | 0.13671 | 0.15023 | 0.13837 | 0.13671 | 10.13 | 7.32 |
+| B | raw | 0.2078 | 0.20256 | 0.21108 | 0.20773 | 9.48 | 7.55 |
+| B | cal | 0.13858 | 0.15043 | 0.14244 | 0.13869 | 9.48 | 7.48 |
+| C | raw | 0.15155 | 0.14168 | 0.15302 | 0.15056 | 10.13 | 6.95 |
+| C | cal | 0.13671 | 0.15023 | 0.13837 | 0.13671 | 10.13 | 7.32 |
 
 ![Hybrid A/B/C training and validation](ablation.png)
 
