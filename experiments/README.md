@@ -15,6 +15,7 @@ These scripts use the repository's RWKV-v7 backend and a separate fused CUDA rec
 | `ablation` | No actor training, joint training, and actor-only action gradients |
 | `length` | 8-step and 16-step resets, continuous simulator bank and extrapolation |
 | [`parallel`](parallel/README.md) | Optional paired evaluation shards and parallel cap16 updates |
+| [`robot`](robot/README.md) | [Meta-World results](../docs/metaworld/README.md) and LeRobot simulation tests |
 
 ## Environment
 

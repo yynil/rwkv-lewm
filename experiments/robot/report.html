@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>机械臂控制实验 · RWKV-LeWM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c141e;color:#f4f7fa;font:16px/1.6 system-ui,'Noto Sans CJK SC',sans-serif}main{max-width:1160px;margin:0 auto;padding:26px 26px 60px}h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,36px);margin:6px 0}h2{font-size:19px}small,p{color:#acbdcb}.green,header{color:#50e5ba}header{font:700 13px system-ui;letter-spacing:1.8px}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row{justify-content:space-between}nav{margin:20px 0 6px}button{cursor:pointer;font:inherit;font-size:14px;padding:8px 18px;border-radius:8px;background:#1b2c3b;color:inherit;border:1px solid #293a4c}button[aria-pressed=true]{color:#0c141e;background:#50e5ba;font-weight:bold}button:hover{border-color:#50e5ba}video{background:#0c141e;width:100%;aspect-ratio:16/9;display:block;max-height:66vh}article{margin:18px 0 0;padding:19px;background:#142332;border:1px solid #23374a;border-radius:14px}b{color:#50e5ba}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.cards div{padding:12px;border-radius:10px;background:#203445}.cards strong{display:block;font-size:23px;font-weight:600}.panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}svg{display:block;width:100%;font:12px system-ui;overflow:visible}details{padding-top:16px}summary{cursor:pointer;font-weight:600}.images{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}figure{margin:6px 0}figure img{width:100%;border-radius:9px}figcaption{font-size:14px;color:#acbdcb}button:focus-visible{outline:3px solid #74b9ff}@media(max-width:680px){main{padding:16px 12px}.cards,.images{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}article{padding:12px}button{padding:6px 10px}p{font-size:14px}}
+</style></head>
+<body><main>
+<header>RWKV-LeWM &nbsp; / &nbsp; ROBOTICS &nbsp; • &nbsp; 01</header>
+<h1>机械臂学会了什么？</h1>
+<p>Meta-World · 以相同起点对比未训练动作头、训练 48 轮后的动作头和脚本专家。切换到相机测试，可查看去掉物体坐标后的表现。</p>
+<nav id="tabs" aria-label="选择任务"></nav>
+<video id="movie" controls muted playsinline preload="auto"></video>
+<div class="row"><small>首个测试场景 · 种子 27000 · 每秒展示 24 步</small><div id="speed" class="row"></div></div>
+<article><div class="row"><h2 id="title"></h2><small id="mode"></small></div><div id="metrics" class="cards"></div><p id="description"></p>
+<div class="panels" id="charts"><section><h3>训练动作 MSE · 对数刻度</h3><div id="mse"></div></section><section><h3>闭环成功数 · 每个检查点 20 次</h3><div id="wins"></div></section></div></article>
+<article><h2>怎样看这些结果</h2>
+<p>冻结 PushT 的八层 Hybrid 动力学核心，按任务各用 64 条专家示范训练一个四维动作头，测试使用另外 20 个固定起点。状态组能读取手部、相关物体和目标的位置。重置组每步清空循环状态和局部注意力缓存，仍保留当前观测与上一步动作。相同成功数不能说明记忆没有作用。</p>
+<p>相机组用冻结的 PushT ViT 和核岭回归估计圆柱平面位置。控制仍使用手部状态、给定的目标和从训练数据估计的桌面高度。测试观察的是仿真控制，不能据此部署实体机械臂。</p>
+<details><summary>其他模拟器的画面检查</summary><p>每个环境执行 12 步简单动作。上图是初始画面，下图是动作后画面。RoboCerebra 复用 LIBERO-10 场景。未训练这些任务的策略。</p><div class="images" id="extras"></div></details></article>
+</main><script>
+const data=/*INLINE*/;
+const by=id=>document.getElementById(id), movie=by('movie');
+let speed=1;
+function buttons(parent,labels,choice,fn){let box=by(parent);labels.forEach((name,i)=>{let b=document.createElement('button');b.innerText=name;b.setAttribute('aria-pressed',i===choice);b.onclick=()=>{[...box.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));fn(i)};box.append(b)})}
+function plot(id,values,labels,log){
+ const arr=values.map(x=>log?Math.log10(x):x),lo=log?Math.floor(Math.min(...arr)):0,hi=log?0:20;
+ const x=i=>47+398*i/(arr.length-1),y=v=>148-(v-lo)/(hi-lo)*130,c=log?'#74b9ff':'#50e5ba';
+ let s='<svg viewBox="0 0 470 188" role="img">';
+ for(let v=lo;v<=hi;v+=log?1:5)s+='<path d="M47 '+y(v)+'H445" stroke="#33485b"/><text x="36" y="'+(y(v)+4)+'" fill="#b7c9d8" text-anchor="end">'+(log?'1e'+v:v)+'</text>';
+ s+='<polyline fill="none" stroke="'+c+'" stroke-width="2.6" points="'+arr.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+ arr.forEach((v,i)=>{if(log && i%8)return;s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="'+c+'"><title>'+values[i].toPrecision(4)+'</title></circle><text x="'+x(i)+'" y="172" text-anchor="middle" fill="#b7c9d8">'+labels[i]+'</text>';if(!log)s+='<text x="'+x(i)+'" y="'+(y(v)-9)+'" text-anchor="middle" fill="#f4f7fa">'+v+'</text>'});by(id).innerHTML=s+'</svg>';
+}
+function show(i,play=true){
+ let vis=i===4,t=data.tasks[vis?1:i],s=t.scores,v=data.camera;
+ movie.src=vis?data.vision:t.video;movie.playbackRate=speed;if(play)movie.play().catch(()=>{});
+ by('title').innerText=vis?'推动圆柱 · 用相机替代物体坐标':t.name+' · '+t.id;
+ by('mode').innerText='单回合上限 '+t.steps+' 步';
+ let cards=vis?[['相机成功数',v.wins+' / '+v.n],['精确坐标',s[48]+' / 20'],['首帧平均误差',v.mean_initial_mm.toFixed(1)+' mm'],['全程平均误差',v.mean_episode_mm.toFixed(1)+' mm']]:[['未训练头',s[0]+' / 20'],['第 48 轮',s[48]+' / 20'],['每步重置',s.reset+' / 20'],['脚本专家',s.expert+' / 20']];
+ by('metrics').innerHTML=cards.map(x=>'<div><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');
+ by('description').innerText=vis?'中间画面使用实时相机估计圆柱位置，右侧是直接获得坐标的同一控制头。全程误差先按每回合求均值，再对回合求平均。':'横轴为动作头训练轮次。训练误差与闭环成功率分别测量，成功数取相同的测试场景。';
+ by('charts').style.display=vis?'none':'grid';
+ plot('mse',t.curve,t.curve.map((_,i)=>i),true);
+ let ep=[0,1,4,12,24,48];plot('wins',ep.map(e=>s[e]),ep,false);
+}
+buttons('tabs',[...data.tasks.map(t=>t.name),'相机测试'],1,show);
+buttons('speed',['0.5×','1×','2×'],1,i=>{speed=[.5,1,2][i];movie.playbackRate=speed});
+by('extras').innerHTML=data.other.map(e=>'<figure><img loading="lazy" alt="'+e.env+'" src="'+e.img+'"><figcaption>'+e.env+' · '+e.action+' 维动作</figcaption></figure>').join('');
+show(1,false);
+</script></body></html>

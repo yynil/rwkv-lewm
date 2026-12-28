@@ -1,0 +1,11 @@
+.venv/
+.libero/
+.libero-config/
+browser/
+upstream/
+checkpoints/
+frames/
+results/
+outputs/
+logs/
+lerobot.tar.gz

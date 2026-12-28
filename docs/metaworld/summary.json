@@ -1,0 +1,144 @@
+{
+  "tasks": [
+    {
+      "task": "reach-v3",
+      "train_episodes": 64,
+      "test_episodes": 20,
+      "step_limit": 150,
+      "success": {
+        "0": 0,
+        "1": 20,
+        "4": 20,
+        "12": 20,
+        "24": 20,
+        "48": 20,
+        "reset": 20,
+        "expert": 20
+      },
+      "loss_start": 0.09734965115785599,
+      "loss_final": 3.0436949600698426e-05
+    },
+    {
+      "task": "push-v3",
+      "train_episodes": 64,
+      "test_episodes": 20,
+      "step_limit": 150,
+      "success": {
+        "0": 0,
+        "1": 8,
+        "4": 16,
+        "12": 18,
+        "24": 20,
+        "48": 20,
+        "reset": 20,
+        "expert": 20
+      },
+      "loss_start": 0.217515230178833,
+      "loss_final": 0.005275330971926451
+    },
+    {
+      "task": "pick-place-v3",
+      "train_episodes": 64,
+      "test_episodes": 20,
+      "step_limit": 150,
+      "success": {
+        "0": 0,
+        "1": 13,
+        "4": 20,
+        "12": 19,
+        "24": 20,
+        "48": 20,
+        "reset": 20,
+        "expert": 20
+      },
+      "loss_start": 0.33832257986068726,
+      "loss_final": 0.005482597276568413
+    },
+    {
+      "task": "stick-push-v3",
+      "train_episodes": 64,
+      "test_episodes": 20,
+      "step_limit": 200,
+      "success": {
+        "0": 0,
+        "1": 14,
+        "4": 20,
+        "12": 20,
+        "24": 20,
+        "48": 20,
+        "reset": 20,
+        "expert": 20
+      },
+      "loss_start": 0.3065014183521271,
+      "loss_final": 0.008003713563084602
+    }
+  ],
+  "vision": {
+    "n": 20,
+    "wins": 5,
+    "mean_initial_mm": 42.671875713286944,
+    "mean_episode_mm": 81.59361270703995
+  },
+  "environment_checks": [
+    {
+      "env": "AlohaTransferCube-v0",
+      "steps": 12,
+      "action": 14,
+      "image": [
+        480,
+        640,
+        3
+      ],
+      "mean_pixel_change": 1.292998046875,
+      "trained": false
+    },
+    {
+      "env": "AlohaInsertion-v0",
+      "steps": 12,
+      "action": 14,
+      "image": [
+        480,
+        640,
+        3
+      ],
+      "mean_pixel_change": 1.4929513888888888,
+      "trained": false
+    },
+    {
+      "env": "libero_spatial",
+      "steps": 12,
+      "action": 7,
+      "image": [
+        256,
+        512,
+        3
+      ],
+      "mean_pixel_change": 8.416463216145834,
+      "trained": false
+    },
+    {
+      "env": "libero_10",
+      "steps": 12,
+      "action": 7,
+      "image": [
+        256,
+        512,
+        3
+      ],
+      "mean_pixel_change": 6.265289306640625,
+      "trained": false
+    },
+    {
+      "env": "robocerebra",
+      "steps": 12,
+      "action": 7,
+      "image": [
+        256,
+        512,
+        3
+      ],
+      "mean_pixel_change": 6.265289306640625,
+      "trained": false
+    }
+  ]
+}
