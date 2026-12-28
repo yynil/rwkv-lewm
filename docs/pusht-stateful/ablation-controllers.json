@@ -1,0 +1,259 @@
+{
+  "n": 111,
+  "means": {
+    "direct/B-carry": {
+      "success": 0.11711711711711711,
+      "min_distance": 4.230094972120794,
+      "spearman": null,
+      "regret": null
+    },
+    "direct/C-carry": {
+      "success": 0.06306306306306306,
+      "min_distance": 5.011898754670885,
+      "spearman": null,
+      "regret": null
+    },
+    "cem/A-carry": {
+      "success": 0.018018018018018018,
+      "min_distance": 5.696543201805392,
+      "spearman": 0.4100056801669705,
+      "regret": 2.4376912436243545
+    },
+    "cem/B-carry": {
+      "success": 0.08108108108108109,
+      "min_distance": 5.626777102266048,
+      "spearman": 0.2445245832342606,
+      "regret": 2.7486858255205795
+    },
+    "cem/C-carry": {
+      "success": 0.018018018018018018,
+      "min_distance": 5.696543201805392,
+      "spearman": 0.4100056801669705,
+      "regret": 2.4376912436243545
+    },
+    "shifted_direct/B-carry": {
+      "success": 0.02702702702702703,
+      "min_distance": 6.105700336154393,
+      "spearman": null,
+      "regret": null
+    },
+    "shifted_direct/C-carry": {
+      "success": 0.036036036036036036,
+      "min_distance": 6.384101166409331,
+      "spearman": null,
+      "regret": null
+    }
+  },
+  "paired": {
+    "cem/C-carry minus cem/B-carry": {
+      "success": {
+        "families": 37,
+        "mean": -0.06306306306306306,
+        "ci95": [
+          -0.11711711711711711,
+          -0.00900900900900901
+        ]
+      },
+      "min_distance": {
+        "families": 37,
+        "mean": 0.06976609953934308,
+        "ci95": [
+          -0.38652794600838014,
+          0.512473411414825
+        ]
+      },
+      "spearman": {
+        "families": 37,
+        "mean": 0.16548109693270985,
+        "ci95": [
+          0.10194388853663046,
+          0.22659795976328223
+        ]
+      },
+      "regret": {
+        "families": 37,
+        "mean": -0.3109945818962241,
+        "ci95": [
+          -0.6999749011060695,
+          0.07619642208810082
+        ]
+      }
+    },
+    "cem/B-carry minus cem/A-carry": {
+      "success": {
+        "families": 37,
+        "mean": 0.06306306306306306,
+        "ci95": [
+          0.009009009009009009,
+          0.11711711711711713
+        ]
+      },
+      "min_distance": {
+        "families": 37,
+        "mean": -0.06976609953934308,
+        "ci95": [
+          -0.5209733718324909,
+          0.38767612064221385
+        ]
+      },
+      "spearman": {
+        "families": 37,
+        "mean": -0.16548109693270985,
+        "ci95": [
+          -0.22765646878550103,
+          -0.09865657446302607
+        ]
+      },
+      "regret": {
+        "families": 37,
+        "mean": 0.3109945818962241,
+        "ci95": [
+          -0.08442010707462995,
+          0.6892804289705838
+        ]
+      }
+    },
+    "cem/C-carry minus cem/A-carry": {
+      "success": {
+        "families": 37,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "min_distance": {
+        "families": 37,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "spearman": {
+        "families": 37,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "regret": {
+        "families": 37,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "direct/C-carry minus direct/B-carry": {
+      "success": {
+        "families": 37,
+        "mean": -0.05405405405405406,
+        "ci95": [
+          -0.11711711711711711,
+          0.009009009009009009
+        ]
+      },
+      "min_distance": {
+        "families": 37,
+        "mean": 0.7818037825500909,
+        "ci95": [
+          0.28430833901059804,
+          1.358024324139819
+        ]
+      }
+    },
+    "cem/B-carry minus direct/B-carry": {
+      "success": {
+        "families": 37,
+        "mean": -0.03603603603603603,
+        "ci95": [
+          -0.1081081081081081,
+          0.036036036036036036
+        ]
+      },
+      "min_distance": {
+        "families": 37,
+        "mean": 1.3966821301452548,
+        "ci95": [
+          0.8630388787488106,
+          1.9696390143144948
+        ]
+      }
+    },
+    "cem/C-carry minus direct/C-carry": {
+      "success": {
+        "families": 37,
+        "mean": -0.04504504504504504,
+        "ci95": [
+          -0.0990990990990991,
+          0.0
+        ]
+      },
+      "min_distance": {
+        "families": 37,
+        "mean": 0.684644447134507,
+        "ci95": [
+          0.22253527668744683,
+          1.125944747061954
+        ]
+      }
+    },
+    "shifted_direct/C-carry minus shifted_direct/B-carry": {
+      "success": {
+        "families": 37,
+        "mean": 0.00900900900900901,
+        "ci95": [
+          -0.04504504504504504,
+          0.08108108108108109
+        ]
+      },
+      "min_distance": {
+        "families": 37,
+        "mean": 0.2784008302549396,
+        "ci95": [
+          -0.45309434698428475,
+          1.0462107030864063
+        ]
+      }
+    },
+    "shifted_direct/B-carry minus direct/B-carry": {
+      "success": {
+        "families": 37,
+        "mean": -0.09009009009009009,
+        "ci95": [
+          -0.15315315315315314,
+          -0.036036036036036036
+        ]
+      },
+      "min_distance": {
+        "families": 37,
+        "mean": 1.8756053640335966,
+        "ci95": [
+          1.3319889223333823,
+          2.4067048403613516
+        ]
+      }
+    },
+    "shifted_direct/C-carry minus direct/C-carry": {
+      "success": {
+        "families": 37,
+        "mean": -0.02702702702702703,
+        "ci95": [
+          -0.06306306306306307,
+          0.009009009009009009
+        ]
+      },
+      "min_distance": {
+        "families": 37,
+        "mean": 1.3722024117384457,
+        "ci95": [
+          0.8749961187962604,
+          1.8788881072758992
+        ]
+      }
+    }
+  }
+}

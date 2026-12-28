@@ -8,7 +8,7 @@ Eight-layer Hybrid 3∶1, SADL 0.01, full BPTT. A trains only the world model. B
 
 ### Hybrid A/B/C
 
-**Training complete, evaluation in progress** · 1,170/1,170 paired updates · 10/10 training epochs · 10/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 13:45 UTC+8.
+**Complete** · 1,170/1,170 paired updates · 10/10 training epochs · 10/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 13:45 UTC+8.
 
 | Epoch 10 Direct | Successes out of 111 |
 | --- | --- |
@@ -36,7 +36,39 @@ Validation at epoch 10 on 396,021 windows. Raw and calibrated BN use identical w
 
 ![Hybrid A/B/C training and validation](ablation.png)
 
-Final controller shards completed 0/196. Frozen models scored 0/3.
+Final controller shards completed 196/196. Frozen models scored 3/3.
+
+### Final paired controls and physical prediction
+
+| Final metric | B joint | C stop-grad | C minus B [95% CI] |
+| --- | --- | --- | --- |
+| CEM success | 9/111 | 2/111 | -6.31 [-11.71, -0.90] |
+| Direct success | 13/111 | 7/111 | -5.41 [-11.71, +0.90] |
+| Direct under lighting shift | 3/111 | 4/111 | +0.90 [-4.50, +8.11] |
+| Initial candidate Spearman | 0.245 | 0.410 | +0.17 [+0.10, +0.23] |
+
+Success differences are percentage points. The ranking probe scores 32 fixed plans at the start. CEM replans for up to ten turns. A and C have identical CEM results.
+
+Epoch Direct checks used batches of 16 on one 3090 Ti. Final controls used batches of four on the same 111 cases, keeping every arm on the same GPU per case. The first 32 cases ran on the 3090 Ti and 79 on four 4090s. Direct outcomes changed on two B cases and one C case. Batch shape and device effects were not isolated. Use the final paired controls for comparisons.
+
+| Horizon | Agent (px) | Block (px) | Angle (degrees) | Velocity error |
+| --- | --- | --- | --- | --- |
+| 1 | +2.06 [+0.06, +4.10] | -0.86 [-2.52, +0.95] | -4.11 [-8.10, -0.49] | +5.93 [+4.73, +7.21] |
+| 3 | +1.84 [-1.00, +4.53] | -2.83 [-4.74, -0.92] | -5.17 [-9.75, -1.10] | +5.65 [+4.31, +7.11] |
+| 5 | +1.99 [-1.77, +5.57] | -4.50 [-6.93, -2.11] | -7.47 [-12.59, -2.99] | +4.93 [+3.14, +6.71] |
+| 10 | +3.18 [-2.93, +8.96] | -13.23 [-17.56, -8.95] | -10.79 [-16.19, -5.44] | +1.89 [-0.44, +4.26] |
+
+The errors are C minus B with equal weight per family. Negative values favor C. Intervals use paired resampling over 37 families, without a multiple-comparison correction. The frozen subset below uses 29 families and a separate readout. TwoRoom position probes use target training data.
+
+[ablation-controllers.json](ablation-controllers.json)
+
+[ablation-offline.json](ablation-offline.json)
+
+[ablation-paired.csv](ablation-paired.csv)
+
+[ablation-frozen.png](ablation-frozen.png)
+
+[ablation-controls.png](ablation-controls.png)
 
 ## Length extrapolation
 
