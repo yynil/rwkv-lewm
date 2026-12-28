@@ -1,0 +1,14 @@
+[Unit]
+Description=PushT 64/128/256 paired training after length and Hybrid V2
+ConditionPathExists=!%h/projects/rwkv-lewm/experiments/curriculum/runs/paired/complete.json
+StartLimitIntervalSec=14400
+StartLimitBurst=3
+[Service]
+WorkingDirectory=%h/projects/rwkv-lewm
+Environment=CUDA_VISIBLE_DEVICES=0
+EnvironmentFile=%h/projects/rwkv-lewm/experiments/curriculum/peer.env
+ExecStart=/bin/bash -ec 'source .venv/bin/activate && source experiments/curriculum/env.sh && exec python -B -u gate_long.py >>logs/service.log 2>&1'
+Restart=on-failure
+RestartSec=120
+[Install]
+WantedBy=default.target

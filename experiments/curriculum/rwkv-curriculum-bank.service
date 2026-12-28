@@ -1,0 +1,15 @@
+[Unit]
+Description=PushT training and held-out simulator trajectories
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+[Service]
+WorkingDirectory=%h/projects/rwkv-lewm
+Environment=CUDA_VISIBLE_DEVICES=
+ExecStart=/bin/bash -ec 'source .venv/bin/activate && source experiments/curriculum/env.sh && exec python -B -u bank.py >>logs/bank.log 2>&1'
+Nice=17
+CPUQuota=245%
+IOSchedulingClass=idle
+Restart=on-failure
+RestartSec=90
+[Install]
+WantedBy=default.target
