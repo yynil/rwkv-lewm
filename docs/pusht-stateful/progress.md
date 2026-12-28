@@ -76,7 +76,7 @@ Each length pairs Full, RWKV and Hybrid. The whole-episode reference completed 1
 
 ### Training with a 8-step reset interval
 
-**In progress** · 147/1,170 paired updates · 1/10 training epochs · 1/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 14:56 UTC+8.
+**In progress** · 157/1,170 paired updates · 1/10 training epochs · 1/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 14:58 UTC+8.
 
 | Epoch 1 Direct | Successes out of 111 |
 | --- | --- |
@@ -88,9 +88,9 @@ Last 100 committed updates. The clip column measures the fraction of pre-clip no
 
 | Arm | Total loss | Prediction MSE | Action loss | Clip | Seconds/batch | Peak MiB |
 | --- | --- | --- | --- | --- | --- | --- |
-| Full | 0.53613 | 0.18841 | 0.05606 | 100.0% | 3.65 | 2924 |
-| RWKV | 0.54795 | 0.18888 | 0.06128 | 100.0% | 4.35 | 3927 |
-| Hybrid | 0.54550 | 0.19198 | 0.05964 | 100.0% | 4.17 | 3677 |
+| Full | 0.51636 | 0.18412 | 0.05163 | 100.0% | 3.65 | 2924 |
+| RWKV | 0.52883 | 0.18446 | 0.05722 | 100.0% | 4.35 | 3927 |
+| Hybrid | 0.52656 | 0.18848 | 0.05551 | 100.0% | 4.17 | 3677 |
 
 Validation at epoch 1 on 396,021 windows. Raw and calibrated BN use identical weights. Calibration uses 8,192 train-only windows.
 
@@ -107,7 +107,7 @@ Validation at epoch 1 on 396,021 windows. Raw and calibrated BN use identical we
 
 ### Training with a 16-step reset interval
 
-**In progress** · 187/1,170 paired updates · 1/10 training epochs · 1/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 14:55 UTC+8.
+**In progress** · 207/1,170 paired updates · 1/10 training epochs · 1/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 14:58 UTC+8.
 
 | Epoch 1 Direct | Successes out of 111 |
 | --- | --- |
@@ -119,9 +119,9 @@ Last 100 committed updates. The clip column measures the fraction of pre-clip no
 
 | Arm | Total loss | Prediction MSE | Action loss | Clip | Seconds/batch | Peak MiB |
 | --- | --- | --- | --- | --- | --- | --- |
-| Full | 0.45300 | 0.17103 | 0.03547 | 100.0% | 6.9 | 2734 |
-| RWKV | 0.46661 | 0.17219 | 0.04176 | 100.0% | 8.8 | 3695 |
-| Hybrid | 0.45937 | 0.17103 | 0.03954 | 100.0% | 8.21 | 3770 |
+| Full | 0.41281 | 0.16123 | 0.02662 | 100.0% | 6.9 | 2734 |
+| RWKV | 0.42611 | 0.16327 | 0.03264 | 100.0% | 8.91 | 3695 |
+| Hybrid | 0.41880 | 0.16104 | 0.03051 | 100.0% | 8.22 | 3770 |
 
 Validation at epoch 1 on 396,021 windows. Raw and calibrated BN use identical weights. Calibration uses 8,192 train-only windows.
 
