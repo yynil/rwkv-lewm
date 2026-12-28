@@ -10,7 +10,7 @@ Eight-layer Hybrid 3∶1, SADL 0.01, full BPTT. A trains only the world model. B
 
 **Validation in progress** · 585/1,170 paired updates · 5/10 training epochs · 4/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 11:08 UTC+8.
 
-Epoch 5 validation has 3/6 full passes. The paired comparison is released after both BN settings finish for every arm.
+Epoch 5 validation has 4/6 full passes. The paired comparison is released after both BN settings finish for every arm.
 
 | Epoch 4 Direct | Successes out of 111 |
 | --- | --- |
