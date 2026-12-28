@@ -89,21 +89,60 @@ def report(root, dest):
                 cols = [f"{record[k]['delta']:+.6f}" for k in ("loss","pred","ar64","grad","H_energy","Z_energy")]
                 lines.append(f"| {arm.title()} | {seed} | " + " | ".join(cols) + " |")
     lines += ["", "## RTX 4090 timing", "",
-              "Exclude step 10 and the first update of each epoch. Update includes RGB loading and optimizer. "
-              "Total includes the atomic checkpoint. Peak is allocated GPU memory. Validation is separate.", "",
-              "| Model | Length | Chunk | Batches | Update (s) | Save (s) | Total (s) | Frames/s | Peak MiB |",
-              "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+              "Separate synchronous and overlapped I/O. Exclude update 10, epoch starts and cold asynchronous loads. "
+              "Update includes exposed loading and any optimizer wait for the previous write. Save counts blocking time "
+              "including snapshot creation and any epoch-end drain. Disk writes run concurrently in overlap mode. "
+              "Cycle is foreground time per update. Validation is separate. Peak is allocated GPU memory.", "",
+              "| Model | Length | Chunk | I/O | Batches | Update (s) | Save (s) | Cycle (s) | Frames/s | Peak MiB |",
+              "|---|---:|---:|---|---:|---:|---:|---:|---:|---:|"]
     for arm in ARMS:
         samples = []
         for seed in SEEDS:
             samples.extend(timings(paths[arm+"256"]/str(seed), *runs[arm,seed]))
         for length in (64,128,256):
             for chunk in (16, 64):
-                s = speed([x for x in samples if x["length"] == length and x["chunk"] == chunk])
-                if s:
-                    summary["speed"][f"{arm}_{length}_c{chunk}"] = s
-                    lines.append(f"| {arm.title()} | {length} | {chunk} | {s['n']} | {s['seconds']:.2f} | {s['commit_s']:.2f} | "
+                for overlap in (False, True):
+                    group = [x for x in samples if x["length"] == length and x["chunk"] == chunk
+                             and ("io_sha" in x) == overlap and x.get("prefetched", True)]
+                    if not group:
+                        continue
+                    s = speed(group)
+                    key = f"{arm}_{length}_c{chunk}"
+                    label = "overlap" if overlap else "sync"
+                    if overlap:
+                        key += "_overlap"
+                        s.update({k: st.mean(x[k] for x in group) for k in
+                                  ("load_s", "load_wait_s", "snapshot_s", "write_s", "writer_wait_s")})
+                    summary["speed"][key] = s
+                    lines.append(f"| {arm.title()} | {length} | {chunk} | {label} | {s['n']} | "
+                                 f"{s['seconds']:.2f} | {s['commit_s']:.2f} | "
                                  f"{s['total_s']:.2f} | {s['frames_s']:.1f} | {s['peak_MiB']:.0f} |")
+    benchmark = root / "logs/iobench/paired.json"
+    if benchmark.exists():
+        io_comparison = read(benchmark)
+        lines += ["", "## Live I/O comparison on four RTX 4090 cards", "",
+                  "Three consecutive matched 64-transition batches per model and I/O mode after warmup. "
+                  "Timing starts when the training thread requests the first batch and ends after the third durable "
+                  "checkpoint. GPU busy is time-weighted and includes data and I/O stalls. Each model uses different seeds and devices "
+                  "for the two modes. [Method](../../experiments/smol256/README.md#overlapping-rgb-loading-and-checkpoint-writes)", "",
+                  "| Model | Steps | I/O | Seconds/batch | Frames/s | GPU busy | RGB wait (s) | Blocking save (s) | Throughput gain |",
+                  "|---|---:|---|---:|---:|---:|---:|---:|---:|"]
+        summary["io_comparison"] = {}
+        for arm in ARMS:
+            entry = io_comparison[arm]
+            table = summary["io_comparison"][arm] = dict(gain_pct=float(entry["gain_pct"]))
+            for mode in ("sync", "overlap"):
+                item = entry[mode]
+                assert item["n"] == 3
+                t = table[mode] = {k: float(item[k]) for k in
+                    ("first_step", "n", "seconds", "frames_s", "gpu_pct", "samples", "sample_pct", "max_gap_s", "peak_MiB",
+                     "train_s", "load_wait_s", "load_s", "save_s", "writer_wait_s")}
+                if mode == "overlap":
+                    t["disk_s"] = float(item["disk_s"])
+                i = int(t["first_step"])
+                gain = f"{table['gain_pct']:+.1f}%" if mode == "overlap" else "—"
+                lines.append(f"| {arm.title()} | {i}–{i+2} | {mode} | {t['seconds']:.2f} | {t['frames_s']:.1f} | "
+                             f"{t['gpu_pct']:.1f}% | {t['load_wait_s']:.3f} | {t['save_s']:.2f} | {gain} |")
     if any(d["validation"] for group in summary["training"].values() for d in group.values()):
         lines += ["", "## Latest validation on 111 held-out paths", "",
                   "Raw BN uses the online buffers. Calibrated BN uses only training trajectories. "
@@ -128,7 +167,7 @@ def report(root, dest):
         summary["gpu_util_percent"] = {k: measurements[k]["util"] for k in ("before", "after")}
         values = summary["gpu_util_percent"]
         lines.extend(["", f"Mean GPU utilization across the four RTX 4090 cards was {values['before']:.1f}% "
-                      f"before the change and {values['after']:.1f}% afterwards. Each 101-second window "
+                      f"before the 16 to 64 chunk change and {values['after']:.1f}% afterwards. Each 101-second window "
                       "includes one sample per second per card during normal training. Timing of data preparation "
                       "and checkpoint writes can affect these short windows."])
     summary["resolution_speed"] = {}
