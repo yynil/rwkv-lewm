@@ -130,8 +130,8 @@
   {
     "seed": 3000,
     "sft_step": 20000,
-    "updates": 46,
-    "interactions": 418999,
+    "updates": 96,
+    "interactions": 872954,
     "dev": {
       "dev-16": {
         "n": 32,
@@ -146,6 +146,34 @@
         "rate": 0.15625,
         "steps": 9069,
         "mean_coverage": 0.8008651105229271
+      },
+      "dev-48": {
+        "n": 32,
+        "hits": 6,
+        "rate": 0.1875,
+        "steps": 8828,
+        "mean_coverage": 0.7681367012251212
+      },
+      "dev-64": {
+        "n": 32,
+        "hits": 5,
+        "rate": 0.15625,
+        "steps": 9215,
+        "mean_coverage": 0.7715678677425064
+      },
+      "dev-80": {
+        "n": 32,
+        "hits": 4,
+        "rate": 0.125,
+        "steps": 8965,
+        "mean_coverage": 0.821201510815856
+      },
+      "dev-96": {
+        "n": 32,
+        "hits": 8,
+        "rate": 0.25,
+        "steps": 8467,
+        "mean_coverage": 0.8215050635739666
       }
     },
     "sft": {
@@ -154,6 +182,77 @@
       "rate": 0.15,
       "steps": 28265,
       "mean_coverage": 0.7829118865226593
+    },
+    "rl": {
+      "n": 100,
+      "hits": 16,
+      "rate": 0.16,
+      "steps": 28826,
+      "mean_coverage": 0.78117407665734
+    }
+  },
+  {
+    "seed": 4000,
+    "sft_step": 20000,
+    "updates": 96,
+    "interactions": 871222,
+    "dev": {
+      "dev-16": {
+        "n": 32,
+        "hits": 5,
+        "rate": 0.15625,
+        "steps": 8931,
+        "mean_coverage": 0.7322270426490227
+      },
+      "dev-32": {
+        "n": 32,
+        "hits": 6,
+        "rate": 0.1875,
+        "steps": 8979,
+        "mean_coverage": 0.7819849936695799
+      },
+      "dev-48": {
+        "n": 32,
+        "hits": 7,
+        "rate": 0.21875,
+        "steps": 8827,
+        "mean_coverage": 0.8092097321242583
+      },
+      "dev-64": {
+        "n": 32,
+        "hits": 6,
+        "rate": 0.1875,
+        "steps": 8860,
+        "mean_coverage": 0.7689230038768492
+      },
+      "dev-80": {
+        "n": 32,
+        "hits": 9,
+        "rate": 0.28125,
+        "steps": 8496,
+        "mean_coverage": 0.8343176386787651
+      },
+      "dev-96": {
+        "n": 32,
+        "hits": 7,
+        "rate": 0.21875,
+        "steps": 8555,
+        "mean_coverage": 0.7979087759018767
+      }
+    },
+    "sft": {
+      "n": 100,
+      "hits": 20,
+      "rate": 0.2,
+      "steps": 28135,
+      "mean_coverage": 0.7644731743719287
+    },
+    "rl": {
+      "n": 100,
+      "hits": 13,
+      "rate": 0.13,
+      "steps": 28688,
+      "mean_coverage": 0.7867671953953527
     }
   }
 ]
