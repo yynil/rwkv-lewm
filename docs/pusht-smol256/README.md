@@ -21,31 +21,46 @@ Primary endpoint is clean SFT at 20k updates. Each entry requires all four train
 
 ## Training
 
-World metrics average up to ten latest committed batches at the current length. The two architectures may be at different steps. Paired counts refer to verified identical windows and anchors.
+World metrics average up to ten latest committed batches at the current length and chunk size. The two architectures may be at different steps. Paired counts refer to verified identical windows and anchors.
 
 | Model | Seed | World /264 | Paired | Epoch | Length | Loss | MSE | AR64 | Clip | SFT /20k | PPO /96 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full | 1000 | 3 | 3 | 1 | 64 | 0.90299 | 0.25763 | 0.18184 | 100% | 0 | 0 |
-| Full | 2000 | 3 | 3 | 1 | 64 | 0.89877 | 0.25969 | 0.18287 | 100% | 0 | 0 |
-| Hybrid | 1000 | 3 | 3 | 1 | 64 | 0.90287 | 0.25731 | 0.18258 | 100% | 0 | 0 |
-| Hybrid | 2000 | 3 | 3 | 1 | 64 | 0.89885 | 0.25972 | 0.18358 | 100% | 0 | 0 |
+| Full | 1000 | 13 | 12 | 1 | 64 | 0.71285 | 0.19975 | 0.25956 | 100% | 0 | 0 |
+| Full | 2000 | 13 | 12 | 1 | 64 | 0.68153 | 0.18806 | 0.28121 | 100% | 0 | 0 |
+| Hybrid | 1000 | 12 | 12 | 1 | 64 | 0.68533 | 0.18862 | 0.27476 | 100% | 0 | 0 |
+| Hybrid | 2000 | 12 | 12 | 1 | 64 | 0.71700 | 0.20099 | 0.25874 | 100% | 0 | 0 |
 
 ![Training curves](curves.png)
 
+## Visual execution change at update 10
+
+The first nine updates used 16 frames per visual chunk. Subsequent updates use 64 frames and cached position indices. The batch size, training objectives and optimizer are unchanged. For the first two seeds a disposable 16-frame update used the exact step-9 state, sample IDs and random streams of the first 64-frame update. Deltas are new minus old. These are training diagnostics. Task success requires the simulator tests above.
+
+| Model | Seed | Δ loss | Δ MSE | Δ AR64 | Δ grad norm | Δ H energy | Δ Z energy |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full | 1000 | +0.000047 | +0.000010 | +0.000726 | -0.595821 | +0.001068 | +0.000580 |
+| Full | 2000 | -0.000028 | -0.000007 | -0.000477 | -0.078003 | +0.000702 | -0.001141 |
+| Hybrid | 1000 | -0.000029 | -0.000006 | -0.000888 | -0.714520 | +0.003181 | -0.000233 |
+| Hybrid | 2000 | +0.000005 | +0.000006 | +0.000044 | -0.378494 | +0.000099 | -0.000885 |
+
 ## RTX 4090 timing
 
-Exclude the first update of each epoch. Update includes RGB loading and optimizer. Total includes the atomic checkpoint. Peak is allocated GPU memory. Validation is separate.
+Exclude step 10 and the first update of each epoch. Update includes RGB loading and optimizer. Total includes the atomic checkpoint. Peak is allocated GPU memory. Validation is separate.
 
-| Model | Length | Batches | Update (s) | Save (s) | Total (s) | Frames/s | Peak MiB |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Full | 64 | 4 | 77.11 | 2.68 | 79.79 | 104.3 | 3529 |
-| Hybrid | 64 | 4 | 86.97 | 2.75 | 89.72 | 92.7 | 3497 |
+| Model | Length | Chunk | Batches | Update (s) | Save (s) | Total (s) | Frames/s | Peak MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full | 64 | 16 | 16 | 77.98 | 3.62 | 81.60 | 102.0 | 3529 |
+| Full | 64 | 64 | 6 | 57.03 | 5.96 | 62.99 | 132.1 | 8105 |
+| Hybrid | 64 | 16 | 16 | 85.90 | 3.36 | 89.26 | 93.2 | 3497 |
+| Hybrid | 64 | 64 | 4 | 64.74 | 7.96 | 72.70 | 114.4 | 8104 |
+
+Mean GPU utilization across the four RTX 4090 cards was 29.7% before the change and 47.2% afterwards. Each 101-second window includes one sample per second per card during normal training. Timing of data preparation and checkpoint writes can affect these short windows.
 
 ## Matched 512 px timing
 
-Same model, training seed, step and window order. Values exclude saves for both sizes. These are historical comparisons across runs. Card assignments and I/O contention can vary.
+Same model, training seed, step and window order, limited to the original chunk of 16. Values exclude saves for both sizes. These are historical comparisons across runs. Card assignments and I/O contention can vary.
 
 | Model | Length | Matched batches | 512 (s) | 256 (s) | Speedup | 512 peak MiB | 256 peak MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Full | 64 | 4 | 166.95 | 77.11 | 2.17× | 8377 | 3529 |
-| Hybrid | 64 | 4 | 182.11 | 86.97 | 2.09× | 8373 | 3497 |
+| Full | 64 | 16 | 167.37 | 77.98 | 2.15× | 8377 | 3529 |
+| Hybrid | 64 | 16 | 179.29 | 85.90 | 2.09× | 8373 | 3497 |

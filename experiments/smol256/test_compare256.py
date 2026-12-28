@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from compare256 import CONDITIONS, SEEDS, audit, completed, contrast, control, digest, folders, match, speed
+from compare256 import check_execution, timings, CONDITIONS, SEEDS, audit, completed, contrast, control, digest, folders, match, speed
 
 
 class TestComparison(unittest.TestCase):
@@ -62,6 +62,29 @@ class TestComparison(unittest.TestCase):
             (d / "test-sft-shadow.json").unlink()
             with self.assertRaises(FileNotFoundError):
                 completed(d, cfg, False)
+
+    def test_chunk_change_is_audited_and_excluded_from_steady_timing(self):
+        cfg = dict(seed=1000, layout="FFFFFFFF", image_size=256, initial_chunk=16,
+                   visual_switch=10, visual_chunk=64, fixed_position_ids=True,
+                   execution_sha=digest(Path(__file__).with_name("fast256.py")))
+        rows = [dict(step=i, batch=i, epoch=1, length=64, seconds=20., wall_s=18.,
+                     peak_MiB=8000., visual_chunk=64 if i>=10 else 16,
+                     fixed_position_ids=i>=10, changed_visual=197, target_grad=.001)
+                for i in range(1, 12)]
+        check_execution(cfg, rows)
+        with tempfile.TemporaryDirectory() as td:
+            for r in rows:
+                t = dict(r, layout=cfg["layout"], seed=1000, image_size=256, device="RTX 4090",
+                         commit_s=2., total_s=22.)
+                (Path(td)/f"timing-{r['step']:03}.json").write_text(json.dumps(t))
+            result = timings(Path(td), cfg, rows)
+            self.assertEqual([r["chunk"] for r in result], [16]*8+[64])
+        for bad in (dict(visual_chunk=16), dict(fixed_position_ids=False),
+                    dict(changed_visual=196), dict(target_grad=0.)):
+            invalid = copy.deepcopy(rows)
+            invalid[9].update(bad)
+            with self.assertRaises(AssertionError):
+                check_execution(cfg, invalid)
 
     def test_paired_results(self):
         a = {s: [True] * 55 + [False] * 45 for s in SEEDS}

@@ -7,7 +7,7 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from compare256 import ARMS, SEEDS, audit, control, folders, read, speed, timings
+from compare256 import ARMS, SEEDS, audit, control, folders, read, speed, timings, SWITCH, transition
 
 
 def report(root, dest):
@@ -36,7 +36,7 @@ def report(root, dest):
             a, b = "mean"+suffix, "sd"+suffix
             row.append(f"{d[a]:.2f} ± {d[b]:.2f}" if a in d else "—")
         lines.append("| " + " | ".join(row) + " |")
-    lines += ["", "## Training", "", "World metrics average up to ten latest committed batches at the current length. "
+    lines += ["", "## Training", "", "World metrics average up to ten latest committed batches at the current length and chunk size. "
               "The two architectures may be at different steps. Paired counts refer to verified identical windows and anchors.", "",
               "| Model | Seed | World /264 | Paired | Epoch | Length | Loss | MSE | AR64 | Clip | SFT /20k | PPO /96 |",
               "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
@@ -53,10 +53,11 @@ def report(root, dest):
                 continue
             series[arm].append(rows)
             current = rows[-1]
-            group = [r for r in rows[-10:] if r["length"] == current["length"]]
+            group = [r for r in rows[-10:] if r["length"] == current["length"]
+                     and r.get("visual_chunk", 16) == current.get("visual_chunk", 16)]
             a = {k: st.mean(r[k] for r in group) for k in fields}
             a["clip"] = st.mean(r["grad"] > 1 for r in group)
-            rec = dict(world=len(rows), epoch=current["epoch"], length=current["length"], recent=a,
+            rec = dict(chunk=current.get("visual_chunk", 16), world=len(rows), epoch=current["epoch"], length=current["length"], recent=a,
                        first_changed=rows[0]["changed_visual"], validation=[])
             for name in ("sft", "rl"):
                 file = d / (name + ".json")
@@ -71,24 +72,68 @@ def report(root, dest):
             lines.append(f"| {arm.title()} | {seed} | {len(rows)} | {paired[seed]['arms']} | {rec['epoch']} | "
                          f"{rec['length']} | {a['loss']:.5f} | {a['pred']:.5f} | {a['ar64']:.5f} | "
                          f"{a['clip']:.0%} | {rec['sft']} | {rec['rl']} |")
-    lines += ["", "![Training curves](curves.png)", "", "## RTX 4090 timing", "",
-              "Exclude the first update of each epoch. Update includes RGB loading and optimizer. "
-              "Total includes the atomic checkpoint. Peak is allocated GPU memory. Validation is separate.", "",
-              "| Model | Length | Batches | Update (s) | Save (s) | Total (s) | Frames/s | Peak MiB |",
+    lines += ["", "![Training curves](curves.png)", "", "## Visual execution change at update 10", "",
+              "The first nine updates used 16 frames per visual chunk. Subsequent updates use 64 frames and "
+              "cached position indices. The batch size, training objectives and optimizer are unchanged. "
+              "For the first two seeds a disposable 16-frame update used the exact step-9 state, sample IDs "
+              "and random streams of the first 64-frame update. Deltas are new minus old. "
+              "These are training diagnostics. Task success requires the simulator tests above.", "",
+              "| Model | Seed | Δ loss | Δ MSE | Δ AR64 | Δ grad norm | Δ H energy | Δ Z energy |",
               "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    summary["transition"] = {}
+    for arm in ARMS:
+        for seed in SEEDS:
+            record = transition(paths[arm+"256"]/str(seed), *runs[arm,seed])
+            if record:
+                summary["transition"][f"{arm}_{seed}"] = record
+                cols = [f"{record[k]['delta']:+.6f}" for k in ("loss","pred","ar64","grad","H_energy","Z_energy")]
+                lines.append(f"| {arm.title()} | {seed} | " + " | ".join(cols) + " |")
+    lines += ["", "## RTX 4090 timing", "",
+              "Exclude step 10 and the first update of each epoch. Update includes RGB loading and optimizer. "
+              "Total includes the atomic checkpoint. Peak is allocated GPU memory. Validation is separate.", "",
+              "| Model | Length | Chunk | Batches | Update (s) | Save (s) | Total (s) | Frames/s | Peak MiB |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for arm in ARMS:
         samples = []
         for seed in SEEDS:
             samples.extend(timings(paths[arm+"256"]/str(seed), *runs[arm,seed]))
         for length in (64,128,256):
-            s = speed([x for x in samples if x["length"] == length])
-            if s:
-                summary["speed"][f"{arm}_{length}"] = s
-                lines.append(f"| {arm.title()} | {length} | {s['n']} | {s['seconds']:.2f} | {s['commit_s']:.2f} | "
-                             f"{s['total_s']:.2f} | {s['frames_s']:.1f} | {s['peak_MiB']:.0f} |")
+            for chunk in (16, 64):
+                s = speed([x for x in samples if x["length"] == length and x["chunk"] == chunk])
+                if s:
+                    summary["speed"][f"{arm}_{length}_c{chunk}"] = s
+                    lines.append(f"| {arm.title()} | {length} | {chunk} | {s['n']} | {s['seconds']:.2f} | {s['commit_s']:.2f} | "
+                                 f"{s['total_s']:.2f} | {s['frames_s']:.1f} | {s['peak_MiB']:.0f} |")
+    if any(d["validation"] for group in summary["training"].values() for d in group.values()):
+        lines += ["", "## Latest validation on 111 held-out paths", "",
+                  "Raw BN uses the online buffers. Calibrated BN uses only training trajectories. "
+                  "Each row covers 56,832 transitions. Compare MSE with the same model’s baselines.", "",
+                  "| Model | Seed | Epoch | BN | Observed | Persistence | Shuffled | Free | Static | H rank | Z rank |",
+                  "|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for arm, group in summary["training"].items():
+            for seed, rec in group.items():
+                for bn in ("raw", "cal"):
+                    items = [v for v in rec["validation"] if v["bn"] == bn]
+                    if not items:
+                        continue
+                    v = max(items, key=lambda a: a["epoch"])
+                    vals = [v["errors"][k]["mean"] for k in ("observed","persistence","shuffled","free","static")]
+                    vals.extend(v[k]["erank_cov"] for k in ("H", "Z"))
+                    lines.append(f"| {arm.title()} | {seed} | {v['epoch']} | {bn} | "
+                                 + " | ".join(f"{x:.5f}" for x in vals) + " |")
+    util = root / "logs/fast64/summary.json"
+    if util.exists():
+        measurements = read(util)
+        assert measurements["before"]["seconds"] == measurements["after"]["seconds"] == 404
+        summary["gpu_util_percent"] = {k: measurements[k]["util"] for k in ("before", "after")}
+        values = summary["gpu_util_percent"]
+        lines.extend(["", f"Mean GPU utilization across the four RTX 4090 cards was {values['before']:.1f}% "
+                      f"before the change and {values['after']:.1f}% afterwards. Each 101-second window "
+                      "includes one sample per second per card during normal training. Timing of data preparation "
+                      "and checkpoint writes can affect these short windows."])
     summary["resolution_speed"] = {}
     lines += ["", "## Matched 512 px timing", "",
-              "Same model, training seed, step and window order. Values exclude saves for both sizes. "
+              "Same model, training seed, step and window order, limited to the original chunk of 16. Values exclude saves for both sizes. "
               "These are historical comparisons across runs. Card assignments and I/O contention can vary.", "",
               "| Model | Length | Matched batches | 512 (s) | 256 (s) | Speedup | 512 peak MiB | 256 peak MiB |",
               "|---|---:|---:|---:|---:|---:|---:|---:|"]
@@ -101,7 +146,7 @@ def report(root, dest):
             past = read(old)["rows"]
             now = runs[arm,seed][1]
             assert min(len(now), len(past)) == paired[seed][arm]
-            pairs.extend((x, y) for x, y in zip(past, now) if x["batch"] > 1)
+            pairs.extend((x, y) for x, y in zip(past, now) if x["batch"] > 1 and y.get("visual_chunk", 16) == 16)
         for length in (64,128,256):
             matched = [(x,y) for x,y in pairs if x["length"] == length]
             if not matched:
@@ -125,12 +170,14 @@ def report(root, dest):
             ax.plot(range(1,len(vals)+1), vals, color=color, marker=("o" if arm=="full" else "x") if len(vals)<30 else None,
                     markerfacecolor="white", linestyle="-" if arm=="full" else "--",
                     label=f"{arm.title()} (n={len(traces)})", lw=2)
+        if any(len(t) >= SWITCH for traces in series.values() for t in traces):
+            ax.axvline(SWITCH-.5, color="#666666", linestyle=":", lw=1.4)
         ax.set(title=title, xlabel="World update")
         ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
         ax.grid(alpha=.18)
         if ax.lines:
             ax.legend()
-    fig.suptitle("PushT  /  256 px     •     solid and dashed lines show seed means")
+    fig.suptitle("PushT  /  256 px     •     seed means     •     vertical line marks the chunk change")
     fig.savefig(dest/"curves.png", dpi=140)
     plt.close(fig)
     (dest/"README.md").write_text("\n".join(lines)+"\n")
