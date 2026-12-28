@@ -3,7 +3,7 @@
 [Protocol and code](../../experiments/pusht_rl_v3/README.md) · [Numerical results](summary.json) · [V2](../pusht-flow-v2/README.md)
 
 Queue status **sft**. CPU checks passed. CUDA acceptance passed.
-Completed **2/24 SFT** and **0/8 direct PPO** runs with 0 checkpointed training actions from PPO.
+Completed **11/24 SFT** and **0/8 direct PPO** runs with 0 checkpointed training actions from PPO.
 
 Select the top two arms using 100 separate screening starts per seed after all SFT evaluations. The fixed 100 test starts and the 32 monitoring starts never enter selection.
 Selected arms are pending.
@@ -24,8 +24,18 @@ Success requires overlap above 95% within 300 actions. Values below show the mea
 | Arm | Seed | SFT step | Screen /100 | SFT /100 | PPO update | PPO actions | PPO /100 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | A | 1000 | 20000 | 12 | 14 | — | — | — |
+| A | 2000 | 20000 | 13 | 20 | — | — | — |
+| A | 3000 | 18500 | — | — | — | — | — |
 | B | 1000 | 20000 | 9 | 6 | — | — | — |
-| C | 1000 | 20000 | — | — | — | — | — |
-| D | 1000 | 500 | — | — | — | — | — |
+| B | 2000 | 20000 | 13 | 12 | — | — | — |
+| B | 3000 | 9500 | — | — | — | — | — |
+| C | 1000 | 20000 | 18 | 10 | — | — | — |
+| C | 2000 | 20000 | 26 | 18 | — | — | — |
+| D | 1000 | 20000 | 15 | 16 | — | — | — |
+| D | 2000 | 20000 | 13 | 8 | — | — | — |
+| E | 1000 | 20000 | 17 | 8 | — | — | — |
+| E | 2000 | 20000 | 16 | 10 | — | — | — |
+| F | 1000 | 20000 | 11 | 14 | — | — | — |
+| F | 2000 | 17500 | — | — | — | — | — |
 
 Paired differences, gains and losses on matched starts are in the numerical results. The same starts recur across seeds.
