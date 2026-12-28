@@ -1,0 +1,10 @@
+{
+  "source": "655cd446b9929369d7d406001da85c15d1457850",
+  "frames": 2336736,
+  "train_hash": "5c795878e6acf97a42876c66d8adbf9c9c65ca2dfa1f7e88e25ebf6ce843ccd2",
+  "val_hash": "82dfc1e0b8fb440baa6ae1c1bbbeaf1278396f1a730c61d712295c8a1de50c14",
+  "train_episodes": 14948,
+  "val_episodes": 3737,
+  "train_families": 148,
+  "val_families": 37
+}

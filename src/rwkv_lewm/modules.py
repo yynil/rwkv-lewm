@@ -22,10 +22,10 @@ class SIGReg(nn.Module):
         self.register_buffer("phi", window)
         self.register_buffer("weights", weights * window)
 
-    def forward(self, z: torch.Tensor) -> torch.Tensor:
+    def forward(self, z: torch.Tensor, generator: torch.Generator | None = None) -> torch.Tensor:
         if z.ndim != 3:
             raise ValueError(f"SIGReg expects (T, B, D), got {tuple(z.shape)}")
-        directions = torch.randn(z.size(-1), self.num_proj, device=z.device, dtype=z.dtype)
+        directions = torch.randn(z.size(-1), self.num_proj, device=z.device, dtype=z.dtype, generator=generator)
         directions = directions / directions.norm(p=2, dim=0, keepdim=True).clamp_min(1e-12)
         x_t = (z @ directions).unsqueeze(-1) * self.t.to(dtype=z.dtype)
         err = (x_t.cos().mean(-3) - self.phi.to(dtype=z.dtype)).square()

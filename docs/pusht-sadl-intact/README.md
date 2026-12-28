@@ -1,5 +1,7 @@
 # PushT interim results · SADL + INTACT
 
+[Final six-layer and eight-layer results](../pusht-stateful/README.md) · [Latest progress](../pusht-stateful/progress.md)
+
 **Epoch 6/10 · 702/1,170 updates per model · one training seed (3072)**
 
 At epoch 6 of 10, full-episode RWKV-v7 (I-RSF) reduced one-block MSE by

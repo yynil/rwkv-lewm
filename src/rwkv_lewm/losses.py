@@ -63,6 +63,9 @@ def rwkv_lewm_loss(
     rollout_horizon: int | None = None,
     rollout_weight: float = 1.0,
     teacher_weight: float = 1.0,
+    detach_target: bool = True,
+    generator: torch.Generator | None = None,
+    return_graph: bool = False,
 ) -> dict[str, torch.Tensor]:
     batch["action"] = torch.nan_to_num(batch["action"], 0.0)
     output = model.encode(batch)
@@ -122,16 +125,18 @@ def rwkv_lewm_loss(
         raise ValueError(f"Unknown loss mode: {mode}")
 
     pred_f = pred_emb.float()
-    target_f = target.float().detach()
+    target_f = target.float().detach() if detach_target else target.float()
     emb_f = emb.float()
     delta_base_f = delta_base.float() if delta_base is not None else emb_f[:, : pred_f.size(1)]
 
     teacher_loss = (pred_f - target_f).pow(2).mean()
     pred_loss = teacher_loss
     if rollout_pred is not None and rollout_target is not None:
-        rollout_loss = (rollout_pred.float() - rollout_target.float().detach()).pow(2).mean()
+        future = rollout_target.detach() if detach_target else rollout_target
+        rollout_loss = (rollout_pred.float() - future.float()).pow(2).mean()
         pred_loss = teacher_weight * teacher_loss + rollout_weight * rollout_loss
-    sigreg_loss = sigreg(emb_f.transpose(0, 1))
+    kwargs = {} if generator is None else {"generator": generator}
+    sigreg_loss = sigreg(emb_f.transpose(0, 1), **kwargs)
     loss = pred_loss + sigreg_weight * sigreg_loss
     metrics = {
         "loss": loss,
@@ -159,4 +164,6 @@ def rwkv_lewm_loss(
                 ).norm(dim=-1).mean().detach(),
             }
         )
+    if return_graph:
+        metrics["pred_graph"] = pred_loss
     return metrics

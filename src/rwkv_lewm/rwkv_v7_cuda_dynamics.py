@@ -517,6 +517,7 @@ class RWKV7CudaDynamics(nn.Module):
                 raise ValueError("block_action was provided but block action transition is disabled")
             block_action = block_action.to(torch.bfloat16)
         x, pad = self._pad_to_chunk(x)
+        self.observed_lengths = (real_t, x.size(1))
         if cond is not None:
             cond, _ = self._pad_to_chunk(cond)
         v_first = torch.empty_like(x)
@@ -537,6 +538,7 @@ class RWKV7CudaDynamics(nn.Module):
             residual_gate_modulations,
             v_first_modulations,
         ):
+            block.att.valid_t = real_t
             x, v_first = self._block_forward(
                 block,
                 x,

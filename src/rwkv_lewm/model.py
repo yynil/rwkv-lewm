@@ -387,7 +387,21 @@ class RWKVLeWorldModel(nn.Module):
         pixels = info["pixels"].to(dtype=dtype)
         b = pixels.size(0)
         flat_pixels = rearrange(pixels, "b t ... -> (b t) ...")
-        cls = self._encoder_forward(flat_pixels)
+        if getattr(self, "encoder_amp", False):
+            from torch.utils.checkpoint import checkpoint
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                if self.training and self.encoder_chunk:
+                    cls = torch.cat([
+                        checkpoint(self._encoder_forward, part, use_reentrant=False)
+                        for part in flat_pixels.split(self.encoder_chunk)
+                    ])
+                else:
+                    cls = self._encoder_forward(flat_pixels)
+            # Project once over the entire B*T population, also for checkpointed ViT.
+            info["cls"] = cls.float().reshape(b, -1, cls.size(-1))
+            cls = info["cls"].flatten(0, 1)
+        else:
+            cls = self._encoder_forward(flat_pixels)
         emb = self.projector(cls)
         if self.normalize_embeddings:
             emb = F.layer_norm(emb.float(), (emb.size(-1),)).to(dtype=emb.dtype)

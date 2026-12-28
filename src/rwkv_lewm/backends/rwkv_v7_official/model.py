@@ -606,6 +606,16 @@ class RWKV_Tmix_x070(MyModule):
             a,
             self.k_a.view(-1),
         )
+        # The backward kernel reconstructs earlier states from the chunk end.
+        # Make padding an exact no-op (unit decay, zero write) to prevent
+        # suffix-dependent roundoff during the reverse reconstruction.
+        valid_t = getattr(self, "valid_t", T)
+        if valid_t < T:
+            pad = (0, 0, 0, T - valid_t)
+            w = F.pad(w[:, :valid_t], pad, value=-100.)
+            r, k, v, neg_kk, kka = [
+                F.pad(arg[:, :valid_t], pad) for arg in (r, k, v, neg_kk, kka)
+            ]
         x = RWKV7_CLAMPW_CUDA(r, w, k, v, neg_kk, kka)
         ############################################################
 

@@ -14,7 +14,7 @@ a fixed-size rollout state instead of a growing Transformer KV cache?
 > This is an experimental research codebase, not an official LeWM or RWKV
 > release. The current CUDA adapter trains with RWKV-v7 sequence kernels, but
 > MPC evaluation still re-runs the latest three-token context at each predicted
-> step. A [separate PushT experiment](docs/pusht-sadl-intact/README.md)
+> step. A [separate PushT experiment](docs/pusht-stateful/README.md)
 > evaluates continuous RWKV state with SADL and an INTACT action head.
 
 ## Project goals
@@ -263,26 +263,15 @@ bash eval_tworoom.sh outputs/tworoom_stage2_ds/epoch_8
 
 ## Results
 
-### SADL + INTACT on PushT · interim results
+### PushT · stateful RWKV, full attention and Hybrid
 
-[Four-model report, curves and CSV files](docs/pusht-sadl-intact/README.md) ·
-**702 updates per model, one training seed.**
+[Results and plots](docs/pusht-stateful/README.md) · [Latest training progress](docs/pusht-stateful/progress.md) · [Experiment code](experiments/README.md) · [中文报告](docs/pusht-stateful/report-zh.md)
 
-At epoch 6 of 10, full-episode RWKV-v7 (I-RSF) reduced one-block MSE by
-19.5% relative to predicting no change. Shuffling the last action
-block raised its MSE by 22.2%. Both measurements use BatchNorm
-statistics estimated on training data. Carrying state through a full
-episode lowered MSE by 1.12% compared with evaluating the same
-weights on a three-block window.
-
-The Transformer beat persistence with its running BN statistics (MSE ratio
-0.825) and fell behind after calibration (1.732). The choice of BN statistics
-matters when comparing backbones.
-
-The experiment also measures encoder diversity and tests the INTACT action
-head in direct closed-loop control. CEM evaluation is pending. The report
-outlines a hybrid of recurrent state and local attention as a proposed
-follow-up. The v22 results below use a separate training and planning protocol.
+The eight-layer comparison completed 10 epochs and 1,170 paired updates per
+model with SADL and INTACT. Full attention retained more linearly readable
+history. RWKV achieved 20/111 Direct successes and 2/111 CEM successes.
+Hybrid and Full each achieved 8/111 with CEM. These single-seed results use
+a separate paired evaluation protocol from the v22 benchmark below.
 
 ### Comparison with official LeWM
 

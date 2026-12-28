@@ -15,3 +15,14 @@ wandb/
 *.hdf5
 *.zst
 *.tar
+
+# Machine-local training workspace, datasets and per-run state
+/local3090/
+/experiments/**/build/
+/experiments/**/runs/
+/experiments/**/results/
+/experiments/**/data/
+/experiments/intact/upstream/
+/experiments/.plotenv/
+/experiments/.cemdeps/
+/experiments/phase2/.deps/
