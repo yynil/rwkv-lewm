@@ -43,8 +43,15 @@ def measure(folder, start, count, points, overlap):
     # nvidia-smi can stall during a device synchronization. Weight samples by
     # elapsed time and expose both the raw mean and the longest sampling gap.
     gaps = [b[0]-a[0] for a, b in zip(window, window[1:])]
-    assert min(gaps) > 0 and max(gaps) < 5
+    assert min(gaps) > 0
+    # Bound the effect of irregular polling. Each observation represents at
+    # most one second here, with the uncovered remainder assigned 0 or 100%.
     edges = [first] + [(a[0]+b[0])/2 for a, b in zip(window, window[1:])] + [last]
+    spans = [min(b, ts+.5)-max(a, ts-.5)
+             for a, b, (ts, _, _) in zip(edges[:-1], edges[1:], window, strict=True)]
+    coverage = sum(spans)/(last-first)
+    assert coverage >= .8 and max(gaps) < .05*(last-first)
+    lower = sum(span*u for span,(_,u,_) in zip(spans,window,strict=True))/(last-first)
     busy = sum((b-a)*u for a, b, (_, u, _) in zip(edges[:-1], edges[1:], window, strict=True))
 
     if overlap:
@@ -55,7 +62,8 @@ def measure(folder, start, count, points, overlap):
     return dict(first_step=start, n=count, seconds=(last-first)/count,
                 frames_s=sum(t["frames"] for t in rows)/(last-first),
                 gpu_pct=busy/(last-first), sample_pct=st.mean(u for _, u, _ in window),
-                max_gap_s=max(gaps), samples=len(window),
+                max_gap_s=max(gaps), samples=len(window), coverage=coverage,
+                gap_low_pct=lower, gap_high_pct=lower+100*(1-coverage),
                 peak_MiB=max(t["peak_MiB"] for t in rows),
                 busy_memory_MiB=max(m for _, _, m in window),
                 train_s=mean("wall_s"), foreground_s=mean("total_s"),

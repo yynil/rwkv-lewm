@@ -123,7 +123,7 @@ def report(root, dest):
         lines += ["", "## Live I/O comparison on four RTX 4090 cards", "",
                   "Three consecutive matched 64-transition batches per model and I/O mode after warmup. "
                   "Timing starts when the training thread requests the first batch and ends after the third durable "
-                  "checkpoint. GPU busy is time-weighted and includes data and I/O stalls. Each model uses different seeds and devices "
+                  "checkpoint. GPU busy is time-weighted and includes data and I/O stalls. The summary records polling gaps and raw means. Each model uses different seeds and devices "
                   "for the two modes. [Method](../../experiments/smol256/README.md#overlapping-rgb-loading-and-checkpoint-writes)", "",
                   "| Model | Steps | I/O | Seconds/batch | Frames/s | GPU busy | RGB wait (s) | Blocking save (s) | Throughput gain |",
                   "|---|---:|---|---:|---:|---:|---:|---:|---:|"]
@@ -135,7 +135,8 @@ def report(root, dest):
                 item = entry[mode]
                 assert item["n"] == 3
                 t = table[mode] = {k: float(item[k]) for k in
-                    ("first_step", "n", "seconds", "frames_s", "gpu_pct", "samples", "sample_pct", "max_gap_s", "peak_MiB",
+                    ("first_step", "n", "seconds", "frames_s", "gpu_pct", "samples", "sample_pct", "max_gap_s", "coverage",
+                     "gap_low_pct", "gap_high_pct", "peak_MiB",
                      "train_s", "load_wait_s", "load_s", "save_s", "writer_wait_s")}
                 if mode == "overlap":
                     t["disk_s"] = float(item["disk_s"])
