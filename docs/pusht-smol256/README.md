@@ -25,10 +25,10 @@ World metrics average up to ten latest committed batches at the current length a
 
 | Model | Seed | World /264 | Paired | Epoch | Length | Loss | MSE | AR64 | Clip | SFT /20k | PPO /96 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full | 1000 | 15 | 13 | 1 | 64 | 0.70804 | 0.19838 | 0.26787 | 100% | 0 | 0 |
-| Full | 2000 | 15 | 13 | 1 | 64 | 0.67223 | 0.18524 | 0.29222 | 100% | 0 | 0 |
-| Hybrid | 1000 | 13 | 13 | 1 | 64 | 0.68415 | 0.18859 | 0.28064 | 100% | 0 | 0 |
-| Hybrid | 2000 | 13 | 13 | 1 | 64 | 0.71553 | 0.20078 | 0.26493 | 100% | 0 | 0 |
+| Full | 1000 | 21 | 19 | 1 | 64 | 0.69167 | 0.19422 | 0.30554 | 100% | 0 | 0 |
+| Full | 2000 | 21 | 19 | 1 | 64 | 0.65825 | 0.18298 | 0.32814 | 100% | 0 | 0 |
+| Hybrid | 1000 | 19 | 19 | 1 | 64 | 0.67659 | 0.18770 | 0.30351 | 100% | 0 | 0 |
+| Hybrid | 2000 | 19 | 19 | 1 | 64 | 0.70667 | 0.20062 | 0.28877 | 100% | 0 | 0 |
 
 ![Training curves](curves.png)
 
@@ -50,9 +50,9 @@ Exclude step 10 and the first update of each epoch. Update includes RGB loading 
 | Model | Length | Chunk | Batches | Update (s) | Save (s) | Total (s) | Frames/s | Peak MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Full | 64 | 16 | 16 | 77.98 | 3.62 | 81.60 | 102.0 | 3529 |
-| Full | 64 | 64 | 10 | 56.85 | 7.55 | 64.40 | 129.2 | 8105 |
+| Full | 64 | 64 | 22 | 56.41 | 10.67 | 67.08 | 124.0 | 8105 |
 | Hybrid | 64 | 16 | 16 | 85.90 | 3.36 | 89.26 | 93.2 | 3497 |
-| Hybrid | 64 | 64 | 6 | 64.95 | 8.17 | 73.13 | 113.8 | 8104 |
+| Hybrid | 64 | 64 | 18 | 64.32 | 6.22 | 70.54 | 117.9 | 8104 |
 
 Mean GPU utilization across the four RTX 4090 cards was 29.7% before the change and 47.2% afterwards. Each 101-second window includes one sample per second per card during normal training. Timing of data preparation and checkpoint writes can affect these short windows.
 
