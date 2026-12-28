@@ -8,7 +8,9 @@ Eight-layer Hybrid 3∶1, SADL 0.01, full BPTT. A trains only the world model. B
 
 ### Hybrid A/B/C
 
-**In progress** · 117/1,170 paired updates · 1/10 training epochs · 1/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 09:15 UTC+8.
+**Validation in progress** · 234/1,170 paired updates · 2/10 training epochs · 1/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 09:38 UTC+8.
+
+Epoch 2 validation has 4/6 full passes. The paired comparison is released after both BN settings finish for every arm.
 
 | Epoch 1 Direct | Successes out of 111 |
 | --- | --- |
@@ -19,9 +21,9 @@ Last 100 committed updates. The clip column measures the fraction of pre-clip no
 
 | Arm | World loss | Prediction MSE | Action loss | Clip | Seconds/batch | Peak MiB |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 0.53490 | 0.19680 | 0.00000 | 100.0% | 2.92 | 3672 |
-| B | 0.53560 | 0.19716 | 0.06813 | 100.0% | 4.25 | 3758 |
-| C | 0.53490 | 0.19680 | 0.07554 | 100.0% | 4.11 | 3712 |
+| A | 0.34732 | 0.15019 | 0.00000 | 100.0% | 2.93 | 3642 |
+| B | 0.35360 | 0.15360 | 0.01705 | 100.0% | 4.36 | 3767 |
+| C | 0.34732 | 0.15019 | 0.06832 | 100.0% | 4.27 | 3704 |
 
 Validation at epoch 1 on 396,021 windows. Raw and calibrated BN use identical weights. Calibration uses 8,192 train-only windows.
 
