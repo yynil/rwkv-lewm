@@ -4,6 +4,10 @@
 
 The 512 px runs are paused. Each 256 px arm starts afresh from the same pinned SmolVLA visual tower. The experiment changes the input size throughout world training, BN calibration, SFT, demonstration re-encoding and online control. The vision transformer uses its native position lookup at 16×16 patches. Mean pooling within 4×4 patch blocks preserves a grid of 16 spatial vectors of width 768.
 
+## Active queue
+
+Finish the two in-flight world seeds per model and then run the [seed 1000 SADL screen](sadl_screen/README.md) across both models at 0.03 and 0.10. Further seeds, SFT and PPO are on hold. Control stages below describe the deferred protocol.
+
 ## Pairing
 
 Full uses eight causal attention layers. Hybrid uses RRRLRRRL with six fused stateful RWKV-v7 blocks and two local attention blocks of window three. Shared parameters, including the two matching attention layers, are checked at initialization. The four seeds 1000, 2000, 3000 and 4000 vary the spatial adapter and policy sampling. They share the dynamics seed, so results describe variability over these four runs. The paired audit checks the configuration, ordered sample IDs, length and rollout anchor of every common batch.

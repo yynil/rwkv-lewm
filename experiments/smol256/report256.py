@@ -14,6 +14,8 @@ def report(root, dest):
     runs, paired, complete = audit(root)
     paths = folders(root)
     dest.mkdir(parents=True, exist_ok=True)
+    from sadl_screen.report import render
+    render(root, dest/"sadl-screen")
     tests = control(paths)
     summary = dict(all_records=complete, paired_steps=paired, tests=tests, training={}, speed={})
     lines = ["# PushT · 256 px · Full vs 3:1 Hybrid", "",
@@ -21,6 +23,8 @@ def report(root, dest):
              "[512 Full](../pusht-smol-full/README.md) · [512 Hybrid](../pusht-smol-d/README.md)", "",
              "Both 512 px runs are paused before control evaluation. Missing scores are unavailable. "
              "The 256 px models start from the pretrained tower with fresh optimizer states.", "",
+             "**[Seed 1000 SADL screen](sadl-screen/README.md)** · Finish the four current world jobs first. "
+             "The remaining seeds, SFT and PPO are paused pending review.", "",
              "## Simulator success", "",
              "Primary endpoint is clean SFT at 20k updates. Each entry requires all four training seeds and "
              "100 identical starts per seed. Values give the mean and sample SD in percent. "
