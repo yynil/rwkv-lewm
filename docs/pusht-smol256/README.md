@@ -25,10 +25,10 @@ World metrics average up to ten latest committed batches at the current length a
 
 | Model | Seed | World /264 | Paired | Epoch | Length | Loss | MSE | AR64 | Clip | SFT /20k | PPO /96 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full | 1000 | 40 | 35 | 1 | 64 | 0.62035 | 0.16961 | 0.42891 | 100% | 0 | 0 |
-| Full | 2000 | 38 | 33 | 1 | 64 | 0.61298 | 0.17110 | 0.46065 | 100% | 0 | 0 |
-| Hybrid | 1000 | 35 | 35 | 1 | 64 | 0.61601 | 0.16746 | 0.43298 | 100% | 0 | 0 |
-| Hybrid | 2000 | 33 | 33 | 1 | 64 | 0.63175 | 0.17682 | 0.40943 | 100% | 0 | 0 |
+| Full | 1000 | 69 | 60 | 2 | 64 | 0.59248 | 0.16163 | 0.51379 | 100% | 0 | 0 |
+| Full | 2000 | 67 | 59 | 2 | 64 | 0.52817 | 0.12684 | 0.55099 | 100% | 0 | 0 |
+| Hybrid | 1000 | 60 | 60 | 2 | 64 | 0.47064 | 0.09052 | 0.51877 | 100% | 0 | 0 |
+| Hybrid | 2000 | 59 | 59 | 2 | 64 | 0.51312 | 0.11495 | 0.54799 | 100% | 0 | 0 |
 
 ![Training curves](curves.png)
 
@@ -51,10 +51,10 @@ Separate synchronous and overlapped I/O. Exclude update 10, epoch starts and col
 |---|---:|---:|---|---:|---:|---:|---:|---:|---:|
 | Full | 64 | 16 | sync | 16 | 77.98 | 3.62 | 81.60 | 102.0 | 3529 |
 | Full | 64 | 64 | sync | 39 | 56.18 | 14.78 | 70.96 | 117.3 | 8105 |
-| Full | 64 | 64 | overlap | 17 | 46.29 | 1.20 | 47.49 | 175.2 | 8105 |
+| Full | 64 | 64 | overlap | 73 | 50.39 | 2.11 | 52.50 | 158.5 | 8112 |
 | Hybrid | 64 | 16 | sync | 16 | 85.90 | 3.36 | 89.26 | 93.2 | 3497 |
 | Hybrid | 64 | 64 | sync | 32 | 64.24 | 12.59 | 76.83 | 108.3 | 8104 |
-| Hybrid | 64 | 64 | overlap | 14 | 55.58 | 1.33 | 56.91 | 146.2 | 8094 |
+| Hybrid | 64 | 64 | overlap | 63 | 57.75 | 2.64 | 60.38 | 137.8 | 8095 |
 
 ## Live I/O comparison on four RTX 4090 cards
 
@@ -66,6 +66,21 @@ Three consecutive matched 64-transition batches per model and I/O mode after war
 | Full | 29–31 | overlap | 57.02 | 145.9 | 57.8% | 0.000 | 1.12 | +39.1% |
 | Hybrid | 26–28 | sync | 77.33 | 107.6 | 39.7% | 10.518 | 11.90 | — |
 | Hybrid | 26–28 | overlap | 60.90 | 136.6 | 52.6% | 0.000 | 1.18 | +27.0% |
+
+## Latest validation on 111 held-out paths
+
+Raw BN uses the online buffers. Calibrated BN uses only training trajectories. Each row covers 56,832 transitions. Compare MSE with the same model’s baselines.
+
+| Model | Seed | Epoch | BN | Observed | Persistence | Shuffled | Free | Static | H rank | Z rank |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| Full | 1000 | 1 | raw | 0.20095 | 0.03434 | 0.20097 | 0.50855 | 0.59960 | 8.90176 | 7.20748 |
+| Full | 1000 | 1 | cal | 0.16652 | 0.03302 | 0.16654 | 0.48952 | 0.55046 | 8.90176 | 7.61793 |
+| Full | 2000 | 1 | raw | 0.18013 | 0.02862 | 0.18015 | 0.59665 | 0.78901 | 7.35202 | 6.04664 |
+| Full | 2000 | 1 | cal | 0.12621 | 0.02467 | 0.12623 | 0.54047 | 0.65554 | 7.35202 | 6.19215 |
+| Hybrid | 1000 | 1 | raw | 0.15683 | 0.02659 | 0.15684 | 0.58975 | 0.75001 | 6.88975 | 6.00317 |
+| Hybrid | 1000 | 1 | cal | 0.11805 | 0.02383 | 0.11806 | 0.53647 | 0.64901 | 6.88975 | 6.20826 |
+| Hybrid | 2000 | 1 | raw | 0.16703 | 0.02974 | 0.16705 | 0.53405 | 0.70387 | 8.04385 | 6.54010 |
+| Hybrid | 2000 | 1 | cal | 0.12869 | 0.02809 | 0.12871 | 0.52023 | 0.63976 | 8.04385 | 6.70944 |
 
 Mean GPU utilization across the four RTX 4090 cards was 29.7% before the 16 to 64 chunk change and 47.2% afterwards. Each 101-second window includes one sample per second per card during normal training. Timing of data preparation and checkpoint writes can affect these short windows.
 
