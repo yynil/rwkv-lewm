@@ -18,6 +18,11 @@ lines=[f"# Standard PushT · Hybrid 3∶1 · {variant}", "",
        "", "The published vision-adapted SmolVLA mean is 68% on this task. This run uses a pretrained dynamics model, a task-specific RGB pose estimate and additional simulator interactions for PPO. Training costs differ. Each test uses 100 starts, seeds 1000–1099, and at most 300 actions per start. A dash denotes an unfinished evaluation.",
        "", "| Seed | SFT steps | SFT hits | PPO updates | RL interactions | PPO hits | SFT / PPO mean peak coverage |",
        "|---|---:|---:|---:|---:|---:|---:|"]
+lines[4:4] = [
+    ("V1 ends after seed 1000. The [V2 schedule](../../experiments/pusht_rl/README.md) keeps all four seeds."
+     if variant=="V1" else "V2 uses luminance and the largest connected component. Only seed 1000 overlaps with V1."),
+    ""
+]
 summaries=[]
 paired=[]
 for seed,c in zip([1000,2000,3000,4000],['#00767a','#dd7620','#6052aa','#d33760']):

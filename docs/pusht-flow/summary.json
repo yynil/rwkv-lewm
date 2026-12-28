@@ -2,8 +2,8 @@
   {
     "seed": 1000,
     "sft_step": 20000,
-    "updates": 22,
-    "interactions": 200037,
+    "updates": 48,
+    "interactions": 435917,
     "dev": {
       "dev-16": {
         "n": 32,
@@ -11,6 +11,20 @@
         "rate": 0.25,
         "steps": 8799,
         "mean_coverage": 0.8605132490370023
+      },
+      "dev-32": {
+        "n": 32,
+        "hits": 5,
+        "rate": 0.15625,
+        "steps": 8966,
+        "mean_coverage": 0.8457467363609104
+      },
+      "dev-48": {
+        "n": 32,
+        "hits": 8,
+        "rate": 0.25,
+        "steps": 8552,
+        "mean_coverage": 0.8776185303448111
       }
     },
     "sft": {
