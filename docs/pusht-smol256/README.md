@@ -25,10 +25,10 @@ World metrics average up to ten latest committed batches at the current length a
 
 | Model | Seed | World /264 | Paired | Epoch | Length | Loss | MSE | AR64 | Clip | SFT /20k | PPO /96 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full | 1000 | 21 | 19 | 1 | 64 | 0.69167 | 0.19422 | 0.30554 | 100% | 0 | 0 |
-| Full | 2000 | 21 | 19 | 1 | 64 | 0.65825 | 0.18298 | 0.32814 | 100% | 0 | 0 |
-| Hybrid | 1000 | 19 | 19 | 1 | 64 | 0.67659 | 0.18770 | 0.30351 | 100% | 0 | 0 |
-| Hybrid | 2000 | 19 | 19 | 1 | 64 | 0.70667 | 0.20062 | 0.28877 | 100% | 0 | 0 |
+| Full | 1000 | 37 | 32 | 1 | 64 | 0.62572 | 0.17214 | 0.41776 | 100% | 0 | 0 |
+| Full | 2000 | 34 | 30 | 1 | 64 | 0.62264 | 0.17617 | 0.43816 | 100% | 0 | 0 |
+| Hybrid | 1000 | 32 | 32 | 1 | 64 | 0.62245 | 0.17155 | 0.41743 | 100% | 0 | 0 |
+| Hybrid | 2000 | 30 | 30 | 1 | 64 | 0.65941 | 0.18797 | 0.38646 | 100% | 0 | 0 |
 
 ![Training curves](curves.png)
 
@@ -45,16 +45,29 @@ The first nine updates used 16 frames per visual chunk. Subsequent updates use 6
 
 ## RTX 4090 timing
 
-Exclude step 10 and the first update of each epoch. Update includes RGB loading and optimizer. Total includes the atomic checkpoint. Peak is allocated GPU memory. Validation is separate.
+Separate synchronous and overlapped I/O. Exclude update 10, epoch starts and cold asynchronous loads. Update includes exposed loading and any optimizer wait for the previous write. Save counts blocking time including snapshot creation and any epoch-end drain. Disk writes run concurrently in overlap mode. Cycle is foreground time per update. Validation is separate. Peak is allocated GPU memory.
 
-| Model | Length | Chunk | Batches | Update (s) | Save (s) | Total (s) | Frames/s | Peak MiB |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full | 64 | 16 | 16 | 77.98 | 3.62 | 81.60 | 102.0 | 3529 |
-| Full | 64 | 64 | 22 | 56.41 | 10.67 | 67.08 | 124.0 | 8105 |
-| Hybrid | 64 | 16 | 16 | 85.90 | 3.36 | 89.26 | 93.2 | 3497 |
-| Hybrid | 64 | 64 | 18 | 64.32 | 6.22 | 70.54 | 117.9 | 8104 |
+| Model | Length | Chunk | I/O | Batches | Update (s) | Save (s) | Cycle (s) | Frames/s | Peak MiB |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| Full | 64 | 16 | sync | 16 | 77.98 | 3.62 | 81.60 | 102.0 | 3529 |
+| Full | 64 | 64 | sync | 39 | 56.18 | 14.78 | 70.96 | 117.3 | 8105 |
+| Full | 64 | 64 | overlap | 10 | 46.44 | 1.16 | 47.61 | 174.8 | 8105 |
+| Hybrid | 64 | 16 | sync | 16 | 85.90 | 3.36 | 89.26 | 93.2 | 3497 |
+| Hybrid | 64 | 64 | sync | 32 | 64.24 | 12.59 | 76.83 | 108.3 | 8104 |
+| Hybrid | 64 | 64 | overlap | 8 | 55.43 | 1.33 | 56.76 | 146.6 | 8094 |
 
-Mean GPU utilization across the four RTX 4090 cards was 29.7% before the change and 47.2% afterwards. Each 101-second window includes one sample per second per card during normal training. Timing of data preparation and checkpoint writes can affect these short windows.
+## Live I/O comparison on four RTX 4090 cards
+
+Three consecutive matched 64-transition batches per model and I/O mode after warmup. Timing starts when the training thread requests the first batch and ends after the third durable checkpoint. GPU busy is time-weighted and includes data and I/O stalls. The summary records polling gaps and raw means. Each model uses different seeds and devices for the two modes. [Method](../../experiments/smol256/README.md#overlapping-rgb-loading-and-checkpoint-writes)
+
+| Model | Steps | I/O | Seconds/batch | Frames/s | GPU busy | RGB wait (s) | Blocking save (s) | Throughput gain |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| Full | 29–31 | sync | 79.33 | 104.9 | 38.1% | 10.565 | 23.42 | — |
+| Full | 29–31 | overlap | 57.02 | 145.9 | 57.8% | 0.000 | 1.12 | +39.1% |
+| Hybrid | 26–28 | sync | 77.33 | 107.6 | 39.7% | 10.518 | 11.90 | — |
+| Hybrid | 26–28 | overlap | 60.90 | 136.6 | 52.6% | 0.000 | 1.18 | +27.0% |
+
+Mean GPU utilization across the four RTX 4090 cards was 29.7% before the 16 to 64 chunk change and 47.2% afterwards. Each 101-second window includes one sample per second per card during normal training. Timing of data preparation and checkpoint writes can affect these short windows.
 
 ## Matched 512 px timing
 
