@@ -252,7 +252,7 @@ else echo preparing; fi""")
         REMOTE + ":" + FOLDER + "/experiments/length/results/",
     )
     remote(
-        """tmux new-session -d -s rwkv_length_16 "bash -ec \\"source experiments/length/env.sh; export CUDA_VISIBLE_DEVICES=0; exec python -u worker.py 16 >>logs/worker.log 2>&1\\" " """
+        """tmux new-session -d -s rwkv_length_16 "bash -ec \\"source experiments/length/env.sh; export CUDA_VISIBLE_DEVICES=0; if test -f ../parallel/available.py && python -B ../parallel/available.py; then exec python -u ../parallel/paired_train.py train >>logs/worker.log 2>&1; fi; exec python -u worker.py 16 >>logs/worker.log 2>&1\\" " """
     )
     return "launched"
 
