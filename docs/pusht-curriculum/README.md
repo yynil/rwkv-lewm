@@ -4,7 +4,7 @@
 
 The simulator bank contains 1536 continuous training trajectories of 256 steps and 111 held-out trajectories of 512 steps. The splits use disjoint start families. The CPU checks passed for gradient continuity, rollout replay, complete data coverage, simulator resets and report generation. Each world transition represents five primitive actions.
 
-**26 / 264 paired optimizer updates** · epoch 1/10 · 64 steps per window
+**Paused** · **26 / 264 paired optimizer updates** · epoch 1/10 · 64 steps per window
 
 Means over the latest 10 updates in this stage. Timing is per model. Memory is the maximum allocated during this interval.
 

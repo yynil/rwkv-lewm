@@ -76,7 +76,7 @@ Each length pairs Full, RWKV and Hybrid. The whole-episode reference completed 1
 
 ### Training with a 8-step reset interval
 
-**In progress** · 1,143/1,170 paired updates · 9/10 training epochs · 9/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 19:22 UTC+8.
+**Paused** · 1,143/1,170 paired updates · 9/10 training epochs · 9/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 19:22 UTC+8.
 
 | Epoch 9 Direct | Successes out of 111 |
 | --- | --- |
