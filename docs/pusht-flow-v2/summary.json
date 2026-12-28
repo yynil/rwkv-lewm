@@ -66,14 +66,94 @@
   {
     "seed": 2000,
     "sft_step": 20000,
-    "updates": 0,
-    "interactions": 0,
+    "updates": 96,
+    "interactions": 871193,
+    "dev": {
+      "dev-16": {
+        "n": 32,
+        "hits": 4,
+        "rate": 0.125,
+        "steps": 9202,
+        "mean_coverage": 0.7533791490016356
+      },
+      "dev-32": {
+        "n": 32,
+        "hits": 3,
+        "rate": 0.09375,
+        "steps": 9026,
+        "mean_coverage": 0.7830390769678451
+      },
+      "dev-48": {
+        "n": 32,
+        "hits": 3,
+        "rate": 0.09375,
+        "steps": 9293,
+        "mean_coverage": 0.8330770266975648
+      },
+      "dev-64": {
+        "n": 32,
+        "hits": 8,
+        "rate": 0.25,
+        "steps": 8557,
+        "mean_coverage": 0.8289077047937918
+      },
+      "dev-80": {
+        "n": 32,
+        "hits": 9,
+        "rate": 0.28125,
+        "steps": 8469,
+        "mean_coverage": 0.832751132659505
+      },
+      "dev-96": {
+        "n": 32,
+        "hits": 7,
+        "rate": 0.21875,
+        "steps": 8720,
+        "mean_coverage": 0.8168810202669615
+      }
+    },
     "sft": {
       "n": 100,
       "hits": 20,
       "rate": 0.2,
       "steps": 28053,
       "mean_coverage": 0.751682254357615
+    },
+    "rl": {
+      "n": 100,
+      "hits": 16,
+      "rate": 0.16,
+      "steps": 28274,
+      "mean_coverage": 0.7906171046652074
+    }
+  },
+  {
+    "seed": 3000,
+    "sft_step": 20000,
+    "updates": 46,
+    "interactions": 418999,
+    "dev": {
+      "dev-16": {
+        "n": 32,
+        "hits": 5,
+        "rate": 0.15625,
+        "steps": 9152,
+        "mean_coverage": 0.778093173098172
+      },
+      "dev-32": {
+        "n": 32,
+        "hits": 5,
+        "rate": 0.15625,
+        "steps": 9069,
+        "mean_coverage": 0.8008651105229271
+      }
+    },
+    "sft": {
+      "n": 100,
+      "hits": 15,
+      "rate": 0.15,
+      "steps": 28265,
+      "mean_coverage": 0.7829118865226593
     }
   }
 ]
