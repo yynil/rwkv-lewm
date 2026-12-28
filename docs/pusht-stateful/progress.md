@@ -8,33 +8,35 @@ Eight-layer Hybrid 3∶1, SADL 0.01, full BPTT. A trains only the world model. B
 
 ### Hybrid A/B/C
 
-**In progress** · 1,053/1,170 paired updates · 9/10 training epochs · 9/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 13:15 UTC+8.
+**Training complete, evaluation in progress** · 1,170/1,170 paired updates · 10/10 training epochs · 10/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 13:45 UTC+8.
 
-| Epoch 9 Direct | Successes out of 111 |
+| Epoch 10 Direct | Successes out of 111 |
 | --- | --- |
-| B | 16 |
-| C | 11 |
+| B | 15 |
+| C | 6 |
 
 Last 100 committed updates. The clip column measures the fraction of pre-clip norms above 1.
 
 | Arm | World loss | Prediction MSE | Action loss | Clip | Seconds/batch | Peak MiB |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 0.12324 | 0.03907 | 0.00000 | 83.0% | 2.9 | 3651 |
-| B | 0.13339 | 0.04486 | -0.06503 | 99.0% | 4.17 | 3812 |
-| C | 0.12324 | 0.03907 | 0.02686 | 83.0% | 4.05 | 3746 |
+| A | 0.11666 | 0.03561 | 0.00000 | 55.0% | 2.89 | 3733 |
+| B | 0.12846 | 0.04259 | -0.07253 | 95.0% | 4.13 | 3827 |
+| C | 0.11666 | 0.03561 | 0.02330 | 55.0% | 4.02 | 3774 |
 
-Validation at epoch 9 on 396,021 windows. Raw and calibrated BN use identical weights. Calibration uses 8,192 train-only windows.
+Validation at epoch 10 on 396,021 windows. Raw and calibrated BN use identical weights. Calibration uses 8,192 train-only windows.
 
 | Arm | BN | Carry MSE | Persistence | Wrong action | Sliding MSE | H rank | Z rank |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | raw | 0.06358 | 0.09482 | 0.08787 | 0.06615 | 11.88 | 9.04 |
-| A | cal | 0.06026 | 0.09553 | 0.08331 | 0.06049 | 11.88 | 9.24 |
-| B | raw | 0.05494 | 0.07878 | 0.0786 | 0.05434 | 10.95 | 8.74 |
-| B | cal | 0.05691 | 0.08466 | 0.08071 | 0.0556 | 10.95 | 8.91 |
-| C | raw | 0.06358 | 0.09482 | 0.08787 | 0.06615 | 11.88 | 9.04 |
-| C | cal | 0.06026 | 0.09553 | 0.08331 | 0.06049 | 11.88 | 9.24 |
+| A | raw | 0.05249 | 0.08996 | 0.07858 | 0.0546 | 11.15 | 9.36 |
+| A | cal | 0.05012 | 0.08871 | 0.07531 | 0.05182 | 11.15 | 9.4 |
+| B | raw | 0.05583 | 0.0794 | 0.07927 | 0.0563 | 11.48 | 8.94 |
+| B | cal | 0.05556 | 0.08328 | 0.0797 | 0.05516 | 11.48 | 9.23 |
+| C | raw | 0.05249 | 0.08996 | 0.07858 | 0.0546 | 11.15 | 9.36 |
+| C | cal | 0.05012 | 0.08871 | 0.07531 | 0.05182 | 11.15 | 9.4 |
 
 ![Hybrid A/B/C training and validation](ablation.png)
+
+Final controller shards completed 0/196. Frozen models scored 0/3.
 
 ## Length extrapolation
 
