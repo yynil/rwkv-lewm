@@ -1,8 +1,9 @@
-"""CPU-only supervisor. Check both independently verifiable predecessors before CUDA."""
+"""CPU-only supervisor. Lease a verified device before CUDA. Keep the single-host queue as a fallback."""
 
 import fcntl
 import hashlib
 import os
+import shutil
 from pathlib import Path
 import subprocess as sp
 import sys
@@ -15,6 +16,9 @@ PREV = ROOT.parent / "length/runs"
 RUN = ROOT / "runs/paired"
 BANK = ROOT / "runs/bank"
 LOCK = LOG / "training.lock"
+PARALLEL = os.environ.get("CURRICULUM_DEVICE", "local") == "4090:3"
+MIRROR = ROOT / "runs/remote-assigned.json"
+DEVICE_LOCK = ROOT.parent / "parallel/logs/device-3.lock"
 PEER = os.environ.get("CURRICULUM_PEER", "")
 REMOTE_CHECK = """import json,sys,subprocess as sp
 from pathlib import Path
@@ -40,6 +44,10 @@ print('ready' if set(state.splitlines())=={'ActiveState=inactive','Result=succes
 
 
 def v2():
+    if PARALLEL:
+        text = sp.check_output([sys.executable, "-B", "-c", REMOTE_CHECK],
+                               text=True, timeout=18).strip()
+        return None if text == "ready" else text or "unverified V2"
     if not PEER:
         return "missing V2 peer"
     text = sp.check_output(
@@ -84,9 +92,33 @@ def source():
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(ROOT.glob("*.py"))}
 
 
+def query(kind, columns):
+    return sp.check_output(
+        ["nvidia-smi", "-i", "3", f"--query-{kind}={columns}", "--format=csv,noheader,nounits"],
+        text=True, timeout=15,
+    ).strip()
+
+
+def independent_gpu():
+    if query("compute-apps", "pid"):
+        return "GPU3 occupied"
+    name, uuid, free, util = [v.strip() for v in query(
+        "gpu", "name,uuid,memory.free,utilization.gpu"
+    ).split(",")]
+    if "RTX 4090" not in name or not uuid.startswith("GPU-"):
+        return "unexpected GPU3 device"
+    if int(free) < 21500 or int(util) > 10 or shutil.disk_usage(ROOT).free < 35 * 2**30:
+        return "GPU3 load, memory or disk check pending"
+    if os.environ.get("CUDA_VISIBLE_DEVICES", "") not in ("", uuid):
+        return "device UUID mismatch"
+    return None
+
+
 def ready():
     waiting = []
-    for check in [length, v2]:
+    if MIRROR.exists():
+        return "remote assignment, local training disabled"
+    for check in ([v2] if PARALLEL else [length, v2]):
         try:
             reason = check()
             if reason:
@@ -109,11 +141,16 @@ def ready():
         waiting.append("need matching CPU tests")
     if waiting:
         return ", ".join(waiting)
-    return idle()
+    return independent_gpu() if PARALLEL else idle()
 
 
 def guard():
-    assert __debug__ and os.environ["CUDA_VISIBLE_DEVICES"] == "0"
+    assert __debug__
+    if PARALLEL:
+        assert os.environ["CUDA_VISIBLE_DEVICES"] == query("gpu", "uuid")
+        assert os.path.samefile(int(os.environ["DEVICE_FD"]), DEVICE_LOCK)
+    else:
+        assert os.environ["CUDA_VISIBLE_DEVICES"] == "0"
     assert os.path.samefile(int(os.environ["LONG_FD"]), LOCK)
     reason = ready()
     if reason:
@@ -134,7 +171,9 @@ def plot(script):
 
 
 def run():
-    assert __debug__ and os.environ.get("CUDA_VISIBLE_DEVICES") == "0"
+    assert __debug__ and os.environ.get("CUDA_VISIBLE_DEVICES") == ("" if PARALLEL else "0")
+    if MIRROR.exists():
+        raise RuntimeError("remote assignment, local training disabled")
     if (RUN / "complete.json").is_file():
         return
     with LOCK.open("a") as lock:
@@ -142,16 +181,24 @@ def run():
         while True:
             if why := ready():
                 announce(why)
-                time.sleep(75)
+                time.sleep(20 if PARALLEL else 75)
                 continue
             time.sleep(12)
             if not ready():
                 break
-        announce("GPU acceptance followed by paired training and evaluation")
         fd = lock.fileno()
+        fds = (fd,)
+        if PARALLEL:
+            DEVICE_LOCK.parent.mkdir(exist_ok=True)
+            lease = DEVICE_LOCK.open("a")
+            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fds += (lease.fileno(),)
+            os.environ["DEVICE_FD"] = str(lease.fileno())
+            os.environ["CUDA_VISIBLE_DEVICES"] = query("gpu", "uuid")
+        announce("GPU acceptance followed by paired training and evaluation")
         child = sp.Popen(
             [sys.executable, "-B", "-u", "run_long.py"],
-            pass_fds=(fd,),
+            pass_fds=fds,
             env=dict(os.environ, LONG_FD=str(fd)),
         )
         while child.poll() is None:

@@ -1,0 +1,14 @@
+[Unit]
+Description=Continuous PushT curriculum on GPU3 following the V2 evaluation
+ConditionPathExists=!%h/projects/rwkv-lewm/experiments/curriculum/runs/paired/complete.json
+StartLimitIntervalSec=14400
+StartLimitBurst=3
+[Service]
+WorkingDirectory=%h/projects/rwkv-lewm
+Environment=CUDA_VISIBLE_DEVICES= CURRICULUM_DEVICE=4090:3
+ExecStart=/bin/bash -ec 'source .venv/bin/activate && source experiments/curriculum/env.sh && exec python -B -u gate_long.py >>logs/service.log 2>&1'
+Nice=10
+Restart=on-failure
+RestartSec=120
+[Install]
+WantedBy=default.target

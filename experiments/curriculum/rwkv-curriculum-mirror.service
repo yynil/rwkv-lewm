@@ -1,0 +1,12 @@
+[Unit]
+Description=Read-only progress mirror for remote PushT curriculum
+ConditionPathExists=%h/projects/rwkv-lewm/experiments/curriculum/runs/remote-assigned.json
+ConditionPathExists=!%h/projects/rwkv-lewm/experiments/curriculum/runs/paired/complete.json
+[Service]
+WorkingDirectory=%h/projects/rwkv-lewm/experiments/curriculum
+EnvironmentFile=%h/projects/rwkv-lewm/experiments/curriculum/peer.env
+ExecStart=/bin/bash -ec 'until test -f runs/paired/complete.json; do bash mirror_long.sh; test -f runs/paired/complete.json || sleep 75; done'
+Restart=on-failure
+RestartSec=75
+[Install]
+WantedBy=default.target

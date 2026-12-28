@@ -59,6 +59,7 @@ def preflight(d, manifest, stamp):
     if dest.exists() and read(dest)["spec"] == p.spec:
         return
     sample = make_batch(d, manifest, np.array([0, 256, 512, 768]), 64, 0)
+    print("Checking paired CUDA replay", flush=True)
     p.step(sample, True, True)
     with tempfile.TemporaryDirectory(dir=ROOT / "results") as td:
         f = ROOT / td / "last.pt"
@@ -73,6 +74,7 @@ def preflight(d, manifest, stamp):
                 if k not in ("wall_s", "peak_MiB", "reserved_MiB"):
                     assert trial[name][k] == v, (name, k)
     # Largest prefix, production batch and every action loss. Discard all preflight weights.
+    print("Replay passed, checking full 128 x 256 batch", flush=True)
     ids, _ = next(schedule(10))
     raw = make_batch(d, manifest, ids, 256, 192)
     metrics = p.step(raw, check=True)
@@ -181,8 +183,11 @@ def training(d, manifest, stamp):
 
 
 def main():
-    assert __debug__ and torch.cuda.get_device_capability() == (8, 6)
-    assert torch.cuda.device_count() == 1 and "3090 Ti" in torch.cuda.get_device_name()
+    from gate_long import PARALLEL
+    name, capability = ("RTX 4090", (8, 9)) if PARALLEL else ("3090 Ti", (8, 6))
+    assert __debug__ and torch.cuda.get_device_capability() == capability
+    assert torch.cuda.device_count() == 1 and name in torch.cuda.get_device_name()
+    print("Verified device", torch.cuda.get_device_name(), capability, flush=True)
     torch.set_num_threads(1)
     d = Push()
     manifests = verify(d)
