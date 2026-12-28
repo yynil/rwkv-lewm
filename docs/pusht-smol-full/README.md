@@ -2,6 +2,8 @@
 
 [Protocol](../../experiments/smol_full/README.md) · [Aggregates](summary.json) · [Hybrid](../pusht-smol-d/README.md)
 
+**Paused. The [256 px experiment](../pusht-smol256/README.md) is running from fresh initializations. No 512 px closed-loop scores are available.**
+
 ## Simulator success
 
 Primary endpoint: clean SFT success over 100 fixed starts per seed. [SmolVLA with vision adaptation](https://arxiv.org/html/2612.05650v1#S4.SS3) reports 68 ± 5% at 20k steps. Our simulator pretraining and action horizons differ. PPO adds online training. Means and sample SD require all four seeds. Dashes indicate pending tests.
@@ -23,10 +25,10 @@ Metrics use up to ten recent committed updates at the current sequence length.
 
 | Seed | World /264 | Epoch | Length | Loss | MSE | AR64 | Clip | s/update | MiB | SFT /20000 | PPO /96 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1000 | 137 | 3 | 64 | 0.31907 | 0.04242 | 0.68170 | 100% | 166.89 | 8384 | 0 | 0 |
-| 2000 | 138 | 3 | 64 | 0.23846 | 0.03863 | 0.53469 | 100% | 166.33 | 8384 | 0 | 0 |
-| 3000 | 139 | 3 | 64 | 0.24865 | 0.03660 | 0.54954 | 100% | 163.87 | 8384 | 0 | 0 |
-| 4000 | 139 | 3 | 64 | 0.31890 | 0.04763 | 0.68530 | 100% | 164.62 | 8384 | 0 | 0 |
+| 1000 | 142 | 3 | 64 | 0.30815 | 0.04093 | 0.67901 | 100% | 168.07 | 8384 | 0 | 0 |
+| 2000 | 143 | 3 | 64 | 0.22477 | 0.03755 | 0.50638 | 100% | 167.61 | 8384 | 0 | 0 |
+| 3000 | 144 | 3 | 64 | 0.23896 | 0.03618 | 0.53168 | 100% | 164.43 | 8384 | 0 | 0 |
+| 4000 | 144 | 3 | 64 | 0.30558 | 0.04475 | 0.69952 | 100% | 165.84 | 8384 | 0 | 0 |
 
 ![Training and validation curves](curves.png)
 
