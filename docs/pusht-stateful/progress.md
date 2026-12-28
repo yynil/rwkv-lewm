@@ -76,10 +76,30 @@ Each length pairs Full, RWKV and Hybrid. The whole-episode reference completed 1
 
 ### Training with a 8-step reset interval
 
-Awaiting formal training. No acceptance batches counted.
+**In progress** · 2/1,170 paired updates · 0/10 training epochs · 0/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 14:18 UTC+8.
+
+Last 2 committed updates. The clip column measures the fraction of pre-clip norms above 1.
+
+| Arm | Total loss | Prediction MSE | Action loss | Clip | Seconds/batch | Peak MiB |
+| --- | --- | --- | --- | --- | --- | --- |
+| Full | 1.30703 | 0.23260 | 0.11218 | 100.0% | 4.02 | 2723 |
+| RWKV | 1.30722 | 0.23268 | 0.11234 | 100.0% | 4.76 | 3708 |
+| Hybrid | 1.30708 | 0.23259 | 0.11228 | 100.0% | 4.66 | 3467 |
+
+![Training with a 8-step reset interval training and validation](cap8.png)
 
 ### Training with a 16-step reset interval
 
-Awaiting formal training. No acceptance batches counted.
+**In progress** · 2/1,170 paired updates · 0/10 training epochs · 0/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 14:18 UTC+8.
+
+Last 2 committed updates. The clip column measures the fraction of pre-clip norms above 1.
+
+| Arm | Total loss | Prediction MSE | Action loss | Clip | Seconds/batch | Peak MiB |
+| --- | --- | --- | --- | --- | --- | --- |
+| Full | 1.30735 | 0.23314 | 0.11207 | 100.0% | 7.39 | 2532 |
+| RWKV | 1.30750 | 0.23319 | 0.11218 | 100.0% | 8.92 | 3477 |
+| Hybrid | 1.30741 | 0.23317 | 0.11212 | 100.0% | 9.29 | 3555 |
+
+![Training with a 16-step reset interval training and validation](cap16.png)
 
 All runs use one training seed. The validation table includes only paired epochs. Timing is measured per arm and excludes downstream evaluation.
