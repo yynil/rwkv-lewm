@@ -2,6 +2,8 @@
 
 [Protocol and code](../../experiments/smol_d/README.md) · [Aggregate metrics](summary.json)
 
+**Paused at steps 33/34/34/34 until the [Full attention baseline](../pusht-smol-full/README.md) completes both control evaluations.**
+
 Four adapter and policy seeds share the dynamics initialization and trajectory order. The entire visual tower trains with the world model and subsequently with the Flow actor. Training uses 64, 128 and 256 steps with full BPTT. Per-seed means below use up to ten recent committed updates in the current stage.
 
 | Seed | World /264 | Epoch | Length | Loss | MSE | AR64 | Clip | s/update | MiB | SFT /20000 | PPO /96 |
