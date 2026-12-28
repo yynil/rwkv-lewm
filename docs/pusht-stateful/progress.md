@@ -76,63 +76,63 @@ Each length pairs Full, RWKV and Hybrid. The whole-episode reference completed 1
 
 ### Training with a 8-step reset interval
 
-**In progress** · 478/1,170 paired updates · 4/10 training epochs · 4/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 16:27 UTC+8.
-
-| Epoch 4 Direct | Successes out of 111 |
-| --- | --- |
-| Full | 8 |
-| RWKV | 6 |
-| Hybrid | 9 |
-
-Last 100 committed updates. The clip column measures the fraction of pre-clip norms above 1.
-
-| Arm | Total loss | Prediction MSE | Action loss | Clip | Seconds/batch | Peak MiB |
-| --- | --- | --- | --- | --- | --- | --- |
-| Full | 0.20555 | 0.08739 | -0.00896 | 100.0% | 3.7 | 2938 |
-| RWKV | 0.20716 | 0.08676 | -0.00738 | 100.0% | 4.45 | 3953 |
-| Hybrid | 0.20200 | 0.08488 | -0.00848 | 100.0% | 4.27 | 3699 |
-
-Validation at epoch 4 on 396,021 windows. Raw and calibrated BN use identical weights. Calibration uses 8,192 train-only windows.
-
-| Arm | BN | Carry MSE | Persistence | Wrong action | Sliding MSE | H rank | Z rank |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Full | raw | 0.07465 | 0.07834 | 0.08298 | 0.07231 | 9.11 | 6.22 |
-| Full | cal | 0.08731 | 0.09591 | 0.09654 | 0.08464 | 9.11 | 6.61 |
-| RWKV | raw | 0.09435 | 0.09893 | 0.1039 | 0.09297 | 8.74 | 6.65 |
-| RWKV | cal | 0.08862 | 0.0995 | 0.09974 | 0.08698 | 8.74 | 6.87 |
-| Hybrid | raw | 0.08303 | 0.08857 | 0.09155 | 0.08164 | 8.86 | 6.49 |
-| Hybrid | cal | 0.08601 | 0.09716 | 0.09589 | 0.08467 | 8.86 | 6.8 |
-
-![Training with a 8-step reset interval training and validation](cap8.png)
-
-### Training with a 16-step reset interval
-
-**In progress** · 635/1,170 paired updates · 5/10 training epochs · 5/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 16:26 UTC+8.
+**In progress** · 587/1,170 paired updates · 5/10 training epochs · 5/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 16:57 UTC+8.
 
 | Epoch 5 Direct | Successes out of 111 |
 | --- | --- |
 | Full | 8 |
-| RWKV | 8 |
-| Hybrid | 9 |
+| RWKV | 10 |
+| Hybrid | 11 |
 
 Last 100 committed updates. The clip column measures the fraction of pre-clip norms above 1.
 
 | Arm | Total loss | Prediction MSE | Action loss | Clip | Seconds/batch | Peak MiB |
 | --- | --- | --- | --- | --- | --- | --- |
-| Full | 0.15376 | 0.06818 | -0.02650 | 100.0% | 6.77 | 2710 |
-| RWKV | 0.15162 | 0.06564 | -0.02675 | 100.0% | 8.4 | 3673 |
-| Hybrid | 0.15091 | 0.06572 | -0.02649 | 99.0% | 8.25 | 3748 |
+| Full | 0.17117 | 0.07310 | -0.01777 | 100.0% | 3.63 | 2920 |
+| RWKV | 0.17181 | 0.07235 | -0.01698 | 100.0% | 4.32 | 3913 |
+| Hybrid | 0.16818 | 0.07134 | -0.01770 | 100.0% | 4.15 | 3668 |
 
 Validation at epoch 5 on 396,021 windows. Raw and calibrated BN use identical weights. Calibration uses 8,192 train-only windows.
 
 | Arm | BN | Carry MSE | Persistence | Wrong action | Sliding MSE | H rank | Z rank |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Full | raw | 0.0627 | 0.0684 | 0.07413 | 0.06191 | 9.44 | 6.76 |
-| Full | cal | 0.0748 | 0.08829 | 0.08799 | 0.07391 | 9.44 | 7.26 |
-| RWKV | raw | 0.06906 | 0.0739 | 0.0826 | 0.06634 | 9.16 | 7.1 |
-| RWKV | cal | 0.0774 | 0.08945 | 0.09208 | 0.07526 | 9.16 | 7.36 |
-| Hybrid | raw | 0.07263 | 0.07915 | 0.08526 | 0.07177 | 9.32 | 6.95 |
-| Hybrid | cal | 0.07663 | 0.0914 | 0.09108 | 0.07485 | 9.32 | 7.28 |
+| Full | raw | 0.06478 | 0.07075 | 0.07628 | 0.0611 | 9.16 | 6.55 |
+| Full | cal | 0.07614 | 0.08828 | 0.08873 | 0.07293 | 9.16 | 7.07 |
+| RWKV | raw | 0.07818 | 0.08493 | 0.09136 | 0.07559 | 8.79 | 6.84 |
+| RWKV | cal | 0.07803 | 0.09234 | 0.09301 | 0.07557 | 8.79 | 7.23 |
+| Hybrid | raw | 0.0706 | 0.07742 | 0.08335 | 0.0683 | 9.88 | 7.24 |
+| Hybrid | cal | 0.07832 | 0.09185 | 0.09195 | 0.07612 | 9.88 | 7.5 |
+
+![Training with a 8-step reset interval training and validation](cap8.png)
+
+### Training with a 16-step reset interval
+
+**In progress** · 792/1,170 paired updates · 6/10 training epochs · 6/10 epochs with all six validation passes. Checkpoint recorded 2026-12-28 16:56 UTC+8.
+
+| Epoch 6 Direct | Successes out of 111 |
+| --- | --- |
+| Full | 11 |
+| RWKV | 9 |
+| Hybrid | 10 |
+
+Last 100 committed updates. The clip column measures the fraction of pre-clip norms above 1.
+
+| Arm | Total loss | Prediction MSE | Action loss | Clip | Seconds/batch | Peak MiB |
+| --- | --- | --- | --- | --- | --- | --- |
+| Full | 0.11907 | 0.05658 | -0.03834 | 98.0% | 6.7 | 2773 |
+| RWKV | 0.11716 | 0.05485 | -0.03921 | 100.0% | 8.45 | 3747 |
+| Hybrid | 0.11803 | 0.05556 | -0.03836 | 100.0% | 8.37 | 3825 |
+
+Validation at epoch 6 on 396,021 windows. Raw and calibrated BN use identical weights. Calibration uses 8,192 train-only windows.
+
+| Arm | BN | Carry MSE | Persistence | Wrong action | Sliding MSE | H rank | Z rank |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Full | raw | 0.08914 | 0.10515 | 0.10432 | 0.08886 | 11.0 | 8.19 |
+| Full | cal | 0.0707 | 0.08986 | 0.08677 | 0.06996 | 11.0 | 8.1 |
+| RWKV | raw | 0.08792 | 0.10599 | 0.10516 | 0.08555 | 10.66 | 8.17 |
+| RWKV | cal | 0.07347 | 0.09188 | 0.09136 | 0.07101 | 10.66 | 8.09 |
+| Hybrid | raw | 0.07795 | 0.09317 | 0.09503 | 0.076 | 10.21 | 7.78 |
+| Hybrid | cal | 0.07251 | 0.09133 | 0.09012 | 0.07026 | 10.21 | 7.87 |
 
 ![Training with a 16-step reset interval training and validation](cap16.png)
 
