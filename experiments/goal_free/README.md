@@ -1,5 +1,7 @@
 # Goal-free Hybrid prediction
 
+The [128-step SO-100 continuation](LONG128.md) documents the longer action-prefix head, asynchronous grid loading, full BPTT checks and matched four-GPU batch measurements.
+
 The experimental branch adds an action-prefix predictor to the [frozen-vision Hybrid](../smol_hybrid) world model. It draws on [Fast-JEPA](https://arxiv.org/html/2611.25927v1#S3.SS3). It omits the goal-conditioned action generator, INTACT supervision and planning. The predictor has no goal input. Task-specific supervision is deferred to the frozen-world policy stage.
 
 ## Integration
