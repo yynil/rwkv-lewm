@@ -13,7 +13,7 @@ The schedule pins all 2,600 batch identities and the ordered data split. Each ru
 | SADL | Validated epochs | All checkpoints verified |
 |---|---:|---|
 | 0.01 | 10 | Yes |
-| 0.03 | 4 | Pending |
+| 0.03 | 7 | Pending |
 | 0.10 | Pending | Pending |
 
 ## Training and validation spectra
@@ -36,6 +36,9 @@ Loss, one-step MSE and gradient clipping frequency are training metrics. H is th
 | 0.03 | 2 | 0.18937 | 0.02675 | 5.8% | 137.93 | 14.45 | 119.02 | 32.47% | 75.47 | 5.97 | 58.87 | 35.70% |
 | 0.03 | 3 | 0.13692 | 0.01819 | 0.0% | 145.33 | 15.22 | 119.91 | 34.08% | 72.32 | 6.96 | 56.14 | 33.52% |
 | 0.03 | 4 | 0.11614 | 0.01509 | 0.0% | 136.37 | 16.38 | 121.36 | 32.22% | 63.22 | 7.30 | 55.76 | 33.38% |
+| 0.03 | 5 | 0.10261 | 0.01337 | 0.4% | 133.75 | 17.46 | 122.38 | 30.91% | 55.33 | 7.70 | 56.36 | 34.72% |
+| 0.03 | 6 | 0.09262 | 0.01211 | 0.0% | 127.26 | 17.80 | 122.36 | 30.44% | 47.61 | 8.01 | 56.12 | 34.20% |
+| 0.03 | 7 | 0.08576 | 0.01083 | 0.0% | 133.63 | 17.81 | 121.73 | 30.30% | 47.97 | 8.12 | 55.26 | 34.32% |
 
 ## Validation prediction and action intervention
 
@@ -57,6 +60,9 @@ Ratios below 1 beat the corresponding static baseline. One-step persistence uses
 | 0.03 | 2 | 2.3009 | 1.1640 | 1.6001 | 1.2710 | +0.0540% | +0.4710% | +0.3030% | +0.3907% |
 | 0.03 | 3 | 2.0788 | 1.1267 | 1.6841 | 1.1768 | +0.0405% | +0.2802% | +0.0912% | +0.2498% |
 | 0.03 | 4 | 1.9242 | 1.1007 | 1.5613 | 1.0894 | +0.0148% | +0.1082% | +0.1171% | +0.2055% |
+| 0.03 | 5 | 1.8624 | 1.0826 | 1.6598 | 1.0627 | +0.0250% | +0.1004% | +0.1118% | +0.1709% |
+| 0.03 | 6 | 1.8896 | 1.0779 | 1.7231 | 1.0547 | +0.0201% | -0.0568% | -0.0783% | +0.0677% |
+| 0.03 | 7 | 1.7988 | 1.0713 | 1.7521 | 1.0410 | +0.0164% | +0.0332% | -0.0691% | +0.1267% |
 
 ## Completed runs at epoch 10
 
@@ -71,7 +77,7 @@ Ratios below 1 beat the corresponding static baseline. One-step persistence uses
 
 In the 0.01 run, H covariance rank rose from 12.60 at epoch 3 to 16.01 at epoch 10. H singular-value rank remained close to 116 over the same interval. Z centered energy fell from 85.72 at epoch 1 to 42.01 at epoch 10. None of the four mean validation errors beat their static baselines. The last step of the history branch slightly beat the static baseline with both correct and mismatched actions. The mean recursive and direct errors changed by less than 0.11% after shuffling, in both cases favoring mismatched actions.
 
-The [paired PushT transfer protocol](PUSHT_SFT.md) evaluates each verified parent with the same adaptation budget and final supervised policy. The 0.01 parent has entered adaptation. No comparison of control performance has been made. The 0.10 pretraining run is pending.
+The [paired PushT transfer protocol](PUSHT_SFT.md) evaluates each verified parent with the same adaptation and supervised policy training budgets. The 0.01 policy completed all four simulator conditions. The 0.03 parent remains in pretraining and the 0.10 run is pending. Comparisons of downstream control are deferred until all three evaluations are complete.
 
 ## Reusing the metrics
 
