@@ -83,6 +83,10 @@ Only epochs with complete raw and recalibrated BN validation are shown. The epoc
 | 0.03 | 7 | 10/12 | cal | 0.7807 | 0.6425 | 0.4372 | +96.603% | +8.020% | +60.977% |
 | 0.03 | 8 | 6/12 | raw | 0.7412 | 0.6373 | 0.4207 | +105.509% | +8.949% | +72.869% |
 | 0.03 | 8 | 6/12 | cal | 0.7508 | 0.6393 | 0.4520 | +104.423% | +8.986% | +66.246% |
+| 0.03 | 9 | 9/12 | raw | 0.7389 | 0.6369 | 0.3895 | +114.150% | +10.108% | +92.608% |
+| 0.03 | 9 | 9/12 | cal | 0.7365 | 0.6347 | 0.8284 | +112.267% | +10.020% | +27.486% |
+| 0.03 | 10 | 8/12 | raw | 0.6980 | 0.6264 | 0.3861 | +119.352% | +10.579% | +95.208% |
+| 0.03 | 10 | 8/12 | cal | 0.7130 | 0.6289 | 0.4687 | +117.421% | +10.715% | +66.002% |
 
 ## Policy evaluation status
 
@@ -91,7 +95,7 @@ Only verified final policies with all four complete evaluations are included. Su
 | Pretraining SADL | SFT updates completed | Clean | Dark | Shadow | Noise |
 |---|---:|---:|---:|---:|---:|
 | 0.01 | 20,000 | 3 | 1 | 0 | 0 |
-| 0.03 | Pending | — | — | — | — |
+| 0.03 | 20,000 | 3 | 3 | 0 | 0 |
 | 0.10 | Pending | — | — | — | — |
 
 ### Completed evaluations
@@ -104,5 +108,9 @@ Wilson intervals are 95% intervals for each condition. Mean peak coverage uses e
 | 0.01 | dark | 1% | 0.2% to 5.4% | 29.5% |
 | 0.01 | shadow | 0% | 0.0% to 3.7% | 15.7% |
 | 0.01 | noise | 0% | 0.0% to 3.7% | 20.4% |
+| 0.03 | clean | 3% | 1.0% to 8.5% | 29.8% |
+| 0.03 | dark | 3% | 1.0% to 8.5% | 29.8% |
+| 0.03 | shadow | 0% | 0.0% to 3.7% | 15.9% |
+| 0.03 | noise | 0% | 0.0% to 3.7% | 23.1% |
 
 Matched policy comparisons will follow verification of all three runs.
