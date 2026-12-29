@@ -8,7 +8,7 @@ The loss keeps the one-step prediction, recursive MSE at 4, 8, 16, 32 and 64 ste
 
 The schedule pins all 2,600 batch identities and the ordered data split. New runs start with fresh model, optimizer and RNG state. The baseline did not record an initial parameter digest. A four-device replay of its first batch is scheduled after the baseline finishes. It checks the original logged forward values and supplies a reference digest for both new runs. Each training process retains its own atomic checkpoints, including optimizer and per-rank RNG state. The comparison checks CPU, CUDA and independent SIGReg projection streams against the baseline at epochs 5, 6 and 10.
 
-## Interim baseline at epoch 5
+## Interim baseline at epoch 8
 
 Only the 0.01 run has results in this snapshot. The table reports training loss and prediction MSE, then validation effective ranks before projection (H) and after projection (Z). The covariance and singular value columns use entropy effective rank on normalized covariance eigenvalues and normalized singular values, respectively.
 
@@ -19,17 +19,22 @@ Only the 0.01 run has results in this snapshot. The table reports training loss 
 | 3 | 0.13924 | 0.01705 | 12.60 | 115.38 | 6.60 | 52.64 | 38.67% | 34.95% |
 | 4 | 0.11943 | 0.01476 | 13.29 | 116.37 | 7.05 | 52.78 | 37.59% | 34.88% |
 | 5 | 0.10621 | 0.01322 | 14.12 | 117.15 | 7.49 | 53.56 | 35.91% | 35.03% |
+| 6 | 0.09560 | 0.01226 | 14.18 | 116.02 | 7.78 | 52.67 | 33.95% | 33.76% |
+| 7 | 0.08789 | 0.01114 | 14.32 | 115.47 | 8.16 | 53.13 | 33.45% | 34.35% |
+| 8 | 0.08209 | 0.01048 | 15.14 | 115.84 | 8.75 | 53.93 | 31.78% | 32.88% |
 
-Validation errors below are averaged over each branch’s horizons at epoch 5. One-step persistence uses the last real observation at each step. Direct and recursive predictions share the segment start as a static anchor. The history branch uses the observation at step 32 and the preceding real history. Its action intervention changes only future controls. Matched validation chunks apply the same cyclic shift of action sequences across examples.
+Validation errors below are averaged over each branch’s horizons at epoch 8. One-step persistence uses the last real observation at each step. Direct and recursive predictions share the segment start as a static anchor. The history branch uses the observation at step 32 and the preceding real history. Its action intervention changes only future controls. Matched validation chunks apply the same cyclic shift of action sequences across examples.
 
 | Branch | Correct MSE | Static MSE | Ratio | Shuffled MSE | Change after shuffle |
 |---|---:|---:|---:|---:|---:|
-| Observed one-step | 0.0366492 | 0.0199824 | 1.8341 | 0.0366570 | +0.0214% |
-| Direct, 64 steps | 0.0985103 | 0.0895693 | 1.0998 | 0.0985084 | -0.0018% |
-| Recursive, 64 steps | 0.1741810 | 0.0895693 | 1.9447 | 0.1742887 | +0.0619% |
-| With history, 32 steps | 0.0804343 | 0.0720908 | 1.1157 | 0.0804857 | +0.0639% |
+| Observed one-step | 0.0284409 | 0.0167868 | 1.6942 | 0.0284405 | -0.0015% |
+| Direct, 64 steps | 0.0811973 | 0.0767481 | 1.0580 | 0.0812371 | +0.0490% |
+| Recursive, 64 steps | 0.1320478 | 0.0767481 | 1.7205 | 0.1320129 | -0.0264% |
+| With history, 32 steps | 0.0637048 | 0.0605503 | 1.0521 | 0.0638041 | +0.1558% |
 
-H covariance rank recovered from its epoch 3 low. All four mean prediction errors still exceed the corresponding static baseline. The absolute change after shuffling is below 0.1% in every branch. These aggregates alone cannot establish robust use of actions. Conclusions about the effect of changing SADL require matched epochs in all three runs. This single-seed comparison has no closed-loop results.
+H covariance rank rose after epoch 3. The singular-value rank remained close to 116, and Z centered energy fell from 60.85 at epoch 5 to 47.39 at epoch 8. No gradient clipping occurred in epochs 3 through 8.
+
+All four mean prediction errors still exceed the corresponding static baseline. At the final step of the history branch, the error ratio fell to 0.9942 with correct actions and 0.9955 with mismatched actions. Both are slightly below 1. This single horizon does not establish reliable action use. Conclusions about the effect of changing SADL require matched epochs in all three runs. This single-seed comparison has no closed-loop results.
 
 ## Reusing the metrics
 
