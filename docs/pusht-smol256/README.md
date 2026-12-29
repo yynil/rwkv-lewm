@@ -4,7 +4,7 @@
 
 Both 512 px runs are paused before control evaluation. Missing scores are unavailable. The 256 px models start from the pretrained tower with fresh optimizer states.
 
-**[Seed 1000 SADL screen](sadl-screen/README.md)** · Finish the four current world jobs first. The remaining seeds, SFT and PPO are paused pending review.
+**[Seed 1000 SADL screen](sadl-screen/README.md)** · **Paused.** Both seeds for both 0.01 baselines completed all ten epochs. The higher-weight trials stopped before the first validation. The next experiment uses SO-100 pretraining before PushT adaptation. No policy training is queued for these runs.
 
 ## Simulator success
 
