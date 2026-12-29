@@ -2,39 +2,70 @@
 
 ## Protocol
 
-The baseline uses SADL 0.01. Two independent runs at 0.03 and 0.10 are queued in that order. Each run has a fixed ten-epoch budget. All three use seed 1000, the same frozen 256 px visual features, a 3-to-1 RWKV and local attention Hybrid, and 64-step full backpropagation. The input contains no task goal or INTACT supervision. The optimizer is AdamW with a fixed learning rate of 5e-5 and gradient clipping at norm 1. Each update uses four shards of 32 windows with global batch statistics.
+The schedule uses three independent runs in the order 0.01, 0.03 and 0.10. Each run has a fixed ten-epoch budget. All three use seed 1000, the same frozen 256 px visual features, a 3-to-1 RWKV and local attention Hybrid, and 64-step full backpropagation. The input contains no task goal or INTACT supervision. The optimizer is AdamW with a fixed learning rate of 5e-5 and gradient clipping at norm 1. Each update uses four shards of 32 windows with global batch statistics.
 
-The loss keeps the one-step prediction, recursive MSE at 4, 8, 16, 32 and 64 steps with a coefficient of 0.05 each, direct prediction with a coefficient of 0.25, and SIGReg at 0.015. The SADL bridge applies its coefficient once. The training loop checks that the weighted term equals the coefficient times the raw spectral penalty. The current baseline and future variants use 16,252 training episodes and 987 held-out validation episodes. Each epoch keeps 33,280 of 33,370 candidate training windows, giving 260 updates. Validation covers all 2,572 fixed windows with the original BN running statistics.
+The loss keeps the one-step prediction, recursive MSE at 4, 8, 16, 32 and 64 steps with a coefficient of 0.05 each, direct prediction with a coefficient of 0.25, and SIGReg at 0.015. The SADL bridge applies its coefficient once. The training loop checks that the weighted term equals the coefficient times the raw spectral penalty. The three runs use 16,252 training episodes and 987 held-out validation episodes. Each epoch keeps 33,280 of 33,370 candidate training windows, giving 260 updates. Validation covers all 2,572 fixed windows with the original BN running statistics.
 
-The schedule pins all 2,600 batch identities and the ordered data split. New runs start with fresh model, optimizer and RNG state. The baseline did not record an initial parameter digest. A four-device replay of its first batch is scheduled after the baseline finishes. It checks the original logged forward values and supplies a reference digest for both new runs. Each training process retains its own atomic checkpoints, including optimizer and per-rank RNG state. The comparison checks CPU, CUDA and independent SIGReg projection streams against the baseline at epochs 5, 6 and 10.
+The schedule pins all 2,600 batch identities and the ordered data split. Each run starts with fresh model, optimizer and RNG state. A four-device replay after the baseline finished reproduced its logged first forward pass. The baseline did not record an initial parameter digest. The replay provides the reference for the model, optimizer and SIGReg stream. The 0.03 run matched the replay at initialization and on the first step, including per-device random streams. Retained checkpoints include optimizer and RNG state. The schedule checks CPU, CUDA and SIGReg streams against the baseline at epochs 5, 6 and 10.
 
-## Interim baseline at epoch 8
+## Progress
 
-Only the 0.01 run has results in this snapshot. The table reports training loss and prediction MSE, then validation effective ranks before projection (H) and after projection (Z). The covariance and singular value columns use entropy effective rank on normalized covariance eigenvalues and normalized singular values, respectively.
+| SADL | Validated epochs | All checkpoints verified |
+|---|---:|---|
+| 0.01 | 10 | Yes |
+| 0.03 | 1 | Pending |
+| 0.10 | Pending | Pending |
 
-| Epoch | Train loss | Train one-step MSE | H cov | H SVD | Z cov | Z SVD | H top 1 | Z top 1 |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 0.53155 | 0.13771 | 18.03 | 128.54 | 5.45 | 77.28 | 34.35% | 46.64% |
-| 2 | 0.18416 | 0.02504 | 12.94 | 116.67 | 5.63 | 56.30 | 36.22% | 38.48% |
-| 3 | 0.13924 | 0.01705 | 12.60 | 115.38 | 6.60 | 52.64 | 38.67% | 34.95% |
-| 4 | 0.11943 | 0.01476 | 13.29 | 116.37 | 7.05 | 52.78 | 37.59% | 34.88% |
-| 5 | 0.10621 | 0.01322 | 14.12 | 117.15 | 7.49 | 53.56 | 35.91% | 35.03% |
-| 6 | 0.09560 | 0.01226 | 14.18 | 116.02 | 7.78 | 52.67 | 33.95% | 33.76% |
-| 7 | 0.08789 | 0.01114 | 14.32 | 115.47 | 8.16 | 53.13 | 33.45% | 34.35% |
-| 8 | 0.08209 | 0.01048 | 15.14 | 115.84 | 8.75 | 53.93 | 31.78% | 32.88% |
+## Training and validation spectra
 
-Validation errors below are averaged over each branch’s horizons at epoch 8. One-step persistence uses the last real observation at each step. Direct and recursive predictions share the segment start as a static anchor. The history branch uses the observation at step 32 and the preceding real history. Its action intervention changes only future controls. Matched validation chunks apply the same cyclic shift of action sequences across examples.
+Loss, one-step MSE and gradient clipping frequency are training metrics. H is the representation before projection and Z is the projected latent. Energy, effective rank and the leading component’s share of variance are computed on the validation split. The two effective ranks use the entropy of normalized covariance eigenvalues and normalized singular values, respectively.
 
-| Branch | Correct MSE | Static MSE | Ratio | Shuffled MSE | Change after shuffle |
-|---|---:|---:|---:|---:|---:|
-| Observed one-step | 0.0284409 | 0.0167868 | 1.6942 | 0.0284405 | -0.0015% |
-| Direct, 64 steps | 0.0811973 | 0.0767481 | 1.0580 | 0.0812371 | +0.0490% |
-| Recursive, 64 steps | 0.1320478 | 0.0767481 | 1.7205 | 0.1320129 | -0.0264% |
-| With history, 32 steps | 0.0637048 | 0.0605503 | 1.0521 | 0.0638041 | +0.1558% |
+| SADL | Epoch | Loss | Train MSE | Clipped | H energy | H cov | H SVD | H top 1 | Z energy | Z cov | Z SVD | Z top 1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.01 | 1 | 0.53155 | 0.13771 | 84.2% | 154.34 | 18.03 | 128.54 | 34.35% | 85.72 | 5.45 | 77.28 | 46.64% |
+| 0.01 | 2 | 0.18416 | 0.02504 | 1.9% | 135.53 | 12.94 | 116.67 | 36.22% | 75.34 | 5.63 | 56.30 | 38.48% |
+| 0.01 | 3 | 0.13924 | 0.01705 | 0.0% | 148.05 | 12.60 | 115.38 | 38.67% | 76.81 | 6.60 | 52.64 | 34.95% |
+| 0.01 | 4 | 0.11943 | 0.01476 | 0.0% | 143.34 | 13.29 | 116.37 | 37.59% | 68.17 | 7.05 | 52.78 | 34.88% |
+| 0.01 | 5 | 0.10621 | 0.01322 | 0.0% | 141.17 | 14.12 | 117.15 | 35.91% | 60.85 | 7.49 | 53.56 | 35.03% |
+| 0.01 | 6 | 0.09560 | 0.01226 | 0.0% | 131.61 | 14.18 | 116.02 | 33.95% | 53.31 | 7.78 | 52.67 | 33.76% |
+| 0.01 | 7 | 0.08789 | 0.01114 | 0.0% | 134.22 | 14.32 | 115.47 | 33.45% | 49.95 | 8.16 | 53.13 | 34.35% |
+| 0.01 | 8 | 0.08209 | 0.01048 | 0.0% | 136.20 | 15.14 | 115.84 | 31.78% | 47.39 | 8.75 | 53.93 | 32.88% |
+| 0.01 | 9 | 0.07674 | 0.00974 | 0.0% | 134.04 | 15.69 | 115.87 | 30.89% | 42.01 | 8.96 | 54.80 | 33.04% |
+| 0.01 | 10 | 0.07294 | 0.00904 | 0.0% | 135.50 | 16.01 | 115.83 | 30.55% | 42.01 | 8.94 | 54.21 | 33.57% |
+| 0.03 | 1 | 0.56114 | 0.14738 | 79.6% | 153.83 | 18.93 | 130.04 | 34.10% | 85.28 | 5.88 | 80.20 | 45.42% |
 
-H covariance rank rose after epoch 3. The singular-value rank remained close to 116, and Z centered energy fell from 60.85 at epoch 5 to 47.39 at epoch 8. No gradient clipping occurred in epochs 3 through 8.
+## Validation prediction and action intervention
 
-All four mean prediction errors still exceed the corresponding static baseline. At the final step of the history branch, the error ratio fell to 0.9942 with correct actions and 0.9955 with mismatched actions. Both are slightly below 1. This single horizon does not establish reliable action use. Conclusions about the effect of changing SADL require matched epochs in all three runs. This single-seed comparison has no closed-loop results.
+Ratios below 1 beat the corresponding static baseline. One-step persistence uses the last real observation. Direct and recursive predictions use the segment start. The history branch uses the observation at step 32 and the preceding real history. Its intervention changes only future controls. A fixed cyclic shift mismatches actions across examples. A positive shuffle percentage means larger error under mismatched actions. Ratios and changes use the mean MSE over all horizons of each branch.
+
+| SADL | Epoch | One-step ratio | Direct ratio | Recursive ratio | History ratio | One-step shuffle | Direct shuffle | Recursive shuffle | History shuffle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.01 | 1 | 2.5111 | 1.1652 | 1.6211 | 1.3034 | +0.0046% | +0.2958% | +0.0321% | +0.1035% |
+| 0.01 | 2 | 2.1465 | 1.1235 | 1.4967 | 1.2068 | +0.0475% | +0.1660% | +0.3411% | +0.2746% |
+| 0.01 | 3 | 2.0872 | 1.1538 | 1.6178 | 1.2358 | +0.0344% | +0.2279% | +0.1598% | +0.2016% |
+| 0.01 | 4 | 1.9991 | 1.1150 | 1.7457 | 1.1552 | +0.0093% | +0.0595% | -0.0395% | +0.1285% |
+| 0.01 | 5 | 1.8341 | 1.0998 | 1.9447 | 1.1157 | +0.0214% | -0.0018% | +0.0619% | +0.0639% |
+| 0.01 | 6 | 1.7411 | 1.0883 | 1.6440 | 1.0823 | +0.0017% | -0.0719% | -0.1193% | +0.0583% |
+| 0.01 | 7 | 1.6992 | 1.0903 | 1.6736 | 1.0839 | +0.0228% | +0.1406% | +0.1224% | +0.2125% |
+| 0.01 | 8 | 1.6942 | 1.0580 | 1.7205 | 1.0521 | -0.0015% | +0.0490% | -0.0264% | +0.1558% |
+| 0.01 | 9 | 1.6979 | 1.0827 | 1.5731 | 1.0763 | +0.0247% | +0.0472% | -0.0281% | +0.1448% |
+| 0.01 | 10 | 1.6134 | 1.0740 | 1.4485 | 1.0518 | +0.0123% | -0.1081% | -0.0936% | +0.0277% |
+| 0.03 | 1 | 2.4160 | 1.1607 | 1.8197 | 1.3001 | -0.0013% | +0.4880% | +0.0545% | +0.2402% |
+
+## Completed runs at epoch 10
+
+| SADL | Branch | Correct MSE | Static MSE | Shuffled MSE | Shuffle difference | Final horizon ratio |
+|---|---|---:|---:|---:|---:|---:|
+| 0.01 | Observed one-step | 0.0250116 | 0.0155028 | 0.0250147 | +0.0000031 | 1.5762 |
+| 0.01 | Direct, 64 steps | 0.0739066 | 0.0688120 | 0.0738267 | -0.0000799 | 1.0413 |
+| 0.01 | Recursive, 64 steps | 0.0996734 | 0.0688120 | 0.0995801 | -0.0000933 | 1.4507 |
+| 0.01 | With history, 32 steps | 0.0576022 | 0.0547631 | 0.0576181 | +0.0000159 | 0.9917 |
+
+## Observations
+
+In the 0.01 run, H covariance rank rose from 12.60 at epoch 3 to 16.01 at epoch 10. H singular-value rank remained close to 116 over the same interval. Z centered energy fell from 85.72 at epoch 1 to 42.01 at epoch 10. None of the four mean validation errors beat their static baselines. The last step of the history branch slightly beat the static baseline with both correct and mismatched actions. The mean recursive and direct errors changed by less than 0.11% after shuffling, in both cases favoring mismatched actions.
+
+At epoch 1, the 0.03 run had higher H and Z covariance ranks, a slightly smaller direct error ratio and a larger recursive error ratio than the 0.01 run. The 0.10 run is pending. A full comparison requires matched epochs across all three runs. These single-seed measurements do not establish reliable action use or closed-loop control.
 
 ## Reusing the metrics
 
