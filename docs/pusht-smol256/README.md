@@ -27,10 +27,10 @@ World metrics average up to ten latest committed batches at the current length a
 
 | Model | Seed | World /264 | Paired | Epoch | Length | Loss | MSE | AR64 | Clip | SFT /20k | PPO /96 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full | 1000 | 264 | 256 | 10 | 256 | 0.15599 | 0.02303 | 0.21071 | 100% | 0 | 0 |
-| Full | 2000 | 264 | 255 | 10 | 256 | 0.14680 | 0.02240 | 0.19059 | 100% | 0 | 0 |
-| Hybrid | 1000 | 256 | 256 | 10 | 256 | 0.14320 | 0.02083 | 0.19326 | 100% | 0 | 0 |
-| Hybrid | 2000 | 255 | 255 | 10 | 256 | 0.14945 | 0.02299 | 0.19053 | 100% | 0 | 0 |
+| Full | 1000 | 264 | 264 | 10 | 256 | 0.15599 | 0.02303 | 0.21071 | 100% | 0 | 0 |
+| Full | 2000 | 264 | 264 | 10 | 256 | 0.14680 | 0.02240 | 0.19059 | 100% | 0 | 0 |
+| Hybrid | 1000 | 264 | 264 | 10 | 256 | 0.13643 | 0.02008 | 0.16988 | 100% | 0 | 0 |
+| Hybrid | 2000 | 264 | 264 | 10 | 256 | 0.14351 | 0.02203 | 0.18317 | 100% | 0 | 0 |
 
 ![Training curves](curves.png)
 
@@ -60,7 +60,7 @@ Separate synchronous and overlapped I/O. Exclude update 10, epoch starts and col
 | Hybrid | 64 | 64 | sync | 32 | 64.24 | 12.59 | 76.83 | 108.3 | 8104 |
 | Hybrid | 64 | 64 | overlap | 230 | 61.31 | 2.08 | 63.39 | 131.2 | 8095 |
 | Hybrid | 128 | 64 | overlap | 138 | 90.27 | 1.84 | 92.10 | 179.3 | 8154 |
-| Hybrid | 256 | 64 | overlap | 71 | 161.27 | 2.24 | 163.51 | 201.2 | 8715 |
+| Hybrid | 256 | 64 | overlap | 88 | 161.51 | 2.13 | 163.64 | 201.0 | 8715 |
 
 ## Live I/O comparison on four RTX 4090 cards
 
@@ -83,10 +83,10 @@ Raw BN uses the online buffers. Calibrated BN uses only training trajectories. E
 | Full | 1000 | 10 | cal | 0.02236 | 0.09666 | 0.15884 | 0.62480 | 1.42668 | 6.55810 | 5.25330 |
 | Full | 2000 | 10 | raw | 0.02382 | 0.10507 | 0.16903 | 0.31363 | 1.48667 | 6.64258 | 5.35873 |
 | Full | 2000 | 10 | cal | 0.02221 | 0.10273 | 0.16749 | 0.60307 | 1.45987 | 6.64258 | 5.33717 |
-| Hybrid | 1000 | 9 | raw | 0.02154 | 0.11065 | 0.18930 | 0.28090 | 1.48906 | 6.49520 | 5.24534 |
-| Hybrid | 1000 | 9 | cal | 0.02043 | 0.10913 | 0.18863 | 0.62243 | 1.47279 | 6.49520 | 5.22964 |
-| Hybrid | 2000 | 9 | raw | 0.02251 | 0.09695 | 0.16851 | 0.47453 | 1.44337 | 6.49425 | 5.34658 |
-| Hybrid | 2000 | 9 | cal | 0.02195 | 0.09656 | 0.16853 | 0.80085 | 1.44422 | 6.49425 | 5.33275 |
+| Hybrid | 1000 | 10 | raw | 0.02071 | 0.11567 | 0.19737 | 0.24003 | 1.51226 | 6.79428 | 5.35178 |
+| Hybrid | 1000 | 10 | cal | 0.01961 | 0.11329 | 0.19635 | 0.40635 | 1.48577 | 6.79428 | 5.33879 |
+| Hybrid | 2000 | 10 | raw | 0.02300 | 0.10775 | 0.18057 | 0.47520 | 1.49901 | 6.72103 | 5.45702 |
+| Hybrid | 2000 | 10 | cal | 0.02208 | 0.10649 | 0.17959 | 0.71441 | 1.49185 | 6.72103 | 5.43344 |
 
 Mean GPU utilization across the four RTX 4090 cards was 29.7% before the 16 to 64 chunk change and 47.2% afterwards. Each 101-second window includes one sample per second per card during normal training. Timing of data preparation and checkpoint writes can affect these short windows.
 
