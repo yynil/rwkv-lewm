@@ -13,7 +13,7 @@ The schedule pins all 2,600 batch identities and the ordered data split. Each ru
 | SADL | Validated epochs | All checkpoints verified |
 |---|---:|---|
 | 0.01 | 10 | Yes |
-| 0.03 | 3 | Pending |
+| 0.03 | 4 | Pending |
 | 0.10 | Pending | Pending |
 
 ## Training and validation spectra
@@ -35,6 +35,7 @@ Loss, one-step MSE and gradient clipping frequency are training metrics. H is th
 | 0.03 | 1 | 0.56114 | 0.14738 | 79.6% | 153.83 | 18.93 | 130.04 | 34.10% | 85.28 | 5.88 | 80.20 | 45.42% |
 | 0.03 | 2 | 0.18937 | 0.02675 | 5.8% | 137.93 | 14.45 | 119.02 | 32.47% | 75.47 | 5.97 | 58.87 | 35.70% |
 | 0.03 | 3 | 0.13692 | 0.01819 | 0.0% | 145.33 | 15.22 | 119.91 | 34.08% | 72.32 | 6.96 | 56.14 | 33.52% |
+| 0.03 | 4 | 0.11614 | 0.01509 | 0.0% | 136.37 | 16.38 | 121.36 | 32.22% | 63.22 | 7.30 | 55.76 | 33.38% |
 
 ## Validation prediction and action intervention
 
@@ -55,6 +56,7 @@ Ratios below 1 beat the corresponding static baseline. One-step persistence uses
 | 0.03 | 1 | 2.4160 | 1.1607 | 1.8197 | 1.3001 | -0.0013% | +0.4880% | +0.0545% | +0.2402% |
 | 0.03 | 2 | 2.3009 | 1.1640 | 1.6001 | 1.2710 | +0.0540% | +0.4710% | +0.3030% | +0.3907% |
 | 0.03 | 3 | 2.0788 | 1.1267 | 1.6841 | 1.1768 | +0.0405% | +0.2802% | +0.0912% | +0.2498% |
+| 0.03 | 4 | 1.9242 | 1.1007 | 1.5613 | 1.0894 | +0.0148% | +0.1082% | +0.1171% | +0.2055% |
 
 ## Completed runs at epoch 10
 

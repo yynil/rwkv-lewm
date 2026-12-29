@@ -36,3 +36,26 @@ Run the CPU metric checks from the checkout root.
 ```sh
 python3 -B experiments/goal_free/test_pusht_metrics.py
 ```
+
+## Verified transfer progress
+
+Only epochs with complete raw and recalibrated BN validation are shown. The epoch 0 evaluation precedes any PushT update. Clipping counts refer to training. Error ratios below 1 indicate lower validation MSE than the corresponding persistence or static baseline. Shuffle columns report the percentage change in mean MSE with mismatched actions. Direct prediction uses 64-step segments and recursive prediction runs for 512 steps. These diagnostics do not measure simulator success.
+
+| Pretraining SADL | Epoch | Clipped updates | BN | One-step ratio | Direct ratio | Recursive ratio | One-step shuffle | Direct shuffle | Recursive shuffle |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| 0.01 | 0 | — | raw | 2.0572 | 11.1984 | 5.9142 | +0.108% | +0.050% | -0.009% |
+| 0.01 | 0 | — | cal | 2.5950 | 2.0860 | 3.2704 | -0.022% | +0.054% | -0.002% |
+| 0.01 | 1 | 35/48 | raw | 1.3873 | 0.7635 | 0.5965 | +1.693% | +0.444% | +1.591% |
+| 0.01 | 1 | 35/48 | cal | 1.2578 | 0.7811 | 0.7302 | +2.383% | +0.478% | +0.779% |
+| 0.01 | 2 | 1/48 | raw | 1.1297 | 0.7393 | 0.5529 | +15.622% | +1.503% | +12.951% |
+| 0.01 | 2 | 1/48 | cal | 1.1097 | 0.7387 | 0.5328 | +17.040% | +1.536% | +14.111% |
+
+## Policy evaluation status
+
+Only verified final policies with all four complete evaluations are included. Success counts use 100 starts per condition.
+
+| Pretraining SADL | SFT updates completed | Clean | Dark | Shadow | Noise |
+|---|---:|---:|---:|---:|---:|
+| 0.01 | Pending | — | — | — | — |
+| 0.03 | Pending | — | — | — | — |
+| 0.10 | Pending | — | — | — | — |
