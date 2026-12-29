@@ -6,15 +6,15 @@ The schedule uses three independent runs in the order 0.01, 0.03 and 0.10. Each 
 
 The loss keeps the one-step prediction, recursive MSE at 4, 8, 16, 32 and 64 steps with a coefficient of 0.05 each, direct prediction with a coefficient of 0.25, and SIGReg at 0.015. The SADL bridge applies its coefficient once. The training loop checks that the weighted term equals the coefficient times the raw spectral penalty. The three runs use 16,252 training episodes and 987 held-out validation episodes. Each epoch keeps 33,280 of 33,370 candidate training windows, giving 260 updates. Validation covers all 2,572 fixed windows with the original BN running statistics.
 
-The schedule pins all 2,600 batch identities and the ordered data split. Each run starts with fresh model, optimizer and RNG state. A four-device replay after the baseline finished reproduced its logged first forward pass. The baseline did not record an initial parameter digest. The replay provides the reference for the model, optimizer and SIGReg stream. The 0.03 run matched the replay at initialization and on the first step, including per-device random streams. Retained checkpoints include optimizer and RNG state. The schedule checks CPU, CUDA and SIGReg streams against the baseline at epochs 5, 6 and 10.
+The schedule pins all 2,600 batch identities and the ordered data split. Each run starts with fresh model, optimizer and RNG state. A four-device replay after the baseline finished reproduced its logged first forward pass. The baseline did not record an initial parameter digest. The replay provides the reference for the model, optimizer and SIGReg stream. Both the 0.03 and 0.10 runs matched the replay at initialization and on the first step, including per-device random streams. Retained checkpoints include optimizer and RNG state. The schedule checks CPU, CUDA and SIGReg streams against the baseline at epochs 5, 6 and 10.
 
 ## Progress
 
 | SADL | Validated epochs | All checkpoints verified |
 |---|---:|---|
 | 0.01 | 10 | Yes |
-| 0.03 | 7 | Pending |
-| 0.10 | Pending | Pending |
+| 0.03 | 10 | Yes |
+| 0.10 | In epoch 1 | Pending |
 
 ## Training and validation spectra
 
@@ -39,6 +39,9 @@ Loss, one-step MSE and gradient clipping frequency are training metrics. H is th
 | 0.03 | 5 | 0.10261 | 0.01337 | 0.4% | 133.75 | 17.46 | 122.38 | 30.91% | 55.33 | 7.70 | 56.36 | 34.72% |
 | 0.03 | 6 | 0.09262 | 0.01211 | 0.0% | 127.26 | 17.80 | 122.36 | 30.44% | 47.61 | 8.01 | 56.12 | 34.20% |
 | 0.03 | 7 | 0.08576 | 0.01083 | 0.0% | 133.63 | 17.81 | 121.73 | 30.30% | 47.97 | 8.12 | 55.26 | 34.32% |
+| 0.03 | 8 | 0.08095 | 0.01011 | 0.0% | 132.74 | 19.03 | 122.38 | 28.33% | 42.71 | 8.67 | 56.75 | 31.45% |
+| 0.03 | 9 | 0.07686 | 0.00942 | 0.0% | 133.38 | 18.80 | 121.68 | 28.66% | 38.78 | 8.86 | 57.30 | 30.34% |
+| 0.03 | 10 | 0.07317 | 0.00878 | 0.0% | 137.89 | 18.82 | 121.29 | 28.76% | 40.74 | 8.80 | 55.93 | 31.70% |
 
 ## Validation prediction and action intervention
 
@@ -63,6 +66,9 @@ Ratios below 1 beat the corresponding static baseline. One-step persistence uses
 | 0.03 | 5 | 1.8624 | 1.0826 | 1.6598 | 1.0627 | +0.0250% | +0.1004% | +0.1118% | +0.1709% |
 | 0.03 | 6 | 1.8896 | 1.0779 | 1.7231 | 1.0547 | +0.0201% | -0.0568% | -0.0783% | +0.0677% |
 | 0.03 | 7 | 1.7988 | 1.0713 | 1.7521 | 1.0410 | +0.0164% | +0.0332% | -0.0691% | +0.1267% |
+| 0.03 | 8 | 1.7455 | 1.0498 | 1.7617 | 1.0271 | -0.0138% | +0.0045% | -0.0066% | +0.1355% |
+| 0.03 | 9 | 1.7075 | 1.0603 | 1.7934 | 1.0331 | +0.0155% | -0.0048% | -0.0876% | +0.1136% |
+| 0.03 | 10 | 1.6405 | 1.0518 | 1.7370 | 1.0222 | +0.0007% | -0.0158% | +0.0005% | +0.0875% |
 
 ## Completed runs at epoch 10
 
@@ -72,12 +78,18 @@ Ratios below 1 beat the corresponding static baseline. One-step persistence uses
 | 0.01 | Direct, 64 steps | 0.0739066 | 0.0688120 | 0.0738267 | -0.0000799 | 1.0413 |
 | 0.01 | Recursive, 64 steps | 0.0996734 | 0.0688120 | 0.0995801 | -0.0000933 | 1.4507 |
 | 0.01 | With history, 32 steps | 0.0576022 | 0.0547631 | 0.0576181 | +0.0000159 | 0.9917 |
+| 0.03 | Observed one-step | 0.0259228 | 0.0158017 | 0.0259230 | +0.0000002 | 1.5905 |
+| 0.03 | Direct, 64 steps | 0.0748751 | 0.0711843 | 0.0748633 | -0.0000118 | 1.0261 |
+| 0.03 | Recursive, 64 steps | 0.1236490 | 0.0711843 | 0.1236496 | +0.0000006 | 1.7084 |
+| 0.03 | With history, 32 steps | 0.0587483 | 0.0574737 | 0.0587997 | +0.0000514 | 0.9739 |
 
 ## Observations
 
 In the 0.01 run, H covariance rank rose from 12.60 at epoch 3 to 16.01 at epoch 10. H singular-value rank remained close to 116 over the same interval. Z centered energy fell from 85.72 at epoch 1 to 42.01 at epoch 10. None of the four mean validation errors beat their static baselines. The last step of the history branch slightly beat the static baseline with both correct and mismatched actions. The mean recursive and direct errors changed by less than 0.11% after shuffling, in both cases favoring mismatched actions.
 
-The [paired PushT transfer protocol](PUSHT_SFT.md) evaluates each verified parent with the same adaptation and supervised policy training budgets. The 0.01 policy completed all four simulator conditions. The 0.03 parent remains in pretraining and the 0.10 run is pending. Comparisons of downstream control are deferred until all three evaluations are complete.
+In an exploratory check of the first 180 paired updates, the SADL penalty was positive on 129, 135 and 22 updates at weights 0.01, 0.03 and 0.10, respectively. For every one of these checks the term was active exactly when measured capacity was below demand. These counts describe early training only. They do not measure gradient magnitude or control performance.
+
+The [paired PushT transfer protocol](PUSHT_SFT.md) evaluates each verified parent with the same adaptation and supervised policy budgets. The 0.01 policy completed all four simulator conditions. The 0.03 parent entered PushT adaptation after all three retained checkpoints passed verification. The 0.10 parent is in pretraining. Comparisons of downstream control are deferred until all three evaluations are complete.
 
 ## Reusing the metrics
 
