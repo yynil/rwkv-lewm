@@ -6,10 +6,10 @@ World models only. Seed 1000. The two running baseline seeds per architecture fi
 
 | Architecture | SADL | Committed steps | Validated epochs |
 |---|---:|---:|---:|
-| Full | 0.01 | 249/264 | 8/10 |
+| Full | 0.01 | 260/264 | 9/10 |
 | Full | 0.03 | 0/264 | 0/10 |
 | Full | 0.10 | 0/264 | 0/10 |
-| Hybrid | 0.01 | 235/264 | 7/10 |
+| Hybrid | 0.01 | 246/264 | 8/10 |
 | Hybrid | 0.03 | 0/264 | 0/10 |
 | Hybrid | 0.10 | 0/264 | 0/10 |
 
