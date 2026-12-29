@@ -13,7 +13,7 @@ The schedule pins all 2,600 batch identities and the ordered data split. Each ru
 | SADL | Validated epochs | All checkpoints verified |
 |---|---:|---|
 | 0.01 | 10 | Yes |
-| 0.03 | 1 | Pending |
+| 0.03 | 3 | Pending |
 | 0.10 | Pending | Pending |
 
 ## Training and validation spectra
@@ -33,6 +33,8 @@ Loss, one-step MSE and gradient clipping frequency are training metrics. H is th
 | 0.01 | 9 | 0.07674 | 0.00974 | 0.0% | 134.04 | 15.69 | 115.87 | 30.89% | 42.01 | 8.96 | 54.80 | 33.04% |
 | 0.01 | 10 | 0.07294 | 0.00904 | 0.0% | 135.50 | 16.01 | 115.83 | 30.55% | 42.01 | 8.94 | 54.21 | 33.57% |
 | 0.03 | 1 | 0.56114 | 0.14738 | 79.6% | 153.83 | 18.93 | 130.04 | 34.10% | 85.28 | 5.88 | 80.20 | 45.42% |
+| 0.03 | 2 | 0.18937 | 0.02675 | 5.8% | 137.93 | 14.45 | 119.02 | 32.47% | 75.47 | 5.97 | 58.87 | 35.70% |
+| 0.03 | 3 | 0.13692 | 0.01819 | 0.0% | 145.33 | 15.22 | 119.91 | 34.08% | 72.32 | 6.96 | 56.14 | 33.52% |
 
 ## Validation prediction and action intervention
 
@@ -51,6 +53,8 @@ Ratios below 1 beat the corresponding static baseline. One-step persistence uses
 | 0.01 | 9 | 1.6979 | 1.0827 | 1.5731 | 1.0763 | +0.0247% | +0.0472% | -0.0281% | +0.1448% |
 | 0.01 | 10 | 1.6134 | 1.0740 | 1.4485 | 1.0518 | +0.0123% | -0.1081% | -0.0936% | +0.0277% |
 | 0.03 | 1 | 2.4160 | 1.1607 | 1.8197 | 1.3001 | -0.0013% | +0.4880% | +0.0545% | +0.2402% |
+| 0.03 | 2 | 2.3009 | 1.1640 | 1.6001 | 1.2710 | +0.0540% | +0.4710% | +0.3030% | +0.3907% |
+| 0.03 | 3 | 2.0788 | 1.1267 | 1.6841 | 1.1768 | +0.0405% | +0.2802% | +0.0912% | +0.2498% |
 
 ## Completed runs at epoch 10
 
@@ -65,7 +69,7 @@ Ratios below 1 beat the corresponding static baseline. One-step persistence uses
 
 In the 0.01 run, H covariance rank rose from 12.60 at epoch 3 to 16.01 at epoch 10. H singular-value rank remained close to 116 over the same interval. Z centered energy fell from 85.72 at epoch 1 to 42.01 at epoch 10. None of the four mean validation errors beat their static baselines. The last step of the history branch slightly beat the static baseline with both correct and mismatched actions. The mean recursive and direct errors changed by less than 0.11% after shuffling, in both cases favoring mismatched actions.
 
-At epoch 1, the 0.03 run had higher H and Z covariance ranks, a slightly smaller direct error ratio and a larger recursive error ratio than the 0.01 run. The 0.10 run is pending. A full comparison requires matched epochs across all three runs. These single-seed measurements do not establish reliable action use or closed-loop control.
+The [paired PushT transfer protocol](PUSHT_SFT.md) evaluates each verified parent with the same adaptation budget and final supervised policy. The 0.01 parent has entered adaptation. No comparison of control performance has been made. The 0.10 pretraining run is pending.
 
 ## Reusing the metrics
 
