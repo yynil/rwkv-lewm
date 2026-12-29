@@ -14,7 +14,7 @@ The schedule pins all 2,600 batch identities and the ordered data split. Each ru
 |---|---:|---|
 | 0.01 | 10 | Yes |
 | 0.03 | 10 | Yes |
-| 0.10 | 6 | Pending |
+| 0.10 | 8 | Pending |
 
 ## Training and validation spectra
 
@@ -48,6 +48,8 @@ Loss, one-step MSE and gradient clipping frequency are training metrics. H is th
 | 0.10 | 4 | 0.11716 | 0.01537 | 0.0% | 148.05 | 17.03 | 124.50 | 33.95% | 61.67 | 7.51 | 58.38 | 33.88% |
 | 0.10 | 5 | 0.10320 | 0.01356 | 0.0% | 148.07 | 17.64 | 124.18 | 32.29% | 55.48 | 8.04 | 58.10 | 32.70% |
 | 0.10 | 6 | 0.09367 | 0.01232 | 0.0% | 141.03 | 17.91 | 123.32 | 30.16% | 48.93 | 8.52 | 57.24 | 30.37% |
+| 0.10 | 7 | 0.08597 | 0.01117 | 0.0% | 144.67 | 17.90 | 122.66 | 30.04% | 47.73 | 8.66 | 56.39 | 31.00% |
+| 0.10 | 8 | 0.08051 | 0.01041 | 0.0% | 144.30 | 19.17 | 123.11 | 27.28% | 44.57 | 9.24 | 56.97 | 28.59% |
 
 ## Validation prediction and action intervention
 
@@ -81,6 +83,8 @@ Ratios below 1 beat the corresponding static baseline. One-step persistence uses
 | 0.10 | 4 | 2.0843 | 1.1308 | 1.8574 | 1.1501 | +0.0342% | +0.1950% | +0.0928% | +0.2099% |
 | 0.10 | 5 | 1.9373 | 1.1090 | 1.9785 | 1.1146 | +0.0365% | +0.0843% | +0.1097% | +0.1033% |
 | 0.10 | 6 | 1.8114 | 1.0892 | 1.6762 | 1.0828 | +0.0198% | -0.0287% | +0.0110% | +0.0651% |
+| 0.10 | 7 | 1.7910 | 1.0775 | 1.8071 | 1.0633 | +0.0292% | +0.0122% | +0.0265% | +0.0986% |
+| 0.10 | 8 | 1.7351 | 1.0453 | 1.7744 | 1.0289 | +0.0363% | -0.0222% | +0.1197% | +0.0828% |
 
 ## Completed runs at epoch 10
 
@@ -101,7 +105,7 @@ In the 0.01 run, H covariance rank rose from 12.60 at epoch 3 to 16.01 at epoch 
 
 In an exploratory check of the first 180 paired updates, the SADL penalty was positive on 129, 135 and 22 updates at weights 0.01, 0.03 and 0.10, respectively. For every one of these checks the term was active exactly when measured capacity was below demand. These counts describe early training only. They do not measure gradient magnitude or control performance.
 
-The [paired PushT transfer protocol](PUSHT_SFT.md) evaluates each verified parent with the same adaptation and supervised policy budgets. The 0.01 and 0.03 policies each completed 20,000 SFT updates and four simulator conditions. Their policy initialization, demonstration order and noise streams matched. The 0.10 parent has completed validation through epoch 6. Its retained checkpoints for epochs 5 and 6 passed the weight digest, optimizer, batch order and random stream checks. Comparisons of downstream control are deferred until all three evaluations are complete.
+The [paired PushT transfer protocol](PUSHT_SFT.md) evaluates each verified parent with the same adaptation and supervised policy budgets. The 0.01 and 0.03 policies each completed 20,000 SFT updates and four simulator conditions. Their policy initialization, demonstration order and noise streams matched. The 0.10 parent has completed validation through epoch 8. Its retained checkpoints for epochs 5 and 6 passed the weight digest, optimizer, batch order and random stream checks. Comparisons of downstream control are deferred until all three evaluations are complete.
 
 ## Reusing the metrics
 
