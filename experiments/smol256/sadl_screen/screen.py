@@ -117,7 +117,11 @@ def trial(arm, label, root=ROOT):
             ref = source["rows"][cursor]
             assert batch.ids.tolist() == ref["ids"] and batch.anchor == ref["anchor"]
             row = step(state, batch, check)
-            assert row["visual_chunk"] == ref["visual_chunk"]
+            # The original runner did not log either field before the switch.
+            active = ref["step"] >= cfg["visual_switch"]
+            expected = cfg["visual_chunk"] if active else cfg["initial_chunk"]
+            assert row["visual_chunk"] == expected == ref.get("visual_chunk", cfg["initial_chunk"])
+            assert row["fixed_position_ids"] is active is ref.get("fixed_position_ids", False)
             if cursor == 0:
                 check_first(row, ref)
             cursor += 1

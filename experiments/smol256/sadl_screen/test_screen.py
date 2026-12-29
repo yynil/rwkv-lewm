@@ -34,6 +34,9 @@ def check(arm, root):
     baseline.mkdir(parents=True)
     cfg = read(run_dir(ROOT, arm, "0.01")/"world.json")["spec"]
     row = dict(ref, step=1, ids=data.ids.tolist(), anchor=anchor, length=64, epoch=1, batch=1)
+    # Replay the historical baseline format for the first nine updates.
+    assert row.pop("visual_chunk") == cfg["initial_chunk"]
+    assert row.pop("fixed_position_ids") is False
     w.atomic(baseline/"world.json", dict(spec=cfg, rows=[row,dict(row, step=2, batch=2)]))
     assert not gate(root, weights=False)
     grads = []
