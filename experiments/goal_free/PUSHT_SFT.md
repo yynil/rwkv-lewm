@@ -1,6 +1,8 @@
 # Paired PushT transfer and policy evaluation
 
-This experiment asks how the [SO-100 pretraining weight](SADL.md) affects downstream control after the same amount of task adaptation and supervised policy training. The comparison fixes the downstream recipe before seeing any policy scores. Results will be assessed after all three evaluations finish.
+This experiment asks how the [SO-100 pretraining weight](SADL.md) affects downstream control after the same amount of task adaptation and supervised policy training. The comparison fixes the downstream recipe before seeing any policy scores.
+
+**Paused during the third run.** The 0.10 run stopped after 208 of 264 adaptation updates, at batch 16 of epoch 6. Both BN evaluations are complete through epoch 5. The checkpoint retains the optimizer, random streams and sampling history. Policy training and simulator evaluation for this run never started. The first two runs are complete.
 
 ## What varies
 
@@ -108,7 +110,7 @@ Only verified final policies with all four complete evaluations are included. Su
 |---|---:|---:|---:|---:|---:|
 | 0.01 | 20,000 | 3 | 1 | 0 | 0 |
 | 0.03 | 20,000 | 3 | 3 | 0 | 0 |
-| 0.10 | Pending | — | — | — | — |
+| 0.10 | Paused before SFT | — | — | — | — |
 
 ### Completed evaluations
 
@@ -125,4 +127,4 @@ Wilson intervals are 95% intervals for each condition. Mean peak coverage uses e
 | 0.03 | shadow | 0% | 0.0% to 3.7% | 15.9% |
 | 0.03 | noise | 0% | 0.0% to 3.7% | 23.1% |
 
-Matched policy comparisons will follow verification of all three runs.
+The three-way policy comparison remains incomplete. These runs use a frozen vision tower and a custom gated MLP policy. They do not test a backbone-only replacement in SmolVLA.
