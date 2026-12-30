@@ -8,17 +8,17 @@ Training and evaluation are in progress. Each published score includes 100 compl
 
 | Policy | Update | Window | Mean loss | Mean gradient norm | Clipped | Learning rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| SmolVLA-1000 | 30,460 | 160 | 0.05244 | 1.108 | 0.0% | 1.095e-05 |
-| Hybrid-1000 | 30,350 | 200 | 0.05630 | 1.117 | 0.0% | 1.111e-05 |
-| SmolVLA-2000 | 30,460 | 160 | 0.05236 | 1.082 | 0.0% | 1.095e-05 |
-| Hybrid-2000 | 30,460 | 160 | 0.05640 | 1.126 | 0.0% | 1.095e-05 |
+| SmolVLA-1000 | 33,350 | 200 | 0.05050 | 1.051 | 0.0% | 7.059e-06 |
+| Hybrid-1000 | 33,600 | 200 | 0.05372 | 1.077 | 0.0% | 6.753e-06 |
+| SmolVLA-2000 | 33,250 | 200 | 0.04733 | 1.024 | 0.0% | 7.184e-06 |
+| Hybrid-2000 | 33,800 | 200 | 0.05275 | 1.063 | 0.0% | 6.514e-06 |
 
 The vertical line marks the continuation. Training curves show weighted windows of up to 200 updates. The dotted success reference is 42%.
 
 All four runs reloaded the original AdamW moments and reproduced update 20,001 twice.
 
-- Seed 1000 matches on samples, masks, noise and flow times through update 30,350.
-- Seed 2000 matches on samples, masks, noise and flow times through update 30,460.
+- Seed 1000 matches on samples, masks, noise and flow times through update 33,350.
+- Seed 2000 matches on samples, masks, noise and flow times through update 33,250.
 
 ## Original starts · 1000–1099
 
