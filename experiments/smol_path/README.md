@@ -64,3 +64,25 @@ python -m torch.distributed.run --standalone --nproc-per-node=4 ../smol_path/tes
 python -m torch.distributed.run --standalone --nproc-per-node=4 ../smol_path/test_parallel.py --shared-device --length 128 --segment 32
 python -m torch.distributed.run --standalone --nproc-per-node=4 ../smol_path/test_parallel.py --cuda --length 128 --segment 32
 ```
+
+## Dropout-enabled fallback for the observation-conditioned predictor
+
+[train_parallel.py](train_parallel.py) implements a separate training path. A four-rank step supplies four disjoint microbatches, each containing whole windows. The two pipeline stages own layers 0–3 and 4–7. Two tensor ranks per stage split the output channels of the RWKV feed-forward expansion and the local attention QKV and MLP expansions. They reassemble features before stochastic operations so that dropout consumes the original shapes. Each microbatch carries its own RNG state. The reverse pass recomputes activations with matching masks and propagates gradients through the temporal boundary, the residual, action embeddings and the first RWKV value stream.
+
+Construct `Teacher(model.dynamics)` on every rank after loading the model. Call it with batch-first latent inputs and embedded actions. The returned local readouts replace the dense observation-conditioned pass before the existing global gather and prediction BN. The second return value collects the measured state adjoints during backward. Call `boundary_norm()` collectively after backward. The optimizer must average the four gradients once, with absent contributions treated as zeros in a fixed parameter order. The test below illustrates that reduction. The stage parameters alias the optimizer's storage, so reconstruct the teacher if the model replaces its parameter objects.
+
+The recursive auxiliary loss still uses dense parameters on each data rank. The optimizer and that branch remain replicated. This limits the potential savings to activation storage on the partitioned branch. The same full-batch BN, SIGReg and SADL operations remain outside the pipeline. This design does not pool the four cards into a single address space.
+
+[The training check](test_train_parallel.py) ran on four CPU processes at lengths 8, 4 and 8. Four Gloo processes sharing one RTX 3090 Ti ran the fused BF16 scan on synthetic inputs at lengths 128, 64 and 128. With dropout enabled, the readouts and RNG cursors matched the dense pass at all three lengths. The maximum relative L2 errors were 0.00113 for parameter gradients, 0.00247 for action input gradients and 5.84e-8 for the weights after SGD. A loss on the final token sent gradients back to the first token on both input paths.
+
+A separate trainer integration check used eight synthetic windows, the full objective and eager recursive prediction. Capturing four independent long CUDA graphs exceeded the memory of the shared card. The eager check compared each update against a dense pass from the same model, optimizer and RNG state. It matched total loss, one-step MSE and both auxiliary losses on all three steps. The largest relative errors were 2.61e-7 for the full pre-clip gradient and 6.93e-5 for the parameter delta. Model hashes matched across the four workers after every update. This small test gives no physical four-GPU memory or throughput estimate.
+
+The active global batch 384 run has priority. Only a confirmed new CUDA OOM that terminates that job triggers an isolated nine-update replay on four physical GPUs. The fallback requires the five cached reference batches, identical sample order, the same SIGReg stream, matching replica digests, finite gradients and numerical checks against the dense run. On acceptance it resumes from the last verified epoch, or the original seed if no epoch has been saved. Stress tests never contribute to reported training steps.
+
+```bash
+source experiments/env.sh hybrid
+python -m torch.distributed.run --standalone --nproc-per-node=4 ../smol_path/test_train_parallel.py
+python -m torch.distributed.run --standalone --nproc-per-node=4 ../smol_path/test_train_parallel.py --shared-device --lengths 128 64 128
+```
+
+At update 12 of 580 the original four-GPU job completed another return to 128 steps. The update took 4.22 seconds of computation after 216.72 seconds of input preparation. The total training loss was 1.63595. The one-step latent MSE of 0.24939 was still above persistence at 0.02306. All twelve updates triggered clipping at norm 1. The most recent long-window norm decreased from 71.04 to 19.51. No epoch or held-out validation had completed at this point.
