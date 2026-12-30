@@ -4,7 +4,7 @@
 
 ![Training and closed-loop metrics](rl.png)
 
-Training or evaluation is in progress. 1,200 clean evaluation episodes have been verified.
+Training or evaluation is in progress. 1,400 clean evaluation episodes have been verified.
 
 ## Training with exploration
 
@@ -12,15 +12,15 @@ Each round collects 32 episodes and updates the policy twice. Actual simulator a
 
 | Run | Rounds | Episodes | Actions | Success | Peak coverage | Policy loss | Ratio clipped | Reload verified |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| PPO-1000 | 64 | 2,048 | 538,797 | 35.2% | 82.58% | -0.00219 | 4.1% | yes |
+| PPO-1000 | 66 | 2,112 | 555,379 | 35.5% | 82.42% | -0.00145 | 4.1% | yes |
 | FPO-1000 | 96 | 3,072 | 803,657 | 36.3% | 81.38% | -0.00071 | 0.0% | yes |
-| PPO-2000 | 66 | 2,112 | 545,325 | 38.3% | 82.32% | -0.00247 | 3.3% | yes |
+| PPO-2000 | 68 | 2,176 | 562,944 | 36.3% | 81.33% | -0.00329 | 3.2% | yes |
 | FPO-2000 | 96 | 3,072 | 793,872 | 34.0% | 80.30% | -0.00082 | 0.0% | yes |
 
 The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO uses a conditional Gaussian ratio. FPO uses a flow matching proxy. Their loss values have different meanings.
 
-- Seed 1000 matched on the first executed trajectories and on starts and exploration draws through round 64.
-- Seed 2000 matched on the first executed trajectories and on starts and exploration draws through round 66.
+- Seed 1000 matched on the first executed trajectories and on starts and exploration draws through round 66.
+- Seed 2000 matched on the first executed trajectories and on starts and exploration draws through round 68.
 
 ## Original starts · 1000–1099
 
@@ -58,6 +58,12 @@ The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO u
 | ---: | --- | ---: | ---: | ---: | ---: |
 | 0 | SFT-1000 | 45/100 | 82.55% | – | – |
 | 0 | SFT-2000 | 42/100 | 79.50% | – | – |
+| 96 | FPO-1000 | 28/100 | 83.06% | -17.0 pp | +0.51 pp |
+| 96 | FPO-2000 | 41/100 | 82.83% | -1.0 pp | +3.33 pp |
+
+| Round | Paired comparison | Success change, pp [95%] | Peak coverage change, pp [95%] |
+| ---: | --- | ---: | ---: |
+| 96 | FPO minus SFT | -9.00 [-18.00, +0.00] | +1.92 [-1.19, +5.12] |
 
 Round 0 is the corresponding 40,000-step SFT policy. Each clean evaluation predicts 50 actions and executes up to eight per decision, with ten flow steps and no extra exploration noise. A success requires peak coverage above 95%. The reserved starts were previously evaluated during SFT and are excluded from RL training.
 
