@@ -23,7 +23,7 @@ This directory provides the window sampler, spatial input layer, expert interfac
 python experiments/smol_path/test_expert.py /path/to/assets
 ```
 
-The CPU checks use synthetic observations and the actual expert weights. They cover window boundaries, expert gradients, history and masking interventions, and replay of the executed action likelihood with shared noise. The initial distributed training checks also passed on both window lengths. No downstream success rate is available at this point.
+The CPU checks use synthetic observations and the actual expert weights. They cover window boundaries, expert gradients, history and masking interventions, and replay of the executed action likelihood with shared noise. The initial distributed training checks also passed on both window lengths. The [PushT closed-loop evaluation](#pusht-closed-loop-evaluation) reports downstream results.
 
 ## Alternating window lengths on four RTX 4090 GPUs
 
@@ -266,3 +266,26 @@ Across all 888 calibrated windows, direct prediction reduced MSE by 39.55% relat
 | 10 | Calibrated | Z | 113.79 | 7.40 | 44.77 | 27.35% |
 
 In the last epoch, 10 of 12 updates crossed the gradient clipping threshold of 1. The final checkpoint passed the model, optimizer, step and source checks. The action expert uses the calibrated epoch 10 weights and frozen world readouts. The expert also receives image tokens directly, so its reliance on the world model requires paired closed-loop tests with and without those readouts.
+
+## PushT closed-loop evaluation
+
+The action expert completed 25 SFT epochs with 1,250 optimizer updates. Mean training flow-matching loss fell from 0.53302 in epoch 1 to 0.07597 in epoch 25. One update triggered gradient clipping. The final exported expert matched all 155 tensors in the last SFT checkpoint. The policy uses the frozen world model from adaptation epoch 10 with BN recalibrated on training data.
+
+For each condition, we ran the same 100 PushT starts (seeds 1000 through 1099) with matched policy noise. Success requires the block to cover more than 95% of the target within 300 steps. Mean peak coverage averages the best overlap reached in each episode. The Hybrid updates its history every five actions. The expert samples a new 50-action plan every 50 steps, allowing at most six decisions per episode.
+
+### SFT results
+
+| Condition | Successful episodes | Mean peak coverage | Episodes reaching at least 80% |
+| --- | --- | --- | --- |
+| Clean | 1/100 | 29.64% | 12/100 |
+| History held at zero | 0/100 | 25.07% | 5/100 |
+| All world readouts masked | 0/100 | 11.68% | 0/100 |
+| Dark | 0/100 | 22.56% | 3/100 |
+| Shadow | 0/100 | 12.14% | 0/100 |
+| Noise | 0/100 | 13.22% | 0/100 |
+
+Clean success was 1% (95% Wilson interval 0.18% to 5.45%). Only six clean episodes reached 90% coverage. In 19 episodes the block never overlapped the target. No executed action was out of bounds across the six conditions.
+
+With the full policy, mean peak coverage was 4.57 percentage points higher than with zero history and 17.96 points higher than with all three world readouts masked. Exploratory paired 95% bootstrap intervals were 0.74 to 8.59 and 12.80 to 23.45 points respectively (20,000 resamples of the 100 matched starts with NumPy default_rng seed 31025 for each contrast). The success comparisons had only one discordant pair each, giving a two-sided exact McNemar p-value of 1 in both cases.
+
+The coverage differences suggest that the trained policy uses information in its world inputs. The evidence for improved task completion remains inconclusive. Masking changes the expert's input at evaluation time. Isolating the effect of the direct Fast-JEPA-style training loss requires a separately trained control. PPO starts from the saved SFT expert and uses disjoint rollout seeds.
