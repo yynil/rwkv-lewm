@@ -206,7 +206,7 @@ python experiments/smol_path/plot_validation.py /path/to/run validation.png --le
 
 ## PushT transfer from the final SO-100 checkpoint
 
-The new PushT action encoder and transferred world model are being adapted before policy training. Both BN variants use the same 111 held-out paths of 512 transitions each. Calibration uses training observations only. The direct predictor has eight 64-step windows per path with real observations at the start of each window. The recursive predictor rolls out all 512 steps from the first observation. Each comparison below uses its own fixed-initial baseline.
+The PushT action encoder and transferred world model completed all 264 updates. The first three epochs used 64 steps, the next three used 128, and the final four used 256. Each validation uses the same 111 held-out paths of 512 transitions each. Calibration uses training observations only. The direct predictor receives a new observation at the start of each of eight 64-step windows per path. The recursive predictor rolls out all 512 steps from the first observation. Compare each method against its own fixed-initial baseline in this table.
 
 | Epoch | BN | One-step | Persistence | Direct 64 | Fixed 64 | Recursive 512 | Fixed 512 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -214,5 +214,55 @@ The new PushT action encoder and transferred world model are being adapted befor
 | 1 | Calibrated | 0.04796 | 0.03205 | 0.40055 | 0.53826 | 0.86165 | 1.00175 |
 | 2 | Raw | 0.03567 | 0.02629 | 0.36785 | 0.50316 | 0.61723 | 0.97125 |
 | 2 | Calibrated | 0.03488 | 0.02648 | 0.37446 | 0.51277 | 0.72148 | 0.99012 |
+| 3 | Raw | 0.02951 | 0.02720 | 0.38139 | 0.54821 | 0.57250 | 1.03371 |
+| 3 | Calibrated | 0.02901 | 0.02723 | 0.38233 | 0.54955 | 0.58170 | 1.03554 |
+| 4 | Raw | 0.02613 | 0.02753 | 0.36134 | 0.54826 | 0.51701 | 1.03143 |
+| 4 | Calibrated | 0.02746 | 0.02848 | 0.37510 | 0.56840 | 0.56441 | 1.06962 |
+| 5 | Raw | 0.02578 | 0.03080 | 0.38574 | 0.60402 | 0.43561 | 1.11355 |
+| 5 | Calibrated | 0.02543 | 0.03014 | 0.37728 | 0.59090 | 0.55571 | 1.09013 |
+| 6 | Raw | 0.02511 | 0.03167 | 0.38987 | 0.61673 | 0.48772 | 1.12062 |
+| 6 | Calibrated | 0.02466 | 0.03128 | 0.38286 | 0.60826 | 0.61727 | 1.10579 |
+| 7 | Raw | 0.02291 | 0.03038 | 0.36461 | 0.58719 | 0.35746 | 1.06473 |
+| 7 | Calibrated | 0.02386 | 0.03139 | 0.37638 | 0.60588 | 0.57804 | 1.09927 |
+| 8 | Raw | 0.02289 | 0.03192 | 0.37690 | 0.61451 | 0.47933 | 1.10829 |
+| 8 | Calibrated | 0.02317 | 0.03194 | 0.37736 | 0.61432 | 0.53178 | 1.10769 |
+| 9 | Raw | 0.02262 | 0.03189 | 0.37050 | 0.60888 | 0.42339 | 1.09433 |
+| 9 | Calibrated | 0.02346 | 0.03290 | 0.38350 | 0.62892 | 0.66237 | 1.12927 |
+| 10 | Raw | 0.02258 | 0.03327 | 0.38315 | 0.63392 | 0.40421 | 1.12907 |
+| 10 | Calibrated | 0.02256 | 0.03318 | 0.38200 | 0.63194 | 0.58015 | 1.12543 |
 
-A separate paired comparison uses only the first 64 steps of each path. Both predictors receive the same starting latent, no prior history and the same actions. At epoch 2 the calibrated direct predictor averaged 0.36542 versus 0.40089 for recursion and 0.51754 for a fixed initial latent. Direct prediction beat recursion on 66 of 111 paths. With raw BN the two methods were close at 0.35838 and 0.35685 respectively. Across the full calibrated evaluation, rotating actions across paths raised one-step, direct and recursive MSE by 10.25%, 1.98% and 6.56%. These are world-model diagnostics. Policy success requires separate closed-loop evaluation.
+### Same starting observations and first 64 actions
+
+Each row compares the first 64 predictions from the same initial latent on all 111 paths. Neither prediction has observation history. The two fixed-initial error arrays agree pointwise within numerical tolerance. Wins count paths with lower mean squared error for direct prediction than for recursion.
+
+| Epoch | Raw direct | Raw recursive | Raw fixed | Raw wins | Calibrated direct | Calibrated recursive | Calibrated fixed | Calibrated wins |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0.41771 | 0.50712 | 0.57344 | 78 | 0.39226 | 0.53092 | 0.54320 | 86 |
+| 2 | 0.35838 | 0.35685 | 0.50860 | 57 | 0.36542 | 0.40089 | 0.51754 | 66 |
+| 3 | 0.36980 | 0.33361 | 0.56426 | 43 | 0.37044 | 0.33488 | 0.56373 | 42 |
+| 4 | 0.36800 | 0.29886 | 0.57845 | 27 | 0.38198 | 0.33400 | 0.59840 | 31 |
+| 5 | 0.39568 | 0.26217 | 0.64321 | 5 | 0.38787 | 0.32639 | 0.62849 | 34 |
+| 6 | 0.40580 | 0.28983 | 0.65829 | 16 | 0.39723 | 0.29913 | 0.64722 | 22 |
+| 7 | 0.38736 | 0.24016 | 0.63362 | 6 | 0.39788 | 0.30425 | 0.65126 | 21 |
+| 8 | 0.39732 | 0.26216 | 0.66661 | 12 | 0.39724 | 0.29248 | 0.66502 | 25 |
+| 9 | 0.39273 | 0.24154 | 0.66005 | 8 | 0.40840 | 0.26791 | 0.68084 | 12 |
+| 10 | 0.40391 | 0.24553 | 0.68529 | 8 | 0.40615 | 0.26579 | 0.68287 | 12 |
+
+At epoch 10, calibrated direct predictions improved on a fixed latent on 99 of 111 initial windows. Recursion had lower mean error than direct prediction from epoch 3 onward with both BN variants. The ranking differs from SO-100 pretraining. This comparison measures the two prediction paths of the same jointly trained model. It cannot isolate the contribution of the direct objective to the shared representation.
+
+Across all 888 calibrated windows, direct prediction reduced MSE by 39.55% relative to the fixed-initial baseline. Moving each action sequence to a different held-out path increased one-step, direct and 512-step recursive MSE by 146.10%, 15.33% and 63.15% respectively. Changing BN had little effect on the final one-step MSE, but increased the 512-step recursive MSE from 0.40421 to 0.58015.
+
+### Representation and optimization after adaptation
+
+| Epoch | BN | Feature | Centered energy | Covariance effective rank | Singular-value effective rank | Leading variance share |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Raw | H | 162.57 | 9.74 | 92.45 | 31.92% |
+| 1 | Raw | Z | 108.96 | 6.53 | 61.33 | 32.51% |
+| 1 | Calibrated | H | 162.57 | 9.74 | 92.45 | 31.92% |
+| 1 | Calibrated | Z | 103.48 | 6.53 | 61.29 | 32.30% |
+| 10 | Raw | H | 168.83 | 9.27 | 79.19 | 29.36% |
+| 10 | Raw | Z | 114.00 | 7.39 | 44.73 | 26.96% |
+| 10 | Calibrated | H | 168.83 | 9.27 | 79.19 | 29.36% |
+| 10 | Calibrated | Z | 113.79 | 7.40 | 44.77 | 27.35% |
+
+In the last epoch, 10 of 12 updates crossed the gradient clipping threshold of 1. The final checkpoint passed the model, optimizer, step and source checks. The action expert uses the calibrated epoch 10 weights and frozen world readouts. The expert also receives image tokens directly, so its reliance on the world model requires paired closed-loop tests with and without those readouts.
