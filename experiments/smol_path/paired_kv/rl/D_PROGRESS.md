@@ -2,7 +2,7 @@
 
 [Design](GROUP_D.md) · [Previous PPO and FPO study](RL_PROGRESS.md)
 
-Training or evaluation is in progress. Verified 0 of 2,000 clean evaluation episodes.
+Training or evaluation is in progress. Verified 400 of 2,000 clean evaluation episodes.
 
 ![Learning curves and matched evaluations](d.png)
 
@@ -14,8 +14,8 @@ D uses the original training draws. Drep changes only the action jitter. Both st
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | D-1000 | 24 | 768 | 200,909 | 37.1% | 81.81% | -0.00034 | 0.0675 | 0.2075 | 5.66% | yes |
 | Drep-1000 | 24 | 768 | 202,293 | 37.5% | 81.87% | -0.00041 | 0.0678 | 0.2118 | 6.91% | yes |
-| D-2000 | 24 | 768 | 195,740 | 36.7% | 83.61% | -0.00028 | 0.0661 | 0.2118 | 11.76% | yes |
-| Drep-2000 | 24 | 768 | 195,867 | 38.7% | 82.96% | -0.00020 | 0.0686 | 0.2113 | 7.34% | yes |
+| D-2000 | 25 | 800 | 203,349 | 38.7% | 83.66% | -0.00030 | 0.0690 | 0.2150 | 11.45% | yes |
+| Drep-2000 | 25 | 800 | 203,947 | 39.1% | 83.69% | -0.00024 | 0.0693 | 0.2119 | 7.20% | yes |
 
 Value MSE measures fit to the GAE target on the second pass. Brier score and ten-bin expected calibration error (ECE) use predictions before each update, clipped to [0,1] for scoring against episode success. These are decision-weighted training diagnostics. Longer episodes contribute more decisions.
 
@@ -27,6 +27,17 @@ Execution uses eight of 50 proposed actions without extra jitter. Success requir
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | SFT-1000 | 46/100 | 81.65% | – | – | 46/71 | – | – | – |
 | 0 | SFT-2000 | 44/100 | 80.57% | – | – | 44/68 | – | – | – |
+| 24 | D-1000 | 45/100 | 83.58% | -1 pp | +1.93 pp | 45/73 | 26 | 20 | 19 |
+| 24 | Drep-1000 | 40/100 | 84.20% | -6 pp | +2.55 pp | 40/74 | 23 | 23 | 17 |
+| 24 | D-2000 | 44/100 | 81.62% | +0 pp | +1.04 pp | 44/74 | 27 | 17 | 17 |
+| 24 | Drep-2000 | 46/100 | 83.40% | +2 pp | +2.83 pp | 46/76 | 28 | 16 | 18 |
+
+| Round | Paired contrast | Success change, pp [95%] | Peak change, pp [95%] |
+| ---: | --- | ---: | ---: |
+| 24 | D minus SFT | -0.50 [-8.50, +7.50] | +1.49 [-2.26, +5.34] |
+| 24 | D minus FPO | +9.00 [+0.50, +17.50] | +1.76 [-1.78, +5.36] |
+| 24 | D minus PPO | -3.50 [-12.50, +5.50] | +1.67 [-1.52, +4.93] |
+| 24 | Drep minus SFT | -2.00 [-10.50, +6.50] | +2.69 [-0.72, +6.10] |
 
 ## Reserved starts · 73000–73099
 
