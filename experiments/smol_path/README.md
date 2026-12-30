@@ -86,3 +86,14 @@ python -m torch.distributed.run --standalone --nproc-per-node=4 ../smol_path/tes
 ```
 
 At update 12 of 580 the original four-GPU job completed another return to 128 steps. The update took 4.22 seconds of computation after 216.72 seconds of input preparation. The total training loss was 1.63595. The one-step latent MSE of 0.24939 was still above persistence at 0.02306. All twelve updates triggered clipping at norm 1. The most recent long-window norm decreased from 71.04 to 19.51. No epoch or held-out validation had completed at this point.
+
+### Early gradient warning at update 23
+
+The original batch 384 job remained active without an OOM. All 13 long-window and 10 short-window updates triggered clipping. The three latest 128-step windows at updates 20, 22 and 23 reached pre-clip norms of 848.48, 602.66 and 1053.88. The 64-step peak was 4.11. All recorded training metrics remained finite.
+
+| Training batch, 128 steps | Total loss | Weighted SIGReg | One-step MSE | Persistence | Direct at 128 | Recursive at 128 | H energy | Z energy |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 12 | 1.63595 | 1.26883 | 0.24939 | 0.02306 | 0.18104 | 0.23385 | 47.99 | 30.84 |
+| 23 | 1.42125 | 0.98335 | 0.27565 | 0.02240 | 0.23334 | 0.34279 | 65.65 | 45.74 |
+
+The decrease in weighted SIGReg exceeded the drop in total loss. The sum of the remaining terms rose from 0.36712 to 0.43790. These observations come from different training batches with changing latent scales. At this point the first epoch, held-out spectra and shuffled-action controls were still pending.
