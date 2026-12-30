@@ -8,17 +8,17 @@ Training and evaluation are in progress. Each published score includes 100 compl
 
 | Policy | Update | Window | Mean loss | Mean gradient norm | Clipped | Learning rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| SmolVLA-1000 | 38,500 | 200 | 0.04765 | 0.995 | 0.0% | 2.754e-06 |
-| Hybrid-1000 | 38,750 | 200 | 0.05179 | 1.013 | 0.0% | 2.677e-06 |
-| SmolVLA-2000 | 38,475 | 175 | 0.05076 | 1.031 | 0.0% | 2.763e-06 |
-| Hybrid-2000 | 39,250 | 200 | 0.05123 | 0.999 | 0.0% | 2.564e-06 |
+| SmolVLA-1000 | 40,000 | 200 | 0.05033 | 1.023 | 0.0% | 2.5e-06 |
+| Hybrid-1000 | 40,000 | 200 | 0.05347 | 1.045 | 0.0% | 2.5e-06 |
+| SmolVLA-2000 | 40,000 | 200 | 0.04955 | 0.998 | 0.0% | 2.5e-06 |
+| Hybrid-2000 | 40,000 | 200 | 0.05292 | 1.040 | 0.0% | 2.5e-06 |
 
 The vertical line marks the continuation. Training curves show weighted windows of up to 200 updates. The dotted success reference is 42%.
 
 All four runs reloaded the original AdamW moments and reproduced update 20,001 twice.
 
-- Seed 1000 matches on samples, masks, noise and flow times through update 38,500.
-- Seed 2000 matches on samples, masks, noise and flow times through update 38,475.
+- Seed 1000 matches on samples, masks, noise and flow times through update 40,000.
+- Seed 2000 matches on samples, masks, noise and flow times through update 40,000.
 
 ## Original starts · 1000–1099
 
@@ -40,6 +40,21 @@ All four runs reloaded the original AdamW moments and reproduced update 20,001 t
 | 35,000 | Hybrid-1000 | 41/100 | 31.9%–50.8% | 82.68% |
 | 35,000 | SmolVLA-2000 | 40/100 | 30.9%–49.8% | 82.21% |
 | 35,000 | Hybrid-2000 | 39/100 | 30.0%–48.8% | 79.30% |
+| 40,000 | SmolVLA-1000 | 39/100 | 30.0%–48.8% | 82.59% |
+| 40,000 | Hybrid-1000 | 46/100 | 36.6%–55.7% | 81.65% |
+| 40,000 | SmolVLA-2000 | 47/100 | 37.5%–56.7% | 83.65% |
+| 40,000 | Hybrid-2000 | 44/100 | 34.7%–53.8% | 80.57% |
+
+### Two-seed means
+
+- SmolVLA went from 38.5% to 43.0% success and from 83.54% to 83.12% mean peak coverage.
+- Hybrid went from 41.0% to 45.0% success and from 79.42% to 81.11% mean peak coverage.
+
+| Paired change | Success, pp (95% interval) | Peak coverage, pp (95% interval) |
+| --- | ---: | ---: |
+| SmolVLA 40k minus 20k | +4.50 [-4.50, +13.51] | -0.42 [-4.52, +3.93] |
+| Hybrid 40k minus 20k | +4.00 [-4.50, +12.50] | +1.69 [-1.52, +5.15] |
+| Hybrid minus SmolVLA at 40k | +2.00 [-6.50, +11.00] | -2.01 [-6.18, +2.25] |
 
 The reserved starts open after all four 40k evaluations on the original starts.
 
