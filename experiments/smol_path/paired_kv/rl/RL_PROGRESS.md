@@ -4,7 +4,7 @@
 
 ![Training and closed-loop metrics](rl.png)
 
-Training or evaluation is in progress. 1,700 clean evaluation episodes have been verified.
+All four runs, 12,288 training episodes and 2,000 evaluation episodes passed the paired checks.
 
 ## Training with exploration
 
@@ -40,6 +40,7 @@ The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO u
 | 72 | FPO-1000 | 34/100 | 85.40% | -12.0 pp | +3.75 pp |
 | 72 | PPO-2000 | 36/100 | 76.53% | -8.0 pp | -4.04 pp |
 | 72 | FPO-2000 | 28/100 | 82.85% | -16.0 pp | +2.27 pp |
+| 96 | PPO-1000 | 38/100 | 79.73% | -8.0 pp | -1.92 pp |
 | 96 | FPO-1000 | 37/100 | 85.49% | -9.0 pp | +3.84 pp |
 | 96 | PPO-2000 | 48/100 | 83.73% | +4.0 pp | +3.16 pp |
 | 96 | FPO-2000 | 37/100 | 82.85% | -7.0 pp | +2.27 pp |
@@ -55,7 +56,9 @@ The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO u
 | 72 | PPO minus SFT | -9.00 [-17.50, -0.50] | -0.81 [-4.26, +2.58] |
 | 72 | FPO minus SFT | -14.00 [-23.00, -5.50] | +3.01 [-0.61, +6.85] |
 | 72 | FPO minus PPO | -5.00 [-13.50, +3.50] | +3.83 [+0.05, +7.91] |
+| 96 | PPO minus SFT | -2.00 [-10.00, +6.50] | +0.62 [-2.93, +4.40] |
 | 96 | FPO minus SFT | -8.00 [-17.00, +0.50] | +3.06 [-0.85, +7.18] |
+| 96 | FPO minus PPO | -6.00 [-15.00, +3.00] | +2.44 [-0.71, +5.71] |
 
 ## Reserved starts · 73000–73099
 
@@ -63,12 +66,16 @@ The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO u
 | ---: | --- | ---: | ---: | ---: | ---: |
 | 0 | SFT-1000 | 45/100 | 82.55% | – | – |
 | 0 | SFT-2000 | 42/100 | 79.50% | – | – |
+| 96 | PPO-1000 | 43/100 | 84.67% | -2.0 pp | +2.12 pp |
 | 96 | FPO-1000 | 28/100 | 83.06% | -17.0 pp | +0.51 pp |
+| 96 | PPO-2000 | 40/100 | 81.01% | -2.0 pp | +1.52 pp |
 | 96 | FPO-2000 | 41/100 | 82.83% | -1.0 pp | +3.33 pp |
 
 | Round | Paired comparison | Success change, pp [95%] | Peak coverage change, pp [95%] |
 | ---: | --- | ---: | ---: |
+| 96 | PPO minus SFT | -2.00 [-10.50, +7.00] | +1.82 [-1.22, +4.79] |
 | 96 | FPO minus SFT | -9.00 [-18.00, +0.00] | +1.92 [-1.19, +5.12] |
+| 96 | FPO minus PPO | -7.00 [-16.50, +2.50] | +0.10 [-2.83, +3.14] |
 
 Round 0 is the corresponding 40,000-step SFT policy. Each clean evaluation predicts 50 actions and executes up to eight per decision, with ten flow steps and no extra exploration noise. A success requires peak coverage above 95%. The reserved starts were previously evaluated during SFT and are excluded from RL training.
 
