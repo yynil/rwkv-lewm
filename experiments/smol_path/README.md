@@ -1,5 +1,7 @@
 # A fresh Hybrid world model with the SmolVLA front end and action expert
 
+The [new paired SFT experiment](paired_kv/README.md) compares the original SmolVLA backbone with a layerwise Hybrid readout on the same PushT examples. Its [verified curves and results](paired_kv/PROGRESS.md) are separate from the earlier three-token experiment below.
+
 This run starts at the frozen visual tower and native pixel-shuffle connector of [SmolVLA base](https://huggingface.co/lerobot/smolvla_base/tree/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6). The spatial encoder, temporal dynamics, action encoder and prediction heads start from random weights. Earlier PushT checkpoints and interface trials are excluded. The initialization record has `parent = null` and seed 1000. All four ranks agreed on the initial model digest `4dfb03717cff293613134de302892c9aa6d6fcfeb36d7cfe4ae9a6a49c0ec0a4`.
 
 ## Training order
