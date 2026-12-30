@@ -12,15 +12,15 @@ Each round collects 32 episodes and updates the policy twice. Actual simulator a
 
 | Run | Rounds | Episodes | Actions | Success | Peak coverage | Policy loss | Ratio clipped | Reload verified |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| PPO-1000 | 1 | 32 | 8,862 | 31.2% | 77.37% | -0.00927 | 5.0% | yes |
-| FPO-1000 | 2 | 64 | 17,835 | 28.1% | 75.60% | -0.00041 | 0.0% | yes |
-| PPO-2000 | 1 | 32 | 7,595 | 50.0% | 89.87% | -0.00952 | 5.3% | yes |
-| FPO-2000 | 2 | 64 | 15,340 | 50.0% | 87.48% | -0.00080 | 0.0% | yes |
+| PPO-1000 | 2 | 64 | 17,568 | 31.2% | 78.76% | -0.00508 | 4.7% | yes |
+| FPO-1000 | 3 | 96 | 26,026 | 31.2% | 80.16% | -0.00039 | 0.0% | yes |
+| PPO-2000 | 2 | 64 | 16,106 | 45.3% | 84.83% | -0.00496 | 4.8% | yes |
+| FPO-2000 | 4 | 128 | 30,444 | 49.2% | 84.14% | -0.00053 | 0.0% | yes |
 
 The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO uses a conditional Gaussian ratio. FPO uses a flow matching proxy. Their loss values have different meanings.
 
-- Seed 1000 matched on the first executed trajectories and on starts and exploration draws through round 1.
-- Seed 2000 matched on the first executed trajectories and on starts and exploration draws through round 1.
+- Seed 1000 matched on the first executed trajectories and on starts and exploration draws through round 2.
+- Seed 2000 matched on the first executed trajectories and on starts and exploration draws through round 2.
 
 ## Original starts · 1000–1099
 
