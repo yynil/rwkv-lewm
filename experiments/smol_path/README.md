@@ -25,6 +25,29 @@ python experiments/smol_path/test_expert.py /path/to/assets
 
 The CPU checks use synthetic observations and the actual expert weights. They cover window boundaries, expert gradients, history and masking interventions, and replay of the executed action likelihood with shared noise. The initial distributed training checks also passed on both window lengths. The [PushT closed-loop evaluation](#pusht-closed-loop-evaluation) reports downstream results.
 
+## SmolVLA action expert audit
+
+The published SFT and PPO runs used the original [experimental interface](expert.py). The checks below use the base weights **before** PushT SFT. They start from cached connector tokens, so they exclude image preprocessing and the vision tower. The reference loads the original 16 text layers and uses the pinned [LeRobot model](https://github.com/huggingface/lerobot/blob/9f4476652dc4371618fcbe1607620e2e3b9e46a2/src/lerobot/policies/smolvla/modeling_smolvla.py) with one camera and two PushT action coordinates. Both paths use the same task text, state, sample times and noise.
+
+| Check | Finding |
+| --- | --- |
+| Expert and projections | All 155 initial parameter tensors matched in value, covering 99,880,992 parameters. The previous run promoted 129 BF16 tensors to FP32. The other 26 were already FP32. |
+| Same reference keys and values | Restoring the original dtypes gave identical velocities and 50-action predictions over ten integration steps. The original FP32 conversion gave a maximum absolute plan difference of 0.00449 on the GPU batch. |
+| Different keys and values | SmolVLA contextualizes 113 prefix positions through the text stack. Hybrid applies layer-specific projections to the same input tokens and appends three world readouts, for 116 positions. Mean absolute plan difference was 1.0645 in standardized action units on this batch. |
+| Loss reduction | The previous denominator included padded times. Across 5,000 rank-local batches, valid times averaged 80.32% of all positions. The new denominator counts valid positions times two. With identical Hybrid predictions, the new scalar loss and gradients for all 155 tensors matched LeRobot's reduction. |
+| Schedule | With one scheduler step per optimizer update, [LeRobot](https://github.com/huggingface/lerobot/blob/9f4476652dc4371618fcbe1607620e2e3b9e46a2/src/lerobot/optim/schedulers.py) uses 41 warmup steps for 1,250 updates. The earlier run used 62. The new schedule matched every update within 3 × 10⁻²⁰. |
+
+The GPU batch contained eight PushT examples and 325 valid actions out of 400. A single AdamW check gave finite parameters and optimizer state. With the original text stack, joint training and a cached prefix gave losses of 1.294635 and 1.294500 on GPU, respectively. These two values agreed on CPU. Matching the reduction alone therefore does not establish equivalence of the training paths. Plan differences at initialization do not measure task success. A matched SFT and simulator comparison with the original text stack remains open.
+
+The [opt-in SFT helpers](sft_alignment.py) preserve historical results. For a fresh run, call `match_initial_precision(Policy(assets), Path(assets) / "model.safetensors")` before building DDP or the optimizer. Wrap the resulting actor in `HybridSFT` and use `learning_rate(actor.config, step, total_steps)` at each zero-based update. These helpers retain the experimental Hybrid prefix and require a new run directory.
+
+Run the [offline reference check](check_smol_head.py) with the pinned LeRobot revision above and Transformers 5.22.2. The default input is synthetic. A local `--batch` file can supply tensors named `visual`, `world`, `state`, `action`, `valid`, `noise` and `time`, following the shapes in `synthetic()`. The reference uses the official cached sampler. Transformers 4.57.6 has different semantics for a zero-length cache crop.
+
+```sh
+python experiments/smol_path/test_sft_alignment.py -v
+HF_HUB_OFFLINE=1 python experiments/smol_path/check_smol_head.py /path/to/assets
+```
+
 ## Alternating window lengths on four RTX 4090 GPUs
 
 The initial job stopped in the fifth backward pass after visiting 128, 128, 64, 64 and 128 steps. Each worker had 183.62 MiB free when it requested another 204 MiB. A control retained the original arithmetic and released the short graph before the fifth step. It replayed the original four updates and completed the fifth.
