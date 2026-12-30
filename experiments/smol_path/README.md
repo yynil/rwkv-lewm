@@ -123,6 +123,14 @@ Validation uses the training BN running statistics and all 963 long and 646 shor
 | 5 | 128 | 0.07987 | 0.02162 | 0.19601 | 0.29734 | 0.17299 | +0.00000335 | -0.00011407 | +0.00015045 |
 | 6 | 64 | 0.07146 | 0.01988 | 0.15181 | 0.27114 | 0.12303 | +0.00000886 | +0.00011559 | +0.00011423 |
 | 6 | 128 | 0.07568 | 0.02058 | 0.19059 | 0.29860 | 0.16404 | +0.00000386 | -0.00009038 | +0.00004736 |
+| 7 | 64 | 0.06366 | 0.01832 | 0.14271 | 0.22527 | 0.11298 | +0.00000642 | +0.00013957 | +0.00024605 |
+| 7 | 128 | 0.07056 | 0.01933 | 0.18277 | 0.27614 | 0.15270 | +0.00000138 | -0.00005367 | -0.00009168 |
+| 8 | 64 | 0.05906 | 0.01641 | 0.12868 | 0.19496 | 0.09925 | +0.00000928 | +0.00013141 | +0.00029407 |
+| 8 | 128 | 0.06665 | 0.01709 | 0.16428 | 0.26599 | 0.13386 | -0.00000105 | +0.00001808 | -0.00046629 |
+| 9 | 64 | 0.05937 | 0.01686 | 0.13407 | 0.19845 | 0.10078 | +0.00000685 | +0.00016254 | +0.00018750 |
+| 9 | 128 | 0.06826 | 0.01768 | 0.17830 | 0.27193 | 0.13957 | -0.00000216 | +0.00003692 | -0.00019864 |
+| 10 | 64 | 0.05861 | 0.01577 | 0.13076 | 0.19434 | 0.09423 | +0.00000301 | +0.00014115 | -0.00010541 |
+| 10 | 128 | 0.06702 | 0.01697 | 0.17304 | 0.27137 | 0.13302 | +0.00000049 | +0.00011863 | +0.00016642 |
 
 Centered energy is the trace of the covariance matrix. Effective rank uses the exponential of entropy after normalizing either covariance eigenvalues or their square roots. The top share is the fraction of centered energy in the largest principal component.
 
@@ -152,8 +160,28 @@ Centered energy is the trace of the covariance matrix. Effective rank uses the e
 | 6 | 64 | Z | 103.52 | 7.92 | 64.30 | 32.32% |
 | 6 | 128 | H | 160.10 | 15.12 | 112.75 | 29.78% |
 | 6 | 128 | Z | 111.60 | 7.59 | 64.11 | 32.90% |
+| 7 | 64 | H | 147.96 | 15.77 | 109.42 | 26.53% |
+| 7 | 64 | Z | 99.77 | 7.98 | 61.94 | 30.35% |
+| 7 | 128 | H | 157.25 | 14.52 | 110.72 | 30.48% |
+| 7 | 128 | Z | 106.75 | 7.74 | 62.38 | 30.39% |
+| 8 | 64 | H | 140.55 | 15.47 | 107.72 | 27.37% |
+| 8 | 64 | Z | 91.37 | 8.23 | 61.02 | 30.11% |
+| 8 | 128 | H | 148.99 | 14.09 | 109.03 | 30.73% |
+| 8 | 128 | Z | 97.25 | 7.89 | 61.48 | 29.19% |
+| 9 | 64 | H | 146.84 | 14.96 | 106.55 | 28.55% |
+| 9 | 64 | Z | 94.90 | 8.39 | 60.14 | 29.83% |
+| 9 | 128 | H | 155.82 | 13.54 | 107.81 | 33.19% |
+| 9 | 128 | Z | 100.65 | 8.03 | 60.67 | 28.82% |
+| 10 | 64 | H | 144.12 | 14.85 | 105.57 | 28.04% |
+| 10 | 64 | Z | 88.39 | 8.75 | 59.95 | 28.91% |
+| 10 | 128 | H | 152.94 | 13.45 | 107.07 | 33.29% |
+| 10 | 128 | Z | 93.46 | 8.28 | 60.88 | 28.68% |
 
-From epoch 1 to epoch 6 the 128-step validation one-step MSE fell from 0.31437 to 0.07568, while persistence reached 0.02058. Both open-loop predictors still trailed the fixed-initial baseline. The mean action deltas were small and inconsistent in sign. The encoder's centered energy rose from 85.36 to 160.10 while its covariance effective rank fell from 32.05 to 15.12. More total variance alone cannot establish a benefit from SADL or predict downstream control success.
+All 580 pretraining updates and ten full validations completed. The final atomic checkpoint passed step and digest checks. The last 291 updates ran without gradient clipping. On the 128-step windows, encoder energy rose from 85.36 to 152.94 between epochs 1 and 10 while its covariance effective rank fell from 32.05 to 13.45.
+
+The Fast-JEPA-style direct head had lower mean open-loop MSE than recursive prediction in every epoch at both lengths. At epoch 10 the reduction was 32.7% on 64-step windows and 36.2% on 128-step windows. On the same 963 long windows the first forecast slightly favored recursion (0.06189 vs 0.06501), while the final forecast favored the direct head (0.20341 vs 0.32765). This pattern is consistent with less compounding of prediction errors. The fixed-initial baseline still achieved lower mean error, and shuffling actions changed the direct head's mean MSE by less than 0.00015 at either length in the final epoch.
+
+These measurements compare two prediction paths in one jointly trained model. A matched run without the direct training objective would be needed to isolate its effect on the shared representation. Transfer and closed-loop control require their own evaluation.
 
 ### Gradient clipping over full epochs
 
@@ -165,6 +193,10 @@ From epoch 1 to epoch 6 the 128-step validation one-step MSE fell from 0.31437 t
 | 4 | 26/27 | 1.390 | 31/31 | 4.437 |
 | 5 | 1/27 | 1.030 | 19/31 | 2.132 |
 | 6 | 0/27 | 0.820 | 0/31 | 0.967 |
+| 7 | 0/27 | 0.712 | 0/31 | 0.897 |
+| 8 | 0/27 | 0.629 | 0/31 | 0.756 |
+| 9 | 0/27 | 0.630 | 0/31 | 0.697 |
+| 10 | 0/27 | 0.584 | 0/31 | 0.665 |
 
 Use [plot_validation.py](plot_validation.py) with a directory containing the checkpoint receipt, epoch summaries and validation records to regenerate the plots for either window length.
 
