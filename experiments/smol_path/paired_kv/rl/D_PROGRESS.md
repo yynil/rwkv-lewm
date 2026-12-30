@@ -12,10 +12,10 @@ D uses the original training draws. Drep changes only the action jitter. Both st
 
 | Fit | Rounds | Episodes | Actions | Success = return | Peak coverage | Policy loss | Value MSE | Brier | ECE | Reload verified |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| D-1000 | 62 | 1,984 | 516,264 | 36.7% | 82.16% | -0.00048 | 0.0658 | 0.2054 | 7.26% | yes |
-| Drep-1000 | 62 | 1,984 | 523,566 | 35.2% | 82.60% | -0.00062 | 0.0657 | 0.1938 | 1.68% | yes |
-| D-2000 | 63 | 2,016 | 519,858 | 36.3% | 83.74% | -0.00047 | 0.0684 | 0.2038 | 12.45% | yes |
-| Drep-2000 | 63 | 2,016 | 524,049 | 31.2% | 83.73% | -0.00066 | 0.0601 | 0.1780 | 2.14% | yes |
+| D-1000 | 70 | 2,240 | 583,553 | 34.4% | 80.61% | -0.00067 | 0.0643 | 0.1887 | 4.74% | yes |
+| Drep-1000 | 69 | 2,208 | 582,599 | 37.5% | 81.71% | -0.00074 | 0.0670 | 0.2074 | 5.25% | yes |
+| D-2000 | 71 | 2,272 | 588,786 | 31.2% | 80.10% | -0.00053 | 0.0602 | 0.1856 | 7.79% | yes |
+| Drep-2000 | 71 | 2,272 | 594,467 | 28.5% | 81.01% | -0.00093 | 0.0561 | 0.1760 | 6.52% | yes |
 
 Value MSE measures fit to the GAE target on the second pass. Brier score and ten-bin expected calibration error (ECE) use predictions before each update, clipped to [0,1] for scoring against episode success. These are decision-weighted training diagnostics. Longer episodes contribute more decisions.
 
