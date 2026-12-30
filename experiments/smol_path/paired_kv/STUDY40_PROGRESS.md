@@ -56,6 +56,15 @@ All four runs reloaded the original AdamW moments and reproduced update 20,001 t
 | Hybrid 40k minus 20k | +4.00 [-4.50, +12.50] | +1.69 [-1.52, +5.15] |
 | Hybrid minus SmolVLA at 40k | +2.00 [-6.50, +11.00] | -2.01 [-6.18, +2.25] |
 
-The reserved starts open after all four 40k evaluations on the original starts.
+## New starts · 73000–73099
+
+| Update | Policy | Success | Wilson 95% interval | Mean peak coverage |
+| ---: | --- | ---: | ---: | ---: |
+| 20,000 | SmolVLA-1000 | 47/100 | 37.5%–56.7% | 83.18% |
+| 20,000 | Hybrid-1000 | 36/100 | 27.3%–45.8% | 80.05% |
+| 20,000 | SmolVLA-2000 | 41/100 | 31.9%–50.8% | 84.47% |
+| 20,000 | Hybrid-2000 | 35/100 | 26.4%–44.7% | 81.72% |
+| 40,000 | SmolVLA-1000 | 39/100 | 30.0%–48.8% | 87.18% |
+| 40,000 | SmolVLA-2000 | 39/100 | 30.0%–48.8% | 86.96% |
 
 The 20k scores on original starts come from the completed study. Training seeds share the same 100 starts within each set. Paired intervals resample starts and keep both training seeds together. They condition on the two trained seeds.
