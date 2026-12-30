@@ -24,3 +24,43 @@ python experiments/smol_path/test_expert.py /path/to/assets
 ```
 
 The CPU checks use synthetic observations and the actual expert weights. They cover window boundaries, expert gradients, history and masking interventions, and replay of the executed action likelihood with shared noise. The initial distributed training checks also passed on both window lengths. No downstream success rate is available at this point.
+
+## Alternating window lengths on four RTX 4090 GPUs
+
+The initial job stopped in the fifth backward pass after visiting 128, 128, 64, 64 and 128 steps. Each worker had 183.62 MiB free when it requested another 204 MiB. A control retained the original arithmetic and released the short graph before the fifth step. It replayed the original four updates and completed the fifth.
+
+The accepted implementation in the trainer uses the approach in [memory.py](memory.py). It keeps the original 8-time projection and final reduction, with recomputation of the characteristic function over two time indices per tile. At global batch 384 and 1024 directions this reduces a single frequency tensor from 204 MiB to 51 MiB. A first attempt at tiling the entire projection was discarded after a 2.82% relative gradient discrepancy on update two. The two recursive graphs use one pool on a single stream. Each graph owns its input buffers and consumes or clones its outputs before the next replay. The rollout tile remains 16 trajectories to preserve dropout sampling. The training BN pass, full batch spectral statistics and temporal gradient paths are unchanged.
+
+The acceptance run used actual cached SO-100 inputs with 96 windows per rank. The lengths were 128, 128, 64, 64, 128, 64, 128, 64, 128. The last four updates reused windows for stress testing. Each of the first five steps matched the control in loss, prediction MSE, full pre-clip gradient vector, parameter vector and parameter delta. All nine steps had identical model digests across the four ranks. These checks are separate from training. The highest sampled device memory use across the test was 22,330 MiB. Device sampling can miss short-lived peaks and excludes uncached video work in this test.
+
+| Window | Warm steps in replay | Compute time per update | Peak allocated by PyTorch |
+| --- | --- | --- | --- |
+| 128 | 2, 5, 7, 9 | 4.14–4.50 s | 10,799 MiB |
+| 64 | 4, 6, 8 | 2.18–2.20 s | 5,845 MiB |
+
+Compute times include gradient capture for the comparison. Initial graph construction took the first update of each shape to 28.57 and 14.59 seconds. Device sampling, allocated tensors and allocator reservations measure different quantities. The first epoch also includes substantial video decode and feature generation. The production run started again from the verified initialization with previously cached features. The first five updates match the acceptance loss and gradient norms. Clipping was active in all five. Update six also completed after uncached input preparation. Its pre-clip gradient norm reached 75.78. This is an engineering check, with no control or stability conclusion.
+
+## Pipeline and tensor parallel prototype
+
+[parallel_hybrid.py](parallel_hybrid.py) splits the eight Hybrid layers after the fourth. Each stage has two tensor ranks. It shards the RWKV feed-forward projections, attention heads and attention MLPs. The three recurrent heads are replicated within a stage. The pipeline transmits the residual, action embeddings, first-layer RWKV values and their adjoints. State remains connected across temporal segments. Microbatches split trajectories along the batch axis. Stage two reassembles the complete batch for the objective.
+
+The layer stack has 14,464,000 parameters. Each stage shard owns 4,379,968 or 4,380,352. The test retains a complete reference on every rank for comparison, so those counts describe shard ownership only. The prototype runs with dropout disabled and an independent terminal loss. It stays separate from formal pretraining, including its BN, spectral losses and policy handoff.
+
+Four CPU processes passed forward, state, gradient and SGD checks on a 9-step example. Four Gloo processes sharing one RTX 3090 Ti additionally exercised the fused BF16 scan with synthetic latent and action inputs, uneven microbatches and 32-step connected segments. The following entries give the worst relative L2 discrepancies across ranks compared to the unpartitioned stack.
+
+| Steps | Outputs | Recurrent state and local cache | Parameter gradients | Action input gradients |
+| --- | --- | --- | --- | --- |
+| 64 | 0.000596 | 0.00136 | 0.00478 | 0.00628 |
+| 128 | 0.000529 | 0.00124 | 0.00469 | 0.00569 |
+
+The single-device check stages messages through CPU memory. Physical four-GPU NCCL performance, peak training memory, dropout equivalence and full-objective learning remain unverified for this prototype.
+
+Run these checks from a checkout with the [Hybrid dependencies](../README.md#environment), compiled vendor extensions and the [stateful CUDA operator](../stateful_cuda/build.sh). The memory test uses synthetic inputs. The four-GPU command requires an idle allocation.
+
+```bash
+PYTHONPATH=src python experiments/smol_path/test_memory.py
+source experiments/env.sh hybrid
+python -m torch.distributed.run --standalone --nproc-per-node=4 ../smol_path/test_parallel.py
+python -m torch.distributed.run --standalone --nproc-per-node=4 ../smol_path/test_parallel.py --shared-device --length 128 --segment 32
+python -m torch.distributed.run --standalone --nproc-per-node=4 ../smol_path/test_parallel.py --cuda --length 128 --segment 32
+```
