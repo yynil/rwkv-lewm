@@ -102,3 +102,25 @@ Global norm clipping at 1 scales every parameter gradient. At update 40, the gra
 | 49 | 1.24889 | 0.72060 | 0.31005 | 0.02279 | 0.28962 | 0.48778 | 90.07 | 65.92 |
 
 The decrease in weighted SIGReg exceeded the drop in total loss. The sum of the remaining terms rose from 0.36712 to 0.52829 between updates 12 and 49. These observations come from different training batches with changing latent scales. Dividing one-step MSE by the batch's mean centered latent energy per channel (Z energy divided by 192) gives 1.55, 1.16, 1.03, 0.95 and 0.90 respectively. Raw errors increased as the latent scale grew. Persistence still has much lower error on all five batches. At this point the first epoch, held-out spectra and shuffled-action controls were still pending.
+
+## SO-100 held-out validation
+
+The first epoch finished with 58 optimizer updates at global batch 384 and full BPTT. The atomic checkpoint passed the step, optimizer, RNG and file digest checks. All 31 long and 27 short updates triggered gradient clipping. Their respective peak pre-clip norms were 58192.28 and 29.61. The training loop took about 131 minutes including first-pass feature preparation. The cache now covers all 17,239 episodes across the two splits.
+
+Validation uses the training BN running statistics and all 963 long and 646 short held-out windows. The table reports mean latent MSE over time and windows. One-step prediction uses real observations and compares against copying the current latent. Direct and recursive predictions start at the first latent and compare against holding it fixed for the whole window. Action interventions rotate complete control sequences by one window within each evaluation batch. The delta is shuffled minus aligned MSE, so positive values favor aligned actions.
+
+| Epoch | Window | One-step | Persistence | Direct | Recursive | Fixed initial | One-step delta | Direct delta | Recursive delta |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 64 | 0.31321 | 0.02544 | 0.27295 | 0.50276 | 0.12063 | -0.00000039 | -0.00011997 | +0.00005650 |
+| 1 | 128 | 0.31437 | 0.02575 | 0.26775 | 0.49125 | 0.14618 | -0.00000044 | +0.00005123 | -0.00001804 |
+
+Centered energy is the trace of the covariance matrix. Effective rank uses the exponential of entropy after normalizing either covariance eigenvalues or their square roots. The top share is the fraction of centered energy in the largest principal component.
+
+| Epoch | Window | Tensor | Energy | Covariance rank (effective) | Singular-value rank (effective) | Top share |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 64 | H | 83.38 | 35.31 | 138.68 | 23.74% |
+| 1 | 64 | Z | 54.74 | 12.33 | 112.78 | 48.66% |
+| 1 | 128 | H | 85.36 | 32.05 | 139.51 | 26.38% |
+| 1 | 128 | Z | 56.02 | 11.81 | 113.45 | 49.52% |
+
+At epoch 1 both observation-conditioned and open-loop predictors trail their corresponding baselines. The mean action deltas are small and inconsistent in sign. The projection concentrates nearly half the centered energy along one axis. A single epoch of this run cannot establish a benefit from SADL or predict downstream control success.
