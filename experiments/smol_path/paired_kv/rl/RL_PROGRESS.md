@@ -4,7 +4,7 @@
 
 ![Training and closed-loop metrics](rl.png)
 
-Training or evaluation is in progress. 1,600 clean evaluation episodes have been verified.
+Training or evaluation is in progress. 1,700 clean evaluation episodes have been verified.
 
 ## Training with exploration
 
@@ -12,15 +12,15 @@ Each round collects 32 episodes and updates the policy twice. Actual simulator a
 
 | Run | Rounds | Episodes | Actions | Success | Peak coverage | Policy loss | Ratio clipped | Reload verified |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| PPO-1000 | 93 | 2,976 | 779,120 | 41.0% | 80.11% | -0.00216 | 4.3% | yes |
+| PPO-1000 | 96 | 3,072 | 803,715 | 41.4% | 81.98% | -0.00226 | 4.0% | yes |
 | FPO-1000 | 96 | 3,072 | 803,657 | 36.3% | 81.38% | -0.00071 | 0.0% | yes |
-| PPO-2000 | 95 | 3,040 | 783,263 | 42.6% | 80.53% | -0.00324 | 3.7% | yes |
+| PPO-2000 | 96 | 3,072 | 791,370 | 44.5% | 80.40% | -0.00307 | 3.8% | yes |
 | FPO-2000 | 96 | 3,072 | 793,872 | 34.0% | 80.30% | -0.00082 | 0.0% | yes |
 
 The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO uses a conditional Gaussian ratio. FPO uses a flow matching proxy. Their loss values have different meanings.
 
-- Seed 1000 matched on the first executed trajectories and on starts and exploration draws through round 93.
-- Seed 2000 matched on the first executed trajectories and on starts and exploration draws through round 95.
+- Seed 1000 matched on the first executed trajectories and on starts and exploration draws through round 96.
+- Seed 2000 matched on the first executed trajectories and on starts and exploration draws through round 96.
 
 ## Original starts · 1000–1099
 
@@ -41,6 +41,7 @@ The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO u
 | 72 | PPO-2000 | 36/100 | 76.53% | -8.0 pp | -4.04 pp |
 | 72 | FPO-2000 | 28/100 | 82.85% | -16.0 pp | +2.27 pp |
 | 96 | FPO-1000 | 37/100 | 85.49% | -9.0 pp | +3.84 pp |
+| 96 | PPO-2000 | 48/100 | 83.73% | +4.0 pp | +3.16 pp |
 | 96 | FPO-2000 | 37/100 | 82.85% | -7.0 pp | +2.27 pp |
 
 | Round | Paired comparison | Success change, pp [95%] | Peak coverage change, pp [95%] |
