@@ -290,6 +290,23 @@ With the full policy, mean peak coverage was 4.57 percentage points higher than 
 
 The coverage differences suggest that the trained policy uses information in its world inputs. The evidence for improved task completion remains inconclusive. Masking changes the expert's input at evaluation time. Isolating the effect of the direct Fast-JEPA-style training loss requires a separately trained control. PPO starts from the saved SFT expert and uses disjoint rollout seeds.
 
+### PPO results at the original 50-action interval
+
+PPO ran 96 iterations with two optimizer updates per iteration. The training rollouts used 3,072 starts disjoint from the evaluation set. The final export matched all 155 expert tensors in the last PPO checkpoint. The recorded actor gradient norm exceeded the clipping threshold of 1 on all 96 recorded second updates, ranging from 103.47 to 335.98. The first update in each iteration was not logged separately. All model and optimizer tensors in both final checkpoints were finite.
+
+| Condition | Successful episodes | Mean peak coverage | Episodes reaching at least 80% | Change in mean peak coverage from SFT (pp) |
+| --- | --- | --- | --- | --- |
+| Clean | 0/100 | 29.47% | 5/100 | -0.17 |
+| History held at zero | 0/100 | 27.82% | 4/100 | +2.75 |
+| All world readouts masked | 0/100 | 11.43% | 0/100 | -0.25 |
+| Dark | 1/100 | 24.24% | 5/100 | +1.68 |
+| Shadow | 0/100 | 12.41% | 0/100 | +0.26 |
+| Noise | 0/100 | 14.77% | 0/100 | +1.55 |
+
+With clean images, PPO succeeded on 0 of 100 starts (95% Wilson interval 0% to 3.70%). The mean peak coverage difference from SFT was −0.17 percentage points (paired 95% bootstrap interval −4.03 to +3.57). This run provided no clear evidence of improved clean control at the original execution interval.
+
+Compared with the same PPO policy with its history held at zero, the full policy gained 1.65 points of peak coverage (paired 95% interval −2.36 to +5.72). Compared with masking all world readouts, the gain was 18.04 points (+13.18 to +23.22). Masking removes the current encoder and latent features along with the recurrent readout, so the latter gap cannot be attributed to memory alone. Neither comparison isolates the effect of a world-model training objective.
+
 ### Execution period at fixed prediction length
 
 The paired follow-up evaluates the frozen SFT and PPO exports on clean images. Each expert call still generates 50 actions using ten flow integration steps. After executing the first 5, 10, 25 or 50 commands, the actor discards any unused commands and samples a new plan. The Hybrid receives a real observation every five actions and updates its state from executed commands only. The state persists across replans and resets at each episode boundary.
@@ -310,3 +327,49 @@ python experiments/smol_path/test_action_periods.py -v
 ```
 
 The primary outcomes are success within 300 actions at strictly greater than 95% target coverage and the mean of each episode's peak coverage. We compare each shorter interval with the rerun 50-action control within each checkpoint and PPO with SFT at every interval. Paired success differences use the two-sided exact McNemar test. Mean coverage differences use 20,000 paired bootstrap resamples of the shared starts. The intervals and tests are exploratory, with no multiplicity adjustment. Shorter intervals also increase the number of expert calls, so this measures performance at a fixed simulator horizon with varying inference cost.
+
+### Paired interval results
+
+All eight groups completed with the same initial observations and, within each checkpoint, identical first plans across intervals. Both 50-action controls reproduced the original success flags, steps and out-of-bounds counts on all 100 starts. Eight SFT and five PPO peak coverage values differed only at floating-point precision. The largest absolute difference was about 3.33 × 10⁻¹⁶ on the 0–1 scale.
+
+| Checkpoint | Executed actions | Successes | Mean peak coverage | Reached 80% | Decisions per episode | Rollout seconds | Out-of-bounds commands |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SFT | 50 | 1/100 | 29.64% | 12/100 | 5.98 | 17.43 | 0 |
+| PPO | 50 | 0/100 | 29.47% | 5/100 | 6.00 | 16.26 | 0 |
+| SFT | 25 | 4/100 | 38.98% | 21/100 | 11.85 | 17.75 | 0 |
+| PPO | 25 | 5/100 | 39.23% | 23/100 | 11.91 | 17.70 | 9 |
+| SFT | 10 | 12/100 | 62.91% | 57/100 | 28.68 | 23.16 | 2 |
+| PPO | 10 | 12/100 | 61.08% | 46/100 | 28.65 | 23.25 | 0 |
+| SFT | 5 | 10/100 | 53.89% | 39/100 | 57.54 | 32.84 | 0 |
+| PPO | 5 | 11/100 | 57.60% | 46/100 | 57.87 | 32.14 | 0 |
+
+Rollout time is the slowest of the four parallel batches of 25 starts. It includes simulation, observation processing and policy inference. The weights were already loaded. Episodes end early on success.
+
+#### Paired differences
+
+Success and mean peak coverage differences are A minus B in percentage points. The two win counts are starts where only A or only B succeeded. Coverage intervals use the same paired starts as the success comparison.
+
+| A versus B | A only | B only | Success Δ | Exact p | Mean peak coverage Δ | 95% coverage interval |
+| --- | --- | --- | --- | --- | --- | --- |
+| SFT 25 vs 50 | 4 | 1 | +3 | 0.375 | +9.34 | [+4.38, +14.51] |
+| SFT 10 vs 50 | 12 | 1 | +11 | 0.003418 | +33.27 | [+25.88, +40.79] |
+| SFT 5 vs 50 | 10 | 1 | +9 | 0.01172 | +24.25 | [+16.30, +32.15] |
+| PPO 25 vs 50 | 5 | 0 | +5 | 0.0625 | +9.76 | [+4.21, +15.43] |
+| PPO 10 vs 50 | 12 | 0 | +12 | 0.0004883 | +31.61 | [+24.34, +38.83] |
+| PPO 5 vs 50 | 11 | 0 | +11 | 0.0009766 | +28.13 | [+20.66, +35.43] |
+| PPO vs SFT at 50 | 0 | 1 | -1 | 1 | -0.17 | [-4.03, +3.57] |
+| PPO vs SFT at 25 | 4 | 3 | +1 | 1 | +0.25 | [-4.65, +5.16] |
+| PPO vs SFT at 10 | 9 | 9 | 0 | 1 | -1.83 | [-8.11, +4.40] |
+| PPO vs SFT at 5 | 7 | 6 | +1 | 1 | +3.72 | [-3.23, +10.55] |
+
+The primary comparison retains all starts and the original simulator behavior. Across 234,059 executed commands, 11 fell outside the declared coordinate range [0, 512]. These commands occurred in 5 episodes across 5 distinct starts. All 5 episodes ended without success. The simulator passed targets directly to the position controller.
+
+As a sensitivity check, restricting all groups to the same 95 starts with in-range commands in every group left 12 successes at the 10-action interval for each checkpoint. This subset depends on policy behavior. The full 100-start results remain the primary comparison.
+
+#### What changed with shorter intervals
+
+Both checkpoints reached their highest observed success rate and mean peak coverage at 10 actions per plan. Relative to 50 actions, this added 11 SFT successes and 12 PPO successes per 100 starts. At 10 actions, three starts succeeded under both checkpoints and nine additional starts succeeded under each checkpoint separately. These results show no consistent improvement from PPO across the tested intervals.
+
+The 5-action interval roughly doubled expert calls relative to 10. An exploratory comparison of 10 against 5 yielded a two-sided paired success p-value of 0.815 for SFT and 1.0 for PPO. The 10-action interval is a practical candidate for further testing. Its success advantage over 5 remains uncertain.
+
+At the 10-action interval, 44 SFT episodes and 28 PPO episodes reached at least 90% coverage, yet only 12 in each group exceeded 95%. Tracking what happens near the target could help distinguish missed final alignment from failures to reach the target. The experiment evaluates a single trained pair on the same 100 starts. An independent set of starts would be needed to confirm an interval selected on this evaluation.
