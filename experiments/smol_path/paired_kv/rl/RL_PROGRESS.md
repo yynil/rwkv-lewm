@@ -4,7 +4,7 @@
 
 ![Training and closed-loop metrics](rl.png)
 
-Training or evaluation is in progress. 1,400 clean evaluation episodes have been verified.
+Training or evaluation is in progress. 1,600 clean evaluation episodes have been verified.
 
 ## Training with exploration
 
@@ -12,15 +12,15 @@ Each round collects 32 episodes and updates the policy twice. Actual simulator a
 
 | Run | Rounds | Episodes | Actions | Success | Peak coverage | Policy loss | Ratio clipped | Reload verified |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| PPO-1000 | 69 | 2,208 | 580,290 | 37.1% | 83.94% | -0.00021 | 3.7% | yes |
+| PPO-1000 | 72 | 2,304 | 603,466 | 40.6% | 82.97% | -0.00067 | 3.3% | yes |
 | FPO-1000 | 96 | 3,072 | 803,657 | 36.3% | 81.38% | -0.00071 | 0.0% | yes |
-| PPO-2000 | 71 | 2,272 | 588,064 | 35.2% | 80.98% | -0.00444 | 3.3% | yes |
+| PPO-2000 | 73 | 2,336 | 601,672 | 42.2% | 82.48% | -0.00477 | 3.6% | yes |
 | FPO-2000 | 96 | 3,072 | 793,872 | 34.0% | 80.30% | -0.00082 | 0.0% | yes |
 
 The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO uses a conditional Gaussian ratio. FPO uses a flow matching proxy. Their loss values have different meanings.
 
-- Seed 1000 matched on the first executed trajectories and on starts and exploration draws through round 69.
-- Seed 2000 matched on the first executed trajectories and on starts and exploration draws through round 71.
+- Seed 1000 matched on the first executed trajectories and on starts and exploration draws through round 72.
+- Seed 2000 matched on the first executed trajectories and on starts and exploration draws through round 73.
 
 ## Original starts · 1000–1099
 
@@ -36,7 +36,9 @@ The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO u
 | 48 | FPO-1000 | 38/100 | 84.12% | -8.0 pp | +2.47 pp |
 | 48 | PPO-2000 | 43/100 | 80.82% | -1.0 pp | +0.24 pp |
 | 48 | FPO-2000 | 50/100 | 83.43% | +6.0 pp | +2.86 pp |
+| 72 | PPO-1000 | 36/100 | 84.06% | -10.0 pp | +2.41 pp |
 | 72 | FPO-1000 | 34/100 | 85.40% | -12.0 pp | +3.75 pp |
+| 72 | PPO-2000 | 36/100 | 76.53% | -8.0 pp | -4.04 pp |
 | 72 | FPO-2000 | 28/100 | 82.85% | -16.0 pp | +2.27 pp |
 | 96 | FPO-1000 | 37/100 | 85.49% | -9.0 pp | +3.84 pp |
 | 96 | FPO-2000 | 37/100 | 82.85% | -7.0 pp | +2.27 pp |
@@ -49,7 +51,9 @@ The clipped fraction counts decisions whose ratio lies outside [0.8, 1.2]. PPO u
 | 48 | PPO minus SFT | -7.00 [-16.00, +2.00] | +1.27 [-2.03, +4.73] |
 | 48 | FPO minus SFT | -1.00 [-10.50, +8.00] | +2.67 [-0.70, +6.05] |
 | 48 | FPO minus PPO | +6.00 [-3.00, +15.00] | +1.39 [-2.03, +4.76] |
+| 72 | PPO minus SFT | -9.00 [-17.50, -0.50] | -0.81 [-4.26, +2.58] |
 | 72 | FPO minus SFT | -14.00 [-23.00, -5.50] | +3.01 [-0.61, +6.85] |
+| 72 | FPO minus PPO | -5.00 [-13.50, +3.50] | +3.83 [+0.05, +7.91] |
 | 96 | FPO minus SFT | -8.00 [-17.00, +0.50] | +3.06 [-0.85, +7.18] |
 
 ## Reserved starts · 73000–73099
