@@ -203,3 +203,16 @@ Use [plot_validation.py](plot_validation.py) with a directory containing the che
 ```bash
 python experiments/smol_path/plot_validation.py /path/to/run validation.png --length 128
 ```
+
+## PushT transfer from the final SO-100 checkpoint
+
+The new PushT action encoder and transferred world model are being adapted before policy training. Both BN variants use the same 111 held-out paths of 512 transitions each. Calibration uses training observations only. The direct predictor has eight 64-step windows per path with real observations at the start of each window. The recursive predictor rolls out all 512 steps from the first observation. Each comparison below uses its own fixed-initial baseline.
+
+| Epoch | BN | One-step | Persistence | Direct 64 | Fixed 64 | Recursive 512 | Fixed 512 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Raw | 0.05203 | 0.03366 | 0.42390 | 0.56657 | 0.86431 | 1.05844 |
+| 1 | Calibrated | 0.04796 | 0.03205 | 0.40055 | 0.53826 | 0.86165 | 1.00175 |
+| 2 | Raw | 0.03567 | 0.02629 | 0.36785 | 0.50316 | 0.61723 | 0.97125 |
+| 2 | Calibrated | 0.03488 | 0.02648 | 0.37446 | 0.51277 | 0.72148 | 0.99012 |
+
+A separate paired comparison uses only the first 64 steps of each path. Both predictors receive the same starting latent, no prior history and the same actions. At epoch 2 the calibrated direct predictor averaged 0.36542 versus 0.40089 for recursion and 0.51754 for a fixed initial latent. Direct prediction beat recursion on 66 of 111 paths. With raw BN the two methods were close at 0.35838 and 0.35685 respectively. Across the full calibrated evaluation, rotating actions across paths raised one-step, direct and recursive MSE by 10.25%, 1.98% and 6.56%. These are world-model diagnostics. Policy success requires separate closed-loop evaluation.
