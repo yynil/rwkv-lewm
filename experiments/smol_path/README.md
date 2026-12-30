@@ -113,6 +113,16 @@ Validation uses the training BN running statistics and all 963 long and 646 shor
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 64 | 0.31321 | 0.02544 | 0.27295 | 0.50276 | 0.12063 | -0.00000039 | -0.00011997 | +0.00005650 |
 | 1 | 128 | 0.31437 | 0.02575 | 0.26775 | 0.49125 | 0.14618 | -0.00000044 | +0.00005123 | -0.00001804 |
+| 2 | 64 | 0.18828 | 0.02846 | 0.27695 | 0.34409 | 0.16052 | -0.00000002 | -0.00020683 | -0.00009341 |
+| 2 | 128 | 0.19433 | 0.02880 | 0.28724 | 0.36178 | 0.19072 | -0.00000033 | +0.00003164 | -0.00011508 |
+| 3 | 64 | 0.10033 | 0.02331 | 0.19999 | 0.31823 | 0.15122 | +0.00000098 | -0.00006499 | +0.00020862 |
+| 3 | 128 | 0.11372 | 0.02549 | 0.23796 | 0.41748 | 0.19539 | +0.00000163 | +0.00049725 | -0.00012286 |
+| 4 | 64 | 0.08672 | 0.02219 | 0.17347 | 0.29330 | 0.14322 | +0.00000332 | +0.00001899 | +0.00018334 |
+| 4 | 128 | 0.09402 | 0.02364 | 0.20982 | 0.34988 | 0.18553 | +0.00000393 | +0.00056786 | +0.00047152 |
+| 5 | 64 | 0.07729 | 0.02105 | 0.16004 | 0.25347 | 0.13212 | +0.00000559 | +0.00013276 | +0.00011003 |
+| 5 | 128 | 0.07987 | 0.02162 | 0.19601 | 0.29734 | 0.17299 | +0.00000335 | -0.00011407 | +0.00015045 |
+| 6 | 64 | 0.07146 | 0.01988 | 0.15181 | 0.27114 | 0.12303 | +0.00000886 | +0.00011559 | +0.00011423 |
+| 6 | 128 | 0.07568 | 0.02058 | 0.19059 | 0.29860 | 0.16404 | +0.00000386 | -0.00009038 | +0.00004736 |
 
 Centered energy is the trace of the covariance matrix. Effective rank uses the exponential of entropy after normalizing either covariance eigenvalues or their square roots. The top share is the fraction of centered energy in the largest principal component.
 
@@ -122,5 +132,42 @@ Centered energy is the trace of the covariance matrix. Effective rank uses the e
 | 1 | 64 | Z | 54.74 | 12.33 | 112.78 | 48.66% |
 | 1 | 128 | H | 85.36 | 32.05 | 139.51 | 26.38% |
 | 1 | 128 | Z | 56.02 | 11.81 | 113.45 | 49.52% |
+| 2 | 64 | H | 153.23 | 26.65 | 130.22 | 25.40% |
+| 2 | 64 | Z | 90.68 | 8.89 | 91.01 | 44.25% |
+| 2 | 128 | H | 157.81 | 24.13 | 130.90 | 28.74% |
+| 2 | 128 | Z | 95.24 | 8.23 | 90.92 | 47.12% |
+| 3 | 64 | H | 150.80 | 19.65 | 120.94 | 25.97% |
+| 3 | 64 | Z | 102.89 | 7.59 | 76.49 | 35.36% |
+| 3 | 128 | H | 158.00 | 18.41 | 122.15 | 29.52% |
+| 3 | 128 | Z | 108.42 | 7.29 | 77.19 | 39.20% |
+| 4 | 64 | H | 153.26 | 17.92 | 117.23 | 26.21% |
+| 4 | 64 | Z | 107.47 | 7.47 | 71.10 | 34.59% |
+| 4 | 128 | H | 159.35 | 16.54 | 118.52 | 30.68% |
+| 4 | 128 | Z | 113.85 | 6.99 | 71.30 | 39.36% |
+| 5 | 64 | H | 155.04 | 16.71 | 113.66 | 26.26% |
+| 5 | 64 | Z | 107.39 | 7.59 | 66.74 | 31.86% |
+| 5 | 128 | H | 160.94 | 15.48 | 114.78 | 29.74% |
+| 5 | 128 | Z | 114.64 | 7.21 | 66.40 | 34.42% |
+| 6 | 64 | H | 151.54 | 16.51 | 111.70 | 26.80% |
+| 6 | 64 | Z | 103.52 | 7.92 | 64.30 | 32.32% |
+| 6 | 128 | H | 160.10 | 15.12 | 112.75 | 29.78% |
+| 6 | 128 | Z | 111.60 | 7.59 | 64.11 | 32.90% |
 
-At epoch 1 both observation-conditioned and open-loop predictors trail their corresponding baselines. The mean action deltas are small and inconsistent in sign. The projection concentrates nearly half the centered energy along one axis. A single epoch of this run cannot establish a benefit from SADL or predict downstream control success.
+From epoch 1 to epoch 6 the 128-step validation one-step MSE fell from 0.31437 to 0.07568, while persistence reached 0.02058. Both open-loop predictors still trailed the fixed-initial baseline. The mean action deltas were small and inconsistent in sign. The encoder's centered energy rose from 85.36 to 160.10 while its covariance effective rank fell from 32.05 to 15.12. More total variance alone cannot establish a benefit from SADL or predict downstream control success.
+
+### Gradient clipping over full epochs
+
+| Epoch | 64 clipped | 64 peak | 128 clipped | 128 peak |
+| --- | --- | --- | --- | --- |
+| 1 | 27/27 | 29.608 | 31/31 | 58192.281 |
+| 2 | 25/27 | 11.747 | 31/31 | 3200.560 |
+| 3 | 24/27 | 2.852 | 31/31 | 7.293 |
+| 4 | 26/27 | 1.390 | 31/31 | 4.437 |
+| 5 | 1/27 | 1.030 | 19/31 | 2.132 |
+| 6 | 0/27 | 0.820 | 0/31 | 0.967 |
+
+Use [plot_validation.py](plot_validation.py) with a directory containing the checkpoint receipt, epoch summaries and validation records to regenerate the plots for either window length.
+
+```bash
+python experiments/smol_path/plot_validation.py /path/to/run validation.png --length 128
+```
