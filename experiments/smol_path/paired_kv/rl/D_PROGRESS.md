@@ -2,7 +2,7 @@
 
 [Design](GROUP_D.md) · [Previous PPO and FPO study](RL_PROGRESS.md)
 
-Training or evaluation is in progress. Verified 1,200 of 2,000 clean evaluation episodes.
+All four fits passed the paired checks. Verified 2,000 of 2,000 clean evaluation episodes.
 
 ![Learning curves and matched evaluations](d.png)
 
@@ -39,6 +39,10 @@ Execution uses eight of 50 proposed actions without extra jitter. Success requir
 | 72 | Drep-1000 | 31/100 | 80.14% | -15 pp | -1.51 pp | 31/63 | 17 | 29 | 14 |
 | 72 | D-2000 | 43/100 | 81.31% | -1 pp | +0.73 pp | 43/69 | 22 | 22 | 21 |
 | 72 | Drep-2000 | 31/100 | 84.00% | -13 pp | +3.42 pp | 31/65 | 19 | 25 | 12 |
+| 96 | D-1000 | 23/100 | 81.07% | -23 pp | -0.57 pp | 23/60 | 12 | 34 | 11 |
+| 96 | Drep-1000 | 30/100 | 82.21% | -16 pp | +0.57 pp | 30/67 | 17 | 29 | 13 |
+| 96 | D-2000 | 35/100 | 84.19% | -9 pp | +3.62 pp | 35/71 | 18 | 26 | 17 |
+| 96 | Drep-2000 | 14/100 | 78.60% | -30 pp | -1.98 pp | 14/43 | 9 | 35 | 5 |
 
 | Round | Paired contrast | Success change, pp [95%] | Peak change, pp [95%] |
 | ---: | --- | ---: | ---: |
@@ -54,6 +58,10 @@ Execution uses eight of 50 proposed actions without extra jitter. Success requir
 | 72 | D minus FPO | +8.00 [-0.50, +16.00] | -3.32 [-7.39, +0.59] |
 | 72 | D minus PPO | +3.00 [-5.00, +11.00] | +0.51 [-2.86, +4.06] |
 | 72 | Drep minus SFT | -14.00 [-23.50, -4.50] | +0.96 [-3.05, +5.28] |
+| 96 | D minus SFT | -16.00 [-25.00, -7.00] | +1.52 [-2.65, +5.86] |
+| 96 | D minus FPO | -8.00 [-17.51, +1.50] | -1.54 [-4.58, +1.38] |
+| 96 | D minus PPO | -14.00 [-22.50, -5.50] | +0.90 [-2.56, +4.50] |
+| 96 | Drep minus SFT | -23.00 [-31.50, -14.50] | -0.70 [-4.79, +3.56] |
 
 ## Reserved starts · 73000–73099
 
@@ -63,5 +71,16 @@ Execution uses eight of 50 proposed actions without extra jitter. Success requir
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | SFT-1000 | 45/100 | 82.55% | – | – | 45/73 | – | – | – |
 | 0 | SFT-2000 | 42/100 | 79.50% | – | – | 42/65 | – | – | – |
+| 96 | D-1000 | 34/100 | 78.51% | -11 pp | -4.04 pp | 34/64 | 18 | 27 | 16 |
+| 96 | Drep-1000 | 36/100 | 80.70% | -9 pp | -1.85 pp | 36/64 | 16 | 29 | 20 |
+| 96 | D-2000 | 40/100 | 82.98% | -2 pp | +3.48 pp | 40/67 | 19 | 23 | 21 |
+| 96 | Drep-2000 | 14/100 | 76.26% | -28 pp | -3.24 pp | 14/32 | 8 | 34 | 6 |
+
+| Round | Paired contrast | Success change, pp [95%] | Peak change, pp [95%] |
+| ---: | --- | ---: | ---: |
+| 96 | D minus SFT | -6.50 [-15.50, +2.50] | -0.28 [-4.11, +3.58] |
+| 96 | D minus FPO | +2.50 [-6.50, +11.50] | -2.20 [-5.90, +1.48] |
+| 96 | D minus PPO | -4.50 [-14.00, +5.00] | -2.10 [-5.29, +1.24] |
+| 96 | Drep minus SFT | -18.50 [-26.50, -10.50] | -2.55 [-6.60, +1.42] |
 
 The primary comparison is D versus SFT at round 96 on the reserved starts, previously used for SFT evaluation. Intervals resample 100 starts 20,000 times and keep both training seeds together. Drep is a separate sensitivity check. Multiple factors changed relative to each prior RL arm.
