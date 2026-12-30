@@ -289,3 +289,24 @@ Clean success was 1% (95% Wilson interval 0.18% to 5.45%). Only six clean episod
 With the full policy, mean peak coverage was 4.57 percentage points higher than with zero history and 17.96 points higher than with all three world readouts masked. Exploratory paired 95% bootstrap intervals were 0.74 to 8.59 and 12.80 to 23.45 points respectively (20,000 resamples of the 100 matched starts with NumPy default_rng seed 31025 for each contrast). The success comparisons had only one discordant pair each, giving a two-sided exact McNemar p-value of 1 in both cases.
 
 The coverage differences suggest that the trained policy uses information in its world inputs. The evidence for improved task completion remains inconclusive. Masking changes the expert's input at evaluation time. Isolating the effect of the direct Fast-JEPA-style training loss requires a separately trained control. PPO starts from the saved SFT expert and uses disjoint rollout seeds.
+
+### Execution period at fixed prediction length
+
+The paired follow-up evaluates the frozen SFT and PPO exports on clean images. Each expert call still generates 50 actions using ten flow integration steps. After executing the first 5, 10, 25 or 50 commands, the actor discards any unused commands and samples a new plan. The Hybrid receives a real observation every five actions and updates its state from executed commands only. The state persists across replans and resets at each episode boundary.
+
+| Commands executed per plan | Maximum decisions in 300 steps | Starts per checkpoint |
+| --- | --- | --- |
+| 5 | 60 | 100 |
+| 10 | 30 | 100 |
+| 25 | 12 | 100 |
+| 50 | 6 | 100 |
+
+The eight groups use the same ordered seeds 1000 through 1099 and four fixed batches of 25. The two checkpoints alternate at each interval, beginning with the 50-action control. Every shared decision time uses the same sample of flow noise across intervals and checkpoints. Extra calls draw from separate generators keyed by batch and simulator time, preserving the original random stream at steps 0, 50, 100, 150, 200 and 250. The evaluator checks initial observations across all groups and the first 50-action prediction across intervals for each checkpoint. The two reruns at 50 actions are checked against the original clean episodes individually.
+
+[The evaluator](evaluate_periods.py) uses the existing experiment runtime, including its fitted actor, simulator loop and training receipts. It saves atomic per-rank results and verifies the final exports before inference. [The schedule and statistics](action_periods.py) can be tested independently on CPU with PyTorch and NumPy.
+
+```sh
+python experiments/smol_path/test_action_periods.py -v
+```
+
+The primary outcomes are success within 300 actions at strictly greater than 95% target coverage and the mean of each episode's peak coverage. We compare each shorter interval with the rerun 50-action control within each checkpoint and PPO with SFT at every interval. Paired success differences use the two-sided exact McNemar test. Mean coverage differences use 20,000 paired bootstrap resamples of the shared starts. The intervals and tests are exploratory, with no multiplicity adjustment. Shorter intervals also increase the number of expert calls, so this measures performance at a fixed simulator horizon with varying inference cost.
