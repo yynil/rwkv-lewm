@@ -1,6 +1,6 @@
 # Paired PushT results
 
-Verified 18 of 25 epochs and 900 updates per model. Each update uses the same 512 examples, validity masks, noise and flow times in both arms.
+Verified 22 of 25 epochs and 1,100 updates per model. Each update uses the same 512 examples, validity masks, noise and flow times in both arms.
 
 ![Loss, gradients, clipping and update time](curve.png)
 
@@ -32,3 +32,7 @@ Loss and clipping are averaged over all updates in each epoch. Update times show
 | 16 | 800 | 0.26679 | 0.25821 | 0.0% | 0.0% | 385.3 | 246.6 | 72.2 |
 | 17 | 850 | 0.26529 | 0.25662 | 0.0% | 0.0% | 384.2 | 247.4 | 72.6 |
 | 18 | 900 | 0.26004 | 0.25145 | 0.0% | 0.0% | 383.9 | 246.8 | 79.1 |
+| 19 | 950 | 0.25866 | 0.24930 | 0.0% | 0.0% | 384.6 | 246.9 | 71.2 |
+| 20 | 1000 | 0.25664 | 0.24670 | 0.0% | 0.0% | 385.4 | 247.2 | 71.6 |
+| 21 | 1050 | 0.25489 | 0.24545 | 0.0% | 0.0% | 384.8 | 247.8 | 72.8 |
+| 22 | 1100 | 0.25304 | 0.24298 | 0.0% | 0.0% | 387.4 | 247.3 | 70.6 |
