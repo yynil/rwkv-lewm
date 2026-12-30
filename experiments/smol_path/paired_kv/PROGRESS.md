@@ -1,16 +1,42 @@
 # Paired PushT results
 
-Verified 22 of 25 epochs and 1,100 updates per model. Each update uses the same 512 examples, validity masks, noise and flow times in both arms.
+Verified 25 of 25 epochs and 1,250 updates per model. Each update uses the same 512 examples, validity masks, noise and flow times in both arms.
 
 ![Loss, gradients, clipping and update time](curve.png)
 
 ## Simulator evaluation
 
-The four paired simulator groups are pending verification. Training loss alone cannot establish which policy controls the object better.
+All four groups used the same 100 starting observations and 300-step limit. Each model reproduced its first plan at both intervals.
+
+![Success and mean peak coverage](comparison.png)
+
+| Model | Execute | Success | Mean peak coverage | Decisions per episode | Out-of-bounds actions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SmolVLA | 50 | 1/100 | 28.01% | 5.98 | 24 |
+| Hybrid | 50 | 0/100 | 27.70% | 6.00 | 45 |
+| SmolVLA | 10 | 0/100 | 37.31% | 30.00 | 20 |
+| Hybrid | 10 | 4/100 | 47.22% | 29.79 | 21 |
+
+| Contrast | A only | B only | Success Δ (pp) | Exact p | Coverage Δ (pp) | Paired 95% interval (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hybrid-50 vs SmolVLA-50 | 0 | 1 | -1 | 1 | -0.30 | [-5.00, +4.50] |
+| Hybrid-10 vs SmolVLA-10 | 4 | 0 | +4 | 0.125 | +9.91 | [+2.99, +17.04] |
+| SmolVLA-10 vs SmolVLA-50 | 0 | 1 | -1 | 1 | +9.30 | [+3.73, +14.76] |
+| Hybrid-10 vs Hybrid-50 | 4 | 0 | +4 | 0.125 | +19.52 | [+13.09, +26.17] |
+
+### Interpretation
+
+The most consistent change was higher mean peak coverage when replanning every 10 actions. This schedule gave Hybrid 55 higher, 35 lower and 10 tied peak coverage scores against SmolVLA on the paired starts. Hybrid reached at least 80% coverage in 21 episodes and at least 90% in eight. Only four exceeded the 95% success threshold. The paired test for success remains inconclusive. The estimates describe a single training seed with exploratory comparisons.
+
+All 400 episodes are included. The simulator received 110 out-of-bounds commands across 119,635 actions. On the 77 starts where all four groups stayed in bounds, the 10-action groups still recorded four Hybrid successes and zero SmolVLA successes. This subset depends on policy behavior.
+
+For historical context, the [earlier SFT experiment](../README.md#paired-interval-results) reached 12 successes and 62.91% mean peak coverage at the 10-action interval on the same starts. The present Hybrid reached four successes and 47.22%. The layer interface, precision, loss reduction, training forward pass and schedule changed together. This comparison cannot isolate a cause for the drop.
 
 ## Training
 
 Loss and clipping are averaged over all updates in each epoch. Update times show the slowest rank's mean GPU time. The last column includes both models, synchronization, the joint checkpoint and its verification.
+
+The mean GPU update took 385.5 ms for SmolVLA and 247.4 ms for Hybrid. Both used cached features. The 25 paired epochs took 806.5 seconds of training time and 1,882.0 seconds including synchronization, checkpoint writes, export and verification. The final Hybrid training loss was 3.60% lower.
 
 | Epoch | Updates per model | SmolVLA loss | Hybrid loss | SmolVLA clipped | Hybrid clipped | SmolVLA ms | Hybrid ms | Epoch s |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -36,3 +62,6 @@ Loss and clipping are averaged over all updates in each epoch. Update times show
 | 20 | 1000 | 0.25664 | 0.24670 | 0.0% | 0.0% | 385.4 | 247.2 | 71.6 |
 | 21 | 1050 | 0.25489 | 0.24545 | 0.0% | 0.0% | 384.8 | 247.8 | 72.8 |
 | 22 | 1100 | 0.25304 | 0.24298 | 0.0% | 0.0% | 387.4 | 247.3 | 70.6 |
+| 23 | 1150 | 0.25235 | 0.24267 | 0.0% | 0.0% | 386.0 | 248.2 | 73.9 |
+| 24 | 1200 | 0.25233 | 0.24344 | 0.0% | 0.0% | 384.7 | 247.5 | 71.6 |
+| 25 | 1250 | 0.25142 | 0.24237 | 0.0% | 0.0% | 387.3 | 248.2 | 100.4 |
