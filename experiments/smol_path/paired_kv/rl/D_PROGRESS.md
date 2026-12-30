@@ -2,7 +2,7 @@
 
 [Design](GROUP_D.md) · [Previous PPO and FPO study](RL_PROGRESS.md)
 
-Training or evaluation is in progress. Verified 800 of 2,000 clean evaluation episodes.
+Training or evaluation is in progress. Verified 1,200 of 2,000 clean evaluation episodes.
 
 ![Learning curves and matched evaluations](d.png)
 
@@ -12,10 +12,10 @@ D uses the original training draws. Drep changes only the action jitter. Both st
 
 | Fit | Rounds | Episodes | Actions | Success = return | Peak coverage | Policy loss | Value MSE | Brier | ECE | Reload verified |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| D-1000 | 70 | 2,240 | 583,553 | 34.4% | 80.61% | -0.00067 | 0.0643 | 0.1887 | 4.74% | yes |
-| Drep-1000 | 69 | 2,208 | 582,599 | 37.5% | 81.71% | -0.00074 | 0.0670 | 0.2074 | 5.25% | yes |
-| D-2000 | 71 | 2,272 | 588,786 | 31.2% | 80.10% | -0.00053 | 0.0602 | 0.1856 | 7.79% | yes |
-| Drep-2000 | 71 | 2,272 | 594,467 | 28.5% | 81.01% | -0.00093 | 0.0561 | 0.1760 | 6.52% | yes |
+| D-1000 | 73 | 2,336 | 608,822 | 32.8% | 82.01% | -0.00072 | 0.0621 | 0.1823 | 4.64% | yes |
+| Drep-1000 | 72 | 2,304 | 608,218 | 34.8% | 81.68% | -0.00080 | 0.0637 | 0.2007 | 6.70% | yes |
+| D-2000 | 73 | 2,336 | 603,731 | 37.5% | 82.50% | -0.00054 | 0.0694 | 0.2029 | 5.44% | yes |
+| Drep-2000 | 74 | 2,368 | 619,497 | 31.2% | 82.64% | -0.00114 | 0.0602 | 0.1801 | 3.37% | yes |
 
 Value MSE measures fit to the GAE target on the second pass. Brier score and ten-bin expected calibration error (ECE) use predictions before each update, clipped to [0,1] for scoring against episode success. These are decision-weighted training diagnostics. Longer episodes contribute more decisions.
 
@@ -35,6 +35,10 @@ Execution uses eight of 50 proposed actions without extra jitter. Success requir
 | 48 | Drep-1000 | 43/100 | 81.34% | -3 pp | -0.31 pp | 43/68 | 23 | 23 | 20 |
 | 48 | D-2000 | 38/100 | 83.54% | -6 pp | +2.97 pp | 38/68 | 22 | 22 | 16 |
 | 48 | Drep-2000 | 40/100 | 84.87% | -4 pp | +4.30 pp | 40/74 | 20 | 24 | 20 |
+| 72 | D-1000 | 35/100 | 80.31% | -11 pp | -1.34 pp | 35/70 | 24 | 22 | 11 |
+| 72 | Drep-1000 | 31/100 | 80.14% | -15 pp | -1.51 pp | 31/63 | 17 | 29 | 14 |
+| 72 | D-2000 | 43/100 | 81.31% | -1 pp | +0.73 pp | 43/69 | 22 | 22 | 21 |
+| 72 | Drep-2000 | 31/100 | 84.00% | -13 pp | +3.42 pp | 31/65 | 19 | 25 | 12 |
 
 | Round | Paired contrast | Success change, pp [95%] | Peak change, pp [95%] |
 | ---: | --- | ---: | ---: |
@@ -46,6 +50,10 @@ Execution uses eight of 50 proposed actions without extra jitter. Success requir
 | 48 | D minus FPO | -6.00 [-15.50, +3.50] | -0.83 [-3.53, +1.88] |
 | 48 | D minus PPO | +0.00 [-9.00, +9.00] | +0.56 [-2.74, +3.83] |
 | 48 | Drep minus SFT | -3.50 [-13.00, +6.00] | +2.00 [-1.91, +5.73] |
+| 72 | D minus SFT | -6.00 [-14.00, +2.00] | -0.30 [-3.62, +2.88] |
+| 72 | D minus FPO | +8.00 [-0.50, +16.00] | -3.32 [-7.39, +0.59] |
+| 72 | D minus PPO | +3.00 [-5.00, +11.00] | +0.51 [-2.86, +4.06] |
+| 72 | Drep minus SFT | -14.00 [-23.50, -4.50] | +0.96 [-3.05, +5.28] |
 
 ## Reserved starts · 73000–73099
 
