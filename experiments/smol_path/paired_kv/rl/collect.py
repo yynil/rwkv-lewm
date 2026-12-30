@@ -2,11 +2,22 @@
 
 import numpy as np
 import torch
-from rl_policy import BATCH, GROUP, EXEC, HORIZON, SIGMA, starts, draws, rewards
+from rl_policy import (
+    BATCH,
+    GROUP,
+    EXEC,
+    HORIZON,
+    SIGMA,
+    starts,
+    draws,
+    rewards,
+    success_rewards,
+    SUCCESS_METHODS,
+)
 
 
 @torch.no_grad()
-def collect(pool, actor, seed, j, stop, digest, validate, summarize, *, probe=False):
+def collect(pool, actor, seed, j, stop, digest, validate, summarize, *, probe=False, method=None):
     n = BATCH
     limit = 16 if probe else HORIZON
     device = actor.pm.device
@@ -16,7 +27,9 @@ def collect(pool, actor, seed, j, stop, digest, validate, summarize, *, probe=Fa
     for x in obs[:2]:
         assert np.array_equal(x, np.repeat(x[::GROUP], GROUP, axis=0))
     actor.reset(n, False, int(seeds[0]))
-    eps, eta = draws(seed, j, device)
+    eps, eta = draws(seed, j, device, repeat=method == "Drep")
+    if method in SUCCESS_METHODS:
+        initial_rgb, initial_xy = obs[0].copy(), obs[1].copy()
     stream = digest(seeds, obs[0], obs[1], eps.cpu().numpy(), eta.cpu().numpy())
     alive = np.ones(n, bool)
     steps, oo = np.zeros((2, n), np.int64)
@@ -81,13 +94,19 @@ def collect(pool, actor, seed, j, stop, digest, validate, summarize, *, probe=Fa
     assert int(count.sum()) == int(steps.sum()) and count.max() <= EXEC
     best = torch.as_tensor(np.stack(peaks), device=device, dtype=torch.float32)
     hit = torch.as_tensor(np.stack(hits), device=device)
-    r = batch["reward"] = rewards(
-        best, torch.cat((torch.zeros_like(best[:1]), best[:-1])), hit, count
-    )
+    if method in SUCCESS_METHODS:
+        r = success_rewards(hit, count)
+        np.testing.assert_array_equal(r.sum(0).cpu().numpy(), good.astype(np.float32))
+        if not probe:
+            assert np.array_equal(good, peak > 0.95)
+            assert (steps[~good] == HORIZON).all()
+    else:
+        r = rewards(best, torch.cat((torch.zeros_like(best[:1]), best[:-1])), hit, count)
+        np.testing.assert_allclose(
+            r.sum(0).cpu().numpy(), good + 0.25 * peak - 0.05 * steps / HORIZON, atol=1e-6
+        )
+    batch["reward"] = r
     assert not r[count == 0].any()
-    np.testing.assert_allclose(
-        r.sum(0).cpu().numpy(), good + 0.25 * peak - 0.05 * steps / HORIZON, atol=1e-6
-    )
     # Compare exactly what was sent to the environment while each episode was live.
     lengths = np.stack(counts)
     keep = np.arange(EXEC)[None, None, :] < lengths[:, :, None]
@@ -119,6 +138,9 @@ def collect(pool, actor, seed, j, stop, digest, validate, summarize, *, probe=Fa
         train=summarize(rows),
         mean_return=float(r.sum(0).mean()),
     )
+    if method in SUCCESS_METHODS:
+        meta["common_draws"] = digest(seeds, initial_rgb, initial_xy, eps.cpu().numpy())
+        meta["jitter"] = digest(eta.cpu().numpy())
     if j == 1:
         meta["raw_peaks"] = peak.tolist()
     return batch, meta

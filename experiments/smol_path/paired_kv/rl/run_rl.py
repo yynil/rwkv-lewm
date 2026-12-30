@@ -15,6 +15,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("fresh", "assets", "study", "output"):
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument(
+        "--group-d-reference",
+        type=Path,
+        help="Completed four-job PPO/FPO directory. Selects the success-only D experiment.",
+    )
     args = parser.parse_args()
     source = args.study.resolve()
     root = args.output.resolve()
@@ -27,6 +32,17 @@ def main():
         or (root / "complete.json").exists()
     ):
         raise ValueError("Enable assertions and keep output separate from the SFT study")
+
+    reference = args.group_d_reference
+    if reference is not None:
+        reference = reference.resolve()
+        if (
+            root == reference
+            or root in reference.parents
+            or reference in root.parents
+            or not (reference / "complete.json").is_file()
+        ):
+            raise ValueError("D needs completed controls and a separate output directory")
 
     def stop():
         if any(
@@ -58,7 +74,11 @@ def main():
 
     assert Path(q.__file__).resolve().parent == fresh
     q.check()
-    name, seed = JOBS[i]
+    if reference is not None:
+        from verify_rl import verify
+
+        assert verify(source, reference)[-1]
+    name, seed = (JOBS if reference is None else rl_train.rl.D_JOBS)[i]
     prior = source / f"Hybrid-{seed}"
     meta = q.read(source / "complete.json")
     assert meta["strict_pairs"] and meta["steps"] == 40000
@@ -101,7 +121,17 @@ def main():
     spec = rl_train.config(seed, name, parent, code.hexdigest())
     root.mkdir(parents=True, exist_ok=True)
     rl_train.run(
-        q, tr, actor, prior, root / f"{name}-{seed}", spec, stop, study20, digest, validate_rows
+        q,
+        tr,
+        actor,
+        prior,
+        root / f"{name}-{seed}",
+        spec,
+        stop,
+        study20,
+        digest,
+        validate_rows,
+        reference=reference,
     )
 
 

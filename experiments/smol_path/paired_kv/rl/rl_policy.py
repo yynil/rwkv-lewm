@@ -21,6 +21,9 @@ ITERS = 96
 EVALUATIONS = (24, 48, 72, 96)
 SAVE = (1, *range(12, ITERS + 1, 12))
 FIRST = 8_000_000
+SUCCESS_METHODS = ("D", "Drep")
+D_JOBS = tuple((m, seed) for seed in (1000, 2000) for m in SUCCESS_METHODS)
+GAE_LAMBDA = 0.95
 
 
 def starts(seed, j):
@@ -29,10 +32,13 @@ def starts(seed, j):
     return [base + i // GROUP for i in range(BATCH)]
 
 
-def draws(seed, j, device):
+def draws(seed, j, device, *, repeat=False):
     # Pre-draw every time slot, independent of episode termination or update order.
     gen = torch.Generator(device=device).manual_seed(53_000_000 + seed * 1000 + j)
     eps = torch.randn((CALLS, BATCH, CHUNK, 32), generator=gen, device=device)
+    if repeat:
+        # Keep all flow noise and starting scenes fixed. Only action jitter is redrawn.
+        gen.manual_seed(71_000_000 + seed * 1000 + j)
     eta = torch.randn((CALLS, BATCH, EXEC, 2), generator=gen, device=device)
     return eps, eta
 
@@ -68,6 +74,46 @@ def rewards(peak, previous, success, taken):
     return success.float() + 0.25 * (peak - previous) - 0.05 * taken.float() / HORIZON
 
 
+def success_rewards(hit, count):
+    """Pay one terminal point exactly once. No partial credit or timeout bonus."""
+    active = count > 0
+    assert hit.shape == active.shape and active[0].all()
+    assert not (active[1:] & ~active[:-1]).any()
+    assert ((hit == 0) | (hit == 1)).all() and not hit[~active].any()
+    assert not (hit[:-1].bool() & active[1:]).any()
+    assert (hit.sum(0) <= 1).all()
+    return hit.float()
+
+
+def remaining_budget(count):
+    # Measured before the current decision. Never expose the time of a future success.
+    return (1 - (count.cumsum(0) - count).float() / HORIZON).unsqueeze(-1)
+
+
+@torch.no_grad()
+def calibration(values, reward, active):
+    """Out-of-update diagnostic. Compare stale values against observed binary outcomes."""
+    target = reward.sum(0).expand_as(values)[active].float()
+    raw = values[active].float()
+    pred = raw.clamp(0, 1)
+    ix = (10 * pred).long().clamp_max(9)
+    bins = torch.stack(
+        [
+            torch.bincount(ix, weights=w, minlength=10)
+            for w in (torch.ones_like(pred), pred, target)
+        ],
+        1,
+    )
+    return dict(
+        brier=float((pred - target).square().mean()),
+        raw_mse=float((raw - target).square().mean()),
+        outside=float((pred != raw).float().mean()),
+        prediction=float(pred.mean()),
+        outcome=float(target.mean()),
+        bins=bins.tolist(),
+    )
+
+
 def grouped(scores):
     x = scores.reshape(-1, GROUP)
     centered = x - x.mean(1, keepdim=True)
@@ -82,7 +128,7 @@ def gae(r, values, active):
     tail = torch.zeros_like(r[0])
     nxt = torch.zeros_like(r[0])
     for t in reversed(range(len(r))):
-        tail = (r[t] + nxt - values[t] + 0.95 * tail) * active[t]
+        tail = (r[t] + nxt - values[t] + GAE_LAMBDA * tail) * active[t]
         adv[t] = tail
         nxt = values[t] * active[t]
     selected = adv[active]
@@ -126,15 +172,20 @@ def probes(seed, j, clock, device):
 class Value(nn.Module):
     """Only frozen visual features, causal world taps and current agent position."""
 
-    def __init__(self):
+    def __init__(self, *, clock=False):
         super().__init__()
-        d = 960 + 192 * 2 + 2
+        self.clock = clock
+        d = 960 + 192 * 2 + 2 + int(clock)
         self.head = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, 256), nn.Tanh(), nn.Linear(256, 1))
         nn.init.zeros_(self.head[-1].weight)
         nn.init.zeros_(self.head[-1].bias)
 
-    def forward(self, v, w, p):
-        x = torch.cat((v.float().mean(-2), w.mean(-2), w[..., -1, :], p), -1)
+    def forward(self, v, w, p, budget=None):
+        assert self.clock == (budget is not None)
+        state = [v.float().mean(-2), w.float().mean(-2), w[..., -1, :], p.float()]
+        if self.clock:
+            state.append(budget)
+        x = torch.cat(state, -1).detach()
         return self.head(x).squeeze(-1)
 
 
@@ -142,7 +193,7 @@ class Learner:
     """Native BF16/FP32 forward with FP32 master weights and AdamW moments."""
 
     def __init__(self, actor, method, seed):
-        assert method in ("PPO", "FPO")
+        assert method in ("PPO", "FPO", *SUCCESS_METHODS)
         self.actor = actor
         self.net = actor.net.eval()
         self.params = self.net.parameters_for_sft()
@@ -151,7 +202,11 @@ class Learner:
         }
         assert len(self.params) == 155 and sum(x.numel() for x in self.params.values()) == 99880992
         self.method, self.seed = method, seed
-        self.value = Value().to(actor.pm.device) if method == "PPO" else None
+        self.flow_ratio = method != "PPO"
+        self.success_only = method in SUCCESS_METHODS
+        self.value = None
+        if method != "FPO":
+            self.value = Value(clock=self.success_only).to(actor.pm.device)
         groups = [dict(params=list(self.master.values()), lr=LR)]
         if self.value is not None:
             groups.append(dict(params=list(self.value.parameters()), lr=CRITIC_LR))
@@ -174,7 +229,9 @@ class Learner:
             p.grad = None
         grad = nn.utils.clip_grad_norm_(list(self.master.values()), 1.0, error_if_nonfinite=True)
         if self.value is not None:
-            nn.utils.clip_grad_norm_(self.value.parameters(), 1.0, error_if_nonfinite=True)
+            self.value_grad = nn.utils.clip_grad_norm_(
+                self.value.parameters(), 1.0, error_if_nonfinite=True
+            )
         self.opt.step()
         self.opt.zero_grad(set_to_none=True)
         self.sync()
@@ -188,15 +245,22 @@ class Learner:
         active = count > 0
         n = active.float().sum()
         rows = []
+        value_inputs = (v, w, p)
+        if self.success_only:
+            success_rewards(reward, count)
+            value_inputs += (remaining_budget(count),)
         with torch.no_grad():
             if self.value is not None:
-                adv, target = gae(reward, self.value(v, w, p), active)
+                old_values = self.value(*value_inputs)
+                adv, target = gae(reward, old_values, active)
+                if self.success_only:
+                    quality = calibration(old_values, reward, active)
+            else:
+                group, zero = grouped(reward.sum(0))
+                adv = group[None] * active / active.sum(0).clamp_min(1)[None] * (n / BATCH)
+            if not self.flow_ratio:
                 old = [logp(a, m, k) for a, m, k in zip(action, old_mu, count, strict=True)]
             else:
-                score = reward.sum(0)
-                group, zero = grouped(score)
-                # Equal total weight per trajectory despite early success.
-                adv = group[None] * active / (active.sum(0).clamp_min(1)[None]) * (n / BATCH)
                 old = []
                 for t in range(len(v)):
                     stop()
@@ -224,13 +288,15 @@ class Learner:
                 args = v[t], w[t], p[t]
                 vf = torch.zeros((), device=v.device)
                 if self.value is not None:
-                    mu = self.net.plan(*args, eps[t])
-                    live = logp(action[t], mu, count[t])
-                    vf = ((self.value(*args) - target[t]).square() * active[t]).sum()
-                else:
+                    pred = self.value(*(x[t] for x in value_inputs))
+                    vf = ((pred - target[t]).square() * active[t]).sum()
+                if self.flow_ratio:
                     live = flow_score(
                         self.net, *args, action[t], count[t], *probes(self.seed, j, t, v.device)
                     )
+                else:
+                    mu = self.net.plan(*args, eps[t])
+                    live = logp(action[t], mu, count[t])
                 d = live - old[t]
                 replay = torch.maximum(replay, d.detach().abs().max())
                 loss, s = objective(d, adv[t], active[t])
@@ -254,7 +320,11 @@ class Learner:
                     grad=float(grad),
                 )
             )
+            if self.success_only:
+                rows[-1]["critic_grad"] = float(self.value_grad)
         data = dict(active=int(n), epochs=rows)
         if self.value is None:
             data["flat_group_fraction"] = float(zero)
+        if self.success_only:
+            data["critic"] = quality
         return data

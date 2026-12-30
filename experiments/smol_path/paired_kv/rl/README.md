@@ -1,6 +1,6 @@
 # PushT reinforcement learning with a frozen Hybrid world model
 
-[Training and evaluation curves](RL_PROGRESS.md) · [Supervised baseline](../STUDY40_PROGRESS.md)
+[Arm D with success-only reward](GROUP_D.md) · [Training and evaluation curves](RL_PROGRESS.md) · [Supervised baseline](../STUDY40_PROGRESS.md)
 
 This experiment asks whether simulator feedback improves the 40,000-step Hybrid policy on PushT. Each pair starts from the same seed-specific supervised checkpoint. The two training seeds are 1000 and 2000. The four processes have independent optimizers.
 

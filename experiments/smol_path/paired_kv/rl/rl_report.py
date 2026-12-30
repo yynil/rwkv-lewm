@@ -12,7 +12,7 @@ def trailing(values, window=8):
     return [np.mean(values[max(0, i + 1 - window) : i + 1]) for i in range(len(values))]
 
 
-def figure(curves, evals, output):
+def figure(curves, evals, output, *, jobs=JOBS, binary=False):
     import matplotlib
 
     matplotlib.use("Agg")
@@ -20,12 +20,15 @@ def figure(curves, evals, output):
     from matplotlib.ticker import PercentFormatter
     from matplotlib.lines import Line2D
 
+    palette = dict(COLORS, D="#006f67", Drep="#9d5081")
     fig, axes = plt.subplots(2, 3, figsize=(14, 7.8), dpi=144)
     fig.subplots_adjust(left=0.065, right=0.975, top=0.79, bottom=0.115, hspace=0.53, wspace=0.28)
     fig.text(
         0.05,
         0.93,
-        "PushT    /    Hybrid expert after 40k SFT",
+        "PushT    /    Success-only FPO + GAE"
+        if binary
+        else "PushT    /    Hybrid expert after 40k SFT",
         size=21,
         weight="bold",
         color="#122839",
@@ -39,9 +42,9 @@ def figure(curves, evals, output):
     )
     legend = []
     end = max(1, max(map(len, curves.values())))
-    for method, seed in JOBS:
+    for method, seed in jobs:
         name = f"{method}-{seed}"
-        shade = COLORS[method]
+        shade = palette[method]
         style = "-" if seed == 1000 else "--"
         line = dict(color=shade, ls=style, lw=1.85)
         legend.append(Line2D([], [], **line, label=name))
@@ -52,7 +55,7 @@ def figure(curves, evals, output):
             (
                 [r["train"]["rate"] for r in rows],
                 [r["train"]["coverage"] for r in rows],
-                [r["epochs"][-1]["clip"] for r in rows],
+                [r["critic"]["brier"] if binary else r["epochs"][-1]["clip"] for r in rows],
             ),
             strict=True,
         ):
@@ -89,7 +92,7 @@ def figure(curves, evals, output):
             (
                 "Train  ·  Success",
                 "Train  ·  Mean peak coverage",
-                "Train  ·  Ratio outside clip range",
+                "Train  ·  Critic Brier score" if binary else "Train  ·  Ratio outside clip range",
                 "Evaluation  ·  Success",
                 "Evaluation  ·  Mean peak coverage",
                 "Train  ·  Policy surrogate loss",
@@ -103,13 +106,13 @@ def figure(curves, evals, output):
         ax.tick_params(colors="#41596c", labelsize=9)
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.spines["bottom"].set_color("#dce6ea")
-        if i != 5:
+        if i != 5 and not (i == 2 and binary):
             ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
         if i in (3, 4):
             ax.set_xlim(-3, 99)
             ax.set_xticks([0, 24, 48, 72, 96], ["SFT", "24", "48", "72", "96"])
             ax.set_ylim(0, 1.02)
-            if not any(k[0] != "SFT" and k[2] == "eval" for k in evals):
+            if not any(k[:2] in jobs and k[2] == "eval" for k in evals):
                 ax.text(
                     0.51,
                     0.52,
@@ -124,13 +127,17 @@ def figure(curves, evals, output):
 
             ax.set_xlim(0.7, max(4, end + 0.3))
             ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=6))
-            if i < 3:
+            if i == 2 and binary:
+                ax.set_ylim(bottom=0)
+            elif i < 3:
                 ax.set_ylim(0, 1.02)
             ax.set_xlabel("Collection round", size=9, color="#405567")
     fig.text(
         0.05,
         0.037,
-        "Training panels show trailing means over up to 8 rounds. Clip fraction and loss use the second pass. The two policy losses have different scales.",
+        "Training uses eight-round trailing means. Drep changes only exploration jitter. Critic scores use pre-update values and observed outcomes."
+        if binary
+        else "Training panels show trailing means over up to 8 rounds. Clip fraction and loss use the second pass. The two policy losses have different scales.",
         color="#455f72",
         fontsize=10,
     )

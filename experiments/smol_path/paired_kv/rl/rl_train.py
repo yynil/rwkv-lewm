@@ -11,7 +11,8 @@ from collect import collect
 
 
 def config(seed, method, parent, code):
-    return dict(
+    assert method in ("PPO", "FPO", *rl.SUCCESS_METHODS)
+    result = dict(
         seed=seed,
         method=method,
         parent_sha=parent,
@@ -22,7 +23,7 @@ def config(seed, method, parent, code):
         group=rl.GROUP,
         batch=rl.BATCH,
         trainable=99880992,
-        critic_lr=rl.CRITIC_LR if method == "PPO" else None,
+        critic_lr=rl.CRITIC_LR if method != "FPO" else None,
         clip=rl.CLIP,
         frozen_vision=True,
         frozen_world=True,
@@ -42,11 +43,36 @@ def config(seed, method, parent, code):
         new_seed=73000,
     )
 
+    if method in rl.SUCCESS_METHODS:
+        result.update(
+            reward="terminal_success_only",
+            gamma=1.0,
+            gae_lambda=rl.GAE_LAMBDA,
+            score="flow_matching",
+            flow_draws=rl.DRAWS,
+            advantage="GAE",
+            critic_remaining_time=True,
+            alternate_jitter=(method == "Drep"),
+        )
+    return result
 
-def first_pair(folder, spec, meta, q, stop):
-    """Require the actual trajectories of the initial policies to match before either update."""
+
+def match_reference(reference, spec, proof, raw, read):
+    """Compare commands and terminal events. Only the reward definition is different."""
+    assert reference is not None and spec["method"] == "D"
+    for name in ("FPO", "PPO"):
+        path = reference / f"{name}-{spec['seed']}"
+        baseline = read(path / "first.json")
+        for k in ("parent", "stream", "sample", "normalized", "decisions", "commands", "train"):
+            assert proof[k] == baseline[k], f"round 1 differs in {name} {k}"
+        np.testing.assert_allclose(raw, read(path / "precision.json"), rtol=0, atol=1e-12)
+    assert proof["mean_return"] == proof["train"]["rate"]
+
+
+def first_pair(folder, spec, meta, q, stop, reference=None):
+    """Check the shared behavior data before updates and isolate the jitter replicate."""
     # Simulator polygon intersections may differ below training precision.
-    # Check all actual training inputs exactly and audit each float64 peak separately.
+    # Compare the same initial policies separately from any changes to their rewards.
     raw = meta.pop("raw_peaks")
     q.tower.atomic(folder / "precision.json", raw)
     proof = dict(parent=spec["parent_sha"], code=spec["code"], **meta)
@@ -56,13 +82,28 @@ def first_pair(folder, spec, meta, q, stop):
         assert q.read(path) == proof
     else:
         q.tower.atomic(path, proof)
-    other = "FPO" if spec["method"] == "PPO" else "PPO"
+    is_d = spec["method"] in rl.SUCCESS_METHODS
+    if is_d:
+        assert meta["mean_return"] == meta["train"]["rate"]
+        if spec["method"] == "D":
+            match_reference(reference, spec, proof, raw, q.read)
+        other = "Drep" if spec["method"] == "D" else "D"
+    else:
+        other = "FPO" if spec["method"] == "PPO" else "PPO"
     peer = folder.parent / f"{other}-{spec['seed']}" / "first.json"
     start = time.monotonic()
     while not peer.exists():
         stop()
         assert time.monotonic() - start < 1200
         time.sleep(1)
+    if is_d:
+        other_proof = q.read(peer)
+        for k in ("parent", "common_draws", "code"):
+            assert proof[k] == other_proof[k]
+        for k in ("jitter", "stream", "commands"):
+            assert proof[k] != other_proof[k]
+        print(folder.name, "verified D initial rollouts and draw pairing", flush=True)
+        return
     assert q.read(peer) == proof, "Different initial trajectories"
     theirs = q.read(peer.parent / "precision.json")
     np.testing.assert_allclose(raw, theirs, rtol=0.0, atol=1e-12)
@@ -74,7 +115,7 @@ def first_pair(folder, spec, meta, q, stop):
     )
 
 
-def run(q, tr, actor, prior, folder, spec, stop, study, digest, validate):
+def run(q, tr, actor, prior, folder, spec, stop, study, digest, validate, *, reference=None):
     folder.mkdir(exist_ok=True)
     atomic = q.tower.atomic
     file = folder / "spec.json"
@@ -83,6 +124,11 @@ def run(q, tr, actor, prior, folder, spec, stop, study, digest, validate):
     else:
         atomic(file, spec)
     seed, method = spec["seed"], spec["method"]
+    if method in rl.SUCCESS_METHODS:
+        assert reference is not None
+        assert q.read(reference / "complete.json")["episodes"] == 2000
+        ref_rows = q.read(reference / f"FPO-{seed}" / "curve.json")
+        assert len(ref_rows) == rl.ITERS
     study.seed_current(seed + 40_000)
     learner = rl.Learner(actor, method, seed)
     last = folder / "last.pt"
@@ -136,11 +182,15 @@ def run(q, tr, actor, prior, folder, spec, stop, study, digest, validate):
                     pool = q.Pool(3)
                 torch.cuda.reset_peak_memory_stats()
                 start = time.monotonic()
-                batch, meta = collect(pool, actor, seed, j, stop, digest, validate, q.summarize)
+                batch, meta = collect(
+                    pool, actor, seed, j, stop, digest, validate, q.summarize, method=method
+                )
                 sampled = time.monotonic()
+                if method == "D":
+                    assert meta["stream"] == ref_rows[j - 1]["stream"]
                 if j == 1:
                     status("match", j)
-                    first_pair(folder, spec, meta, q, stop)
+                    first_pair(folder, spec, meta, q, stop, reference)
                 status("update", j)
                 update_start = time.monotonic()
                 stats = learner.train(batch, j, stop)
