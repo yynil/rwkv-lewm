@@ -4,7 +4,7 @@
 
 ![Training, learning rate and simulator results](study40.png)
 
-Training and evaluation are in progress. Each published score includes 100 completed episodes.
+All four continuations and 2,400 additional simulator episodes passed verification.
 
 | Policy | Update | Window | Mean loss | Mean gradient norm | Clipped | Learning rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -65,6 +65,27 @@ All four runs reloaded the original AdamW moments and reproduced update 20,001 t
 | 20,000 | SmolVLA-2000 | 41/100 | 31.9%–50.8% | 84.47% |
 | 20,000 | Hybrid-2000 | 35/100 | 26.4%–44.7% | 81.72% |
 | 40,000 | SmolVLA-1000 | 39/100 | 30.0%–48.8% | 87.18% |
+| 40,000 | Hybrid-1000 | 45/100 | 35.6%–54.8% | 82.55% |
 | 40,000 | SmolVLA-2000 | 39/100 | 30.0%–48.8% | 86.96% |
+| 40,000 | Hybrid-2000 | 42/100 | 32.8%–51.8% | 79.50% |
+
+### Two-seed means
+
+- SmolVLA went from 44.0% to 39.0% success and from 83.82% to 87.07% mean peak coverage.
+- Hybrid went from 35.5% to 43.5% success and from 80.89% to 81.02% mean peak coverage.
+
+| Paired change | Success, pp (95% interval) | Peak coverage, pp (95% interval) |
+| --- | ---: | ---: |
+| SmolVLA 40k minus 20k | -5.00 [-14.00, +4.00] | +3.25 [+0.13, +6.42] |
+| Hybrid 40k minus 20k | +8.00 [-1.00, +17.00] | +0.14 [-3.58, +3.93] |
+| Hybrid minus SmolVLA at 40k | +4.50 [-4.50, +13.50] | -6.05 [-9.95, -2.28] |
 
 The 20k scores on original starts come from the completed study. Training seeds share the same 100 starts within each set. Paired intervals resample starts and keep both training seeds together. They condition on the two trained seeds.
+
+## Interpretation
+
+Hybrid improved on both sets of starts. On the reserved set its two seeds gained nine and seven successes per 100 respectively. SmolVLA gained on the original starts and lost five percentage points on average on the reserved set. The 95% paired intervals for the changes in success include zero, as does the 40k difference between policies. These two training seeds leave the success ranking uncertain.
+
+On the reserved starts at 40k, Hybrid cleared the 95% threshold more often, yet averaged 6.05 percentage points less peak coverage. In a descriptive breakdown across the two fits, 14% of Hybrid episodes and 6% of SmolVLA episodes stayed below 50% peak coverage. Another 25.5% of Hybrid episodes and 37% of SmolVLA episodes peaked between 90% and 95% inclusive. These frequencies help explain why the two metrics rank the models differently.
+
+The [published frozen 40k comparison](https://arxiv.org/pdf/2612.05650v1#page=7) used a single schedule spanning training and reported 45% ± 6%. Our second schedule rose from the completed 20k fit for 500 updates and then decayed. Hybrid matched that reference mean on the original starts. This experiment measures continuation on PushT and does not isolate a causal effect of recurrent memory or test transfer to other tasks.
