@@ -89,12 +89,16 @@ At update 12 of 580 the original four-GPU job completed another return to 128 st
 
 ### Early gradient warning in the first epoch
 
-Through update 35, the original batch 384 job remained active without an OOM. All 20 long-window and 15 short-window updates triggered clipping. The pre-clip norm at 128 steps peaked at 2242.82 on update 29. The next three long windows reached 1615.32, 850.91 and 543.14. The 64-step peak was 6.38. All recorded training metrics remained finite.
+Through update 49, the original batch 384 job remained active without an OOM. All 26 long-window and 23 short-window updates triggered clipping. After an initial drop from 2242.82 at update 29 to 543.14 at update 33, the long-window pre-clip norm reached 58192.28 at update 40. The next four long-window norms were 36993.55, 21754.98, 13860.42 and 2175.83. The 64-step peak was 29.61. All recorded training metrics remained finite.
+
+Global norm clipping at 1 scales every parameter gradient. At update 40, the gradient norm of the final direct prediction layer's weight was 0.02511 before clipping, implying about 4.32e-7 after clipping. This estimate refers to the gradient entering the optimizer. The actual parameter update also depends on AdamW state. Isolating the source of the spike requires separate gradient measurements for each loss.
 
 | Training batch, 128 steps | Total loss | Weighted SIGReg | One-step MSE | Persistence | Direct at 128 | Recursive at 128 | H energy | Z energy |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 12 | 1.63595 | 1.26883 | 0.24939 | 0.02306 | 0.18104 | 0.23385 | 47.99 | 30.84 |
 | 23 | 1.42125 | 0.98335 | 0.27565 | 0.02240 | 0.23334 | 0.34279 | 65.65 | 45.74 |
 | 33 | 1.34338 | 0.85372 | 0.29629 | 0.02280 | 0.26435 | 0.42074 | 75.59 | 55.46 |
+| 40 | 1.26539 | 0.75585 | 0.30377 | 0.02231 | 0.28007 | 0.45054 | 84.09 | 61.50 |
+| 49 | 1.24889 | 0.72060 | 0.31005 | 0.02279 | 0.28962 | 0.48778 | 90.07 | 65.92 |
 
-The decrease in weighted SIGReg exceeded the drop in total loss. The sum of the remaining terms rose from 0.36712 to 0.48967 between updates 12 and 33. These observations come from different training batches with changing latent scales. Dividing one-step MSE by the batch's mean centered latent energy per channel (Z energy divided by 192) gives 1.55, 1.16 and 1.03 respectively. Raw errors increased as the latent scale grew. Persistence still has much lower error on all three batches. At this point the first epoch, held-out spectra and shuffled-action controls were still pending.
+The decrease in weighted SIGReg exceeded the drop in total loss. The sum of the remaining terms rose from 0.36712 to 0.52829 between updates 12 and 49. These observations come from different training batches with changing latent scales. Dividing one-step MSE by the batch's mean centered latent energy per channel (Z energy divided by 192) gives 1.55, 1.16, 1.03, 0.95 and 0.90 respectively. Raw errors increased as the latent scale grew. Persistence still has much lower error on all five batches. At this point the first epoch, held-out spectra and shuffled-action controls were still pending.
