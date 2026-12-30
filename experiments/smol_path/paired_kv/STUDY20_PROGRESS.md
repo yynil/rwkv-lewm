@@ -8,15 +8,15 @@ This snapshot shows the most recent verified training windows. Rollouts appear o
 
 | Policy | Updates | Window | Mean loss | Mean gradient norm | Clipped | Learning rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| SmolVLA-1000 | 16,200 | 200 | 0.05869 | 1.045 | 0.0% | 1.09e-05 |
-| Hybrid-1000 | 16,032 | 232 | 0.06526 | 1.078 | 0.0% | 1.17e-05 |
-| SmolVLA-2000 | 16,032 | 232 | 0.06187 | 1.116 | 0.0% | 1.17e-05 |
-| Hybrid-2000 | 16,100 | 200 | 0.06529 | 1.128 | 0.0% | 1.14e-05 |
+| SmolVLA-1000 | 19,350 | 200 | 0.05741 | 0.994 | 0.0% | 2.75e-06 |
+| Hybrid-1000 | 19,900 | 200 | 0.05981 | 1.001 | 0.0% | 2.51e-06 |
+| SmolVLA-2000 | 19,238 | 238 | 0.05685 | 1.014 | 0.0% | 2.85e-06 |
+| Hybrid-2000 | 20,000 | 200 | 0.06380 | 1.059 | 0.0% | 2.5e-06 |
 
 The plots use nonoverlapping windows of up to 50 updates. The table weights the latest windows by their update counts. The dotted line in the success plot marks the 42% reference.
 
-- Seed 1000 has matching frame order, masks, flow noise and times through update 16,032.
-- Seed 2000 has matching frame order, masks, flow noise and times through update 16,032.
+- Seed 1000 has matching frame order, masks, flow noise and times through update 19,350.
+- Seed 2000 has matching frame order, masks, flow noise and times through update 19,238.
 
 ## Fixed-start closed loop
 
