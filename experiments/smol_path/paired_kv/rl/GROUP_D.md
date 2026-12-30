@@ -1,6 +1,6 @@
 # PushT · FPO with GAE and a success-only return
 
-[Previous controls](README.md) · [Supervised policy](../STUDY40_PROGRESS.md)
+[Training curves and results](D_PROGRESS.md) · [Previous controls](README.md) · [Supervised policy](../STUDY40_PROGRESS.md)
 
 Arm D tests whether a flow policy can preserve precise pushes when only reaching the goal pays a reward. Each fit starts from a 40,000-step Hybrid SFT checkpoint. It gets a fresh AdamW optimizer and a new critic. D uses no weights from either earlier RL policy.
 
