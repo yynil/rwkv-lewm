@@ -87,13 +87,14 @@ python -m torch.distributed.run --standalone --nproc-per-node=4 ../smol_path/tes
 
 At update 12 of 580 the original four-GPU job completed another return to 128 steps. The update took 4.22 seconds of computation after 216.72 seconds of input preparation. The total training loss was 1.63595. The one-step latent MSE of 0.24939 was still above persistence at 0.02306. All twelve updates triggered clipping at norm 1. The most recent long-window norm decreased from 71.04 to 19.51. No epoch or held-out validation had completed at this point.
 
-### Early gradient warning at update 23
+### Early gradient warning in the first epoch
 
-The original batch 384 job remained active without an OOM. All 13 long-window and 10 short-window updates triggered clipping. The three latest 128-step windows at updates 20, 22 and 23 reached pre-clip norms of 848.48, 602.66 and 1053.88. The 64-step peak was 4.11. All recorded training metrics remained finite.
+Through update 35, the original batch 384 job remained active without an OOM. All 20 long-window and 15 short-window updates triggered clipping. The pre-clip norm at 128 steps peaked at 2242.82 on update 29. The next three long windows reached 1615.32, 850.91 and 543.14. The 64-step peak was 6.38. All recorded training metrics remained finite.
 
 | Training batch, 128 steps | Total loss | Weighted SIGReg | One-step MSE | Persistence | Direct at 128 | Recursive at 128 | H energy | Z energy |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 12 | 1.63595 | 1.26883 | 0.24939 | 0.02306 | 0.18104 | 0.23385 | 47.99 | 30.84 |
 | 23 | 1.42125 | 0.98335 | 0.27565 | 0.02240 | 0.23334 | 0.34279 | 65.65 | 45.74 |
+| 33 | 1.34338 | 0.85372 | 0.29629 | 0.02280 | 0.26435 | 0.42074 | 75.59 | 55.46 |
 
-The decrease in weighted SIGReg exceeded the drop in total loss. The sum of the remaining terms rose from 0.36712 to 0.43790. These observations come from different training batches with changing latent scales. At this point the first epoch, held-out spectra and shuffled-action controls were still pending.
+The decrease in weighted SIGReg exceeded the drop in total loss. The sum of the remaining terms rose from 0.36712 to 0.48967 between updates 12 and 33. These observations come from different training batches with changing latent scales. Dividing one-step MSE by the batch's mean centered latent energy per channel (Z energy divided by 192) gives 1.55, 1.16 and 1.03 respectively. Raw errors increased as the latent scale grew. Persistence still has much lower error on all three batches. At this point the first epoch, held-out spectra and shuffled-action controls were still pending.
