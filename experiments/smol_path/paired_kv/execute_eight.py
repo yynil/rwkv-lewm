@@ -16,11 +16,13 @@ from action_periods import digest, validate_rows
 
 
 @torch.no_grad()
-def run(pool, actor, begin, *, stream="paired", reset=False):
+def run(pool, actor, begin, *, stream="paired", reset=False, first=1000):
     k = 8
     n = 25 if stream == "paired" else 10
-    if stream not in ("paired", "study") or begin not in range(1000, 1100, n):
+    if stream not in ("paired", "study") or begin not in range(first, first + 100, n):
         raise ValueError("Invalid evaluation block")
+    if first != 1000 and (stream != "study" or first < 1100):
+        raise ValueError("Reserved starts must be disjoint from the study")
     device = actor.pm.device
     seeds = np.arange(begin, begin + n)
     cur, _ = pool.call("reset", seeds)

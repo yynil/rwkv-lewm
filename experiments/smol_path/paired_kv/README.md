@@ -4,7 +4,9 @@
 
 [PushT study audit, independent checkpoint, eight-action tests and history resets](PAPER_AUDIT.md)
 
-The [20,000-update replication](STUDY20.md) pairs two seeds at batch 32. See the [current training curves and closed-loop results](STUDY20_PROGRESS.md).
+The [20,000-update replication](STUDY20.md) pairs two seeds at batch 32. See the [20k training curves and closed-loop results](STUDY20_PROGRESS.md).
+
+The [continuation to 40k](STUDY40.md) keeps the original optimizer moments and evaluates both endpoints on fresh starts. See [verified progress and rollout scores](STUDY40_PROGRESS.md).
 
 This comparison starts two copies of the [SmolVLA base](https://huggingface.co/lerobot/smolvla_base/tree/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6) action expert from the same released weights. Both copies use the same frozen visual tower, pixel-shuffle connector, language embeddings, instruction, state projection structure and flow policy. The task inputs are one camera and two PushT coordinates. The baseline keeps the 16 original text layers. The experiment replaces the text residual path with the [pretrained and adapted Hybrid](../README.md#training-order). Both backbones stay frozen during SFT.
 

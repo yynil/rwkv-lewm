@@ -13,10 +13,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("fresh", "paired", "assets", "output"):
         parser.add_argument("--" + field, type=Path, required=True)
+    parser.add_argument("--continue-from", type=Path, help="Completed 20k study to extend to 40k")
     args = parser.parse_args()
     fresh = args.fresh.resolve()
     prior = args.paired.resolve()
     output = args.output.resolve()
+    source = args.continue_from.resolve() if args.continue_from else None
+    if source and (
+        source == output or output.is_relative_to(source) or source.is_relative_to(output)
+    ):
+        raise ValueError("Keep the original study separate")
     if not __debug__ or output == prior or (output / "complete.json").exists():
         raise ValueError("Enable assertions and choose a separate experiment directory")
 
@@ -124,7 +130,19 @@ def main():
         eval_steps=list(task.EVAL),
     )
     stop()
-    task.fit(work, net, data, actor, spec, q, tr, learning_rate, stop, validate_rows)
+    task.fit(
+        work,
+        net,
+        data,
+        actor,
+        spec,
+        q,
+        tr,
+        learning_rate,
+        stop,
+        validate_rows,
+        parent=source / work.name if source else None,
+    )
 
 
 if __name__ == "__main__":

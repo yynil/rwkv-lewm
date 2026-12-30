@@ -23,27 +23,27 @@ EVAL = (5000, 10000, 15000, 20000)
 JOBS = (("SmolVLA", 1000), ("Hybrid", 1000), ("SmolVLA", 2000), ("Hybrid", 2000))
 
 
-def sample_order(seed):
+def sample_order(seed, total=TOTAL):
     # Carry all 18 tail frames into the next shuffled pass.
     generator = torch.Generator().manual_seed(seed)
-    passes = math.ceil(TOTAL * BATCH / N)
+    passes = math.ceil(total * BATCH / N)
     return torch.cat([torch.randperm(N, generator=generator) for _ in range(passes)])[
-        : TOTAL * BATCH
-    ].reshape(TOTAL, BATCH)
+        : total * BATCH
+    ].reshape(total, BATCH)
 
 
-def boundaries():
-    return set(range(50, TOTAL + 1, 50)) | set(EVAL) | epoch_steps() | {2, 10}
+def boundaries(total=TOTAL):
+    return set(range(50, total + 1, 50)) | epoch_steps(total) | {2, 10}
 
 
-def epoch_steps():
-    return {math.ceil(i * N / BATCH) for i in range(1, TOTAL * BATCH // N + 1)}
+def epoch_steps(total=TOTAL):
+    return {math.ceil(i * N / BATCH) for i in range(1, total * BATCH // N + 1)}
 
 
 def check_state(ck, spec, digest):
     assert ck["spec"] == spec
     step = ck["step"]
-    assert 1 <= step <= TOTAL and len(ck["model"]) == 155
+    assert 1 <= step <= spec["steps"] and len(ck["model"]) == 155
     assert digest(ck["model"]) == ck["sha"]
     assert len(ck["opt"]["state"]) == 155 and len(ck["opt"]["param_groups"]) == 1
     assert {int(s["step"]) for s in ck["opt"]["state"].values()} == {step}
@@ -56,7 +56,9 @@ def check_state(ck, spec, digest):
     )
     assert all(t.dtype == torch.uint8 and t.numel() > 0 for t in ck["rng"])
     if step > 1:
-        assert [x["step"] for x in ck["rows"]] == sorted(t for t in boundaries() if t <= step)
+        assert [x["step"] for x in ck["rows"]] == sorted(
+            t for t in boundaries(spec["steps"]) if t <= step
+        )
         assert ck["rows"][-1]["stream"] == ck["stream"]
 
 
@@ -117,12 +119,15 @@ def evidence(stream, indices, draws, times, masks):
     return h.hexdigest()
 
 
-def evaluate(q, actor, net, folder, spec, step, sha, stop, status, validate):
-    path = folder / f"eval-{step:05}.json"
+def evaluate(q, actor, net, folder, spec, step, sha, stop, status, validate, *, held=False):
+    prefix = "new" if held else "eval"
+    path = folder / f"{prefix}-{step:05}.json"
+    first, last = spec["new_starts" if held else "starts"]
+    assert last == first + 99
 
     def verify(r):
         assert r["spec"] == spec and r["step"] == step and r["sha"] == sha
-        validate(r["rows"])
+        validate(r["rows"], range(first, last + 1))
         assert q.summarize(r["rows"]) == r["summary"]
         assert len(r["blocks"]) == 10
 
@@ -137,10 +142,10 @@ def evaluate(q, actor, net, folder, spec, step, sha, stop, status, validate):
     with torch.no_grad(), torch.random.fork_rng(devices=[torch.cuda.current_device()]):
         pool = q.Pool(3)
         try:
-            seed_current(1000)
+            seed_current(spec["new_seed" if held else "eval_seed"])
             for i in range(10):
                 stop()
-                item = rollout(pool, actor, 1000 + 10 * i, stream="study")
+                item = rollout(pool, actor, first + 10 * i, stream="study", first=first)
                 rows.extend(item.pop("rows"))
                 blocks.append(item)
                 # Keep block-level draws synchronized if all ten finish early.
@@ -163,18 +168,29 @@ def evaluate(q, actor, net, folder, spec, step, sha, stop, status, validate):
     verify(out)
     q.tower.atomic(path, out)
     verify(q.read(path))
-    print(folder.name, step, "closed loop", out["summary"], flush=True)
+    print(folder.name, prefix, step, "closed loop", out["summary"], flush=True)
 
 
-def fit(folder, net, dataset, actor, spec, q, tr, lr_fn, stop, validate):
+def fit(folder, net, dataset, actor, spec, q, tr, lr_fn, stop, validate, *, parent=None):
     folder = Path(folder)
     folder.mkdir(exist_ok=True, parents=True)
     atomic = q.tower.atomic
     name = spec["model"]
     seed = spec["seed"]
     assert (name, seed) in JOBS and net.hybrid == (name == "Hybrid")
-    order = sample_order(seed)
-    spec = dict(spec, order=hashlib.sha256(order.numpy().tobytes()).hexdigest())
+    total, milestones = TOTAL, EVAL
+    if parent is not None:
+        import study40 as extension
+
+        parent = Path(parent)
+        assert parent.resolve() != folder.resolve() and parent.name == folder.name
+        total, milestones, lr_fn = extension.END, extension.MILESTONES, extension.rate
+    order = sample_order(seed, total)
+    if parent is None:
+        spec = dict(spec, order=hashlib.sha256(order.numpy().tobytes()).hexdigest())
+    else:
+        spec = extension.specification(parent, spec, order, q)
+    assert (spec["steps"], spec["eval_steps"]) == (total, list(milestones))
     if (folder / "spec.json").exists():
         assert q.read(folder / "spec.json") == spec
     else:
@@ -245,7 +261,11 @@ def fit(folder, net, dataset, actor, spec, q, tr, lr_fn, stop, validate):
         # A private mmap is fine for checking. Load into owned storage for AdamW.
         ck = torch.load(target, weights_only=True, map_location="cpu")
         check_state(ck, spec, tr.digest)
-        restore(ck, net, opt, tr)
+        if parent is None:
+            restore(ck, net, opt, tr)
+        else:
+            assert ck["step"] > TOTAL
+            extension.reload_checked(ck, net, opt, tr)
         return ck["step"], ck["sha"], ck["rows"], ck["stream"]
 
     def update(i):
@@ -253,13 +273,13 @@ def fit(folder, net, dataset, actor, spec, q, tr, lr_fn, stop, validate):
         noise = net.flow.sample_noise((BATCH, 50, 32), v.device)
         t = net.flow.sample_time(BATCH, v.device)
         opt.zero_grad(set_to_none=True)
-        rate = lr_fn(c, i, TOTAL)
+        rate = lr_fn(c, i, total)
         opt.param_groups[0]["lr"] = rate
         loss = net(v, w if net.hybrid else None, p, a, mask, noise, t) / (2 * mask.sum()).clamp_min(
             1
         )
         loss.backward()
-        if i == 0:
+        if i == (0 if parent is None else TOTAL):
             assert all(x.grad is not None for x in params)
             assert all(x.grad is None for x in net.flow.vlm_with_expert.vlm.parameters())
             assert (
@@ -281,13 +301,22 @@ def fit(folder, net, dataset, actor, spec, q, tr, lr_fn, stop, validate):
         last, last_sha, rows, stream = load(path)
         checkpoint_step = last
         atomic(folder / "curve.json", rows)
-        for done in EVAL:
+        for done in milestones:
             if done < last:
                 assert (folder / f"eval-{done:05}.json").is_file()
                 assert (folder / f"step-{done:05}.pt").is_file()
-        if last in EVAL:
+        if last in milestones:
             sync_link(path, folder / f"step-{last:05}.pt")
             evaluate(q, actor, net, folder, spec, last, last_sha, stop, status, validate)
+    elif parent is not None:
+        assert not any(folder.glob("step-*.pt")) and not any(folder.glob("eval-*.json"))
+        checkpoint_step = TOTAL
+        status("replay", TOTAL)
+        last, last_sha, rows, stream = extension.replay(
+            parent, folder, spec, q, tr, net, opt, update
+        )
+        atomic(folder / "curve.json", rows)
+        status("train", last)
     else:
         assert not any(folder.glob("step-*.pt")) and not any(folder.glob("eval-*.json"))
         status("restart_test", 0)
@@ -325,7 +354,7 @@ def fit(folder, net, dataset, actor, spec, q, tr, lr_fn, stop, validate):
         seed_current(seed)
         assert tr.digest(tr.saved_state(net)) == initial
         print(folder.name, "verified second update from disk", flush=True)
-    limits = sorted(t for t in boundaries() if t > last)
+    limits = sorted(t for t in boundaries(total) if t > last)
     for end in limits:
         stop()
         scores, noise, times, masks = [], [], [], []
@@ -353,7 +382,7 @@ def fit(folder, net, dataset, actor, spec, q, tr, lr_fn, stop, validate):
                 grad=grad,
                 clip=clipped,
                 max_grad=float(values[:, 1].max()),
-                lr=lr_fn(c, end - 1, TOTAL),
+                lr=lr_fn(c, end - 1, total),
                 seconds=seconds,
                 peak_MiB=peak,
                 stream=stream,
@@ -364,27 +393,29 @@ def fit(folder, net, dataset, actor, spec, q, tr, lr_fn, stop, validate):
         last = end
         atomic(folder / "curve.json", rows)
         status("train", end)
-        if end in epoch_steps() or end in EVAL:
+        if end in epoch_steps(total) or end in milestones:
             status("checkpoint", end)
             last_sha = save(path, end)
             checkpoint_step = end
             status("train", end)
             print(folder.name, "saved", end, round(loss, 5), round(grad, 4), flush=True)
-        if end in EVAL:
+        if end in milestones:
             sync_link(path, folder / f"step-{end:05}.pt")
             evaluate(q, actor, net, folder, spec, end, last_sha, stop, status, validate)
             status("train", end)
-    assert last == TOTAL and last_sha == tr.digest(tr.saved_state(net))
+    assert last == total and last_sha == tr.digest(tr.saved_state(net))
     final = {}
-    for end in EVAL:
+    for end in milestones:
         rec = q.read(folder / f"eval-{end:05}.json")
         assert rec["step"] == end and rec["spec"] == spec
         validate(rec["rows"])
         assert rec["summary"] == q.summarize(rec["rows"])
         assert (folder / f"step-{end:05}.pt").exists()
         final[str(end)] = rec["summary"]
-    atomic(
-        folder / "complete.json",
-        dict(step=last, spec=spec, stream=stream, sha=last_sha, scores=final),
-    )
+    receipt = dict(step=last, spec=spec, stream=stream, sha=last_sha, scores=final)
+    if parent is not None:
+        receipt["new"] = extension.generalization(
+            parent, folder, spec, q, tr, net, actor, last_sha, stop, status, validate
+        )
+    atomic(folder / "complete.json", receipt)
     status("complete", last, 100)
