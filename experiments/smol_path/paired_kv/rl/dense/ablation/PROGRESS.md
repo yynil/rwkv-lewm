@@ -2,7 +2,7 @@
 
 [Protocol](README.md) · [Dense control](../PROGRESS.md) · [Near-goal diagnosis](../near_goal/README.md)
 
-Verified 182/768 new training batches and 5200/8800 clean evaluation episodes.
+Verified 192/768 new training batches and 5200/8800 clean evaluation episodes.
 
 In progress.
 
@@ -14,10 +14,10 @@ The last eight completed rounds per fit are shown separately from clean control.
 
 | λ | Fit | Updates | Wins | Conversion | Peak | Sample s | Update s | Peak MiB |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.80 | D-1000 | 45/96 | 94/256 (36.7%) | 94/170 (55.3%) | 81.5% | 77.9 | 22.5 | 12416 |
-| 0.80 | D-2000 | 46/96 | 101/256 (39.5%) | 101/178 (56.7%) | 80.2% | 78.7 | 21.9 | 12416 |
-| 0.80 | Drep-1000 | 45/96 | 95/256 (37.1%) | 95/173 (54.9%) | 82.2% | 78.3 | 22.1 | 12416 |
-| 0.80 | Drep-2000 | 46/96 | 101/256 (39.5%) | 101/184 (54.9%) | 82.5% | 78.9 | 22.5 | 12416 |
+| 0.80 | D-1000 | 48/96 | 93/256 (36.3%) | 93/174 (53.4%) | 83.4% | 78.0 | 22.6 | 12416 |
+| 0.80 | D-2000 | 48/96 | 87/256 (34.0%) | 87/163 (53.4%) | 78.5% | 78.9 | 21.9 | 12416 |
+| 0.80 | Drep-1000 | 48/96 | 87/256 (34.0%) | 87/180 (48.3%) | 84.0% | 78.3 | 22.1 | 12416 |
+| 0.80 | Drep-2000 | 48/96 | 104/256 (40.6%) | 104/179 (58.1%) | 82.2% | 78.5 | 22.5 | 12416 |
 
 ## Clean closed loop
 
