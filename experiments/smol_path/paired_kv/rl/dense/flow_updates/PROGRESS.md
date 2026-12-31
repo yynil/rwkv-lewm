@@ -2,7 +2,7 @@
 
 [Design and acceptance](README.md) · [Previous experiments](../ablation/PROGRESS.md) · [Attribution audit](../credit_audit/README.md)
 
-Verified 4/1152 new training batches and 0/6000 clean evaluation episodes.
+Verified 5/1152 new training batches and 0/6000 clean evaluation episodes.
 
 ## Training with exploration
 
@@ -14,8 +14,8 @@ Current fits use their latest eight completed updates. The archived original is 
 | D-1000 | Original | 1 | 10/32 (31.2%) | 10/21 (47.6%) | 3/18 (16.7%) | 82.9 | 22.7 | — | — | 100.0% | 0.00% | 0 |
 | Drep-1000 | B • Success | 1 | 5/32 (15.6%) | 5/17 (29.4%) | 5/16 (31.2%) | 97.2 | 21.0 | 0.4332 | 5/5 | 100.0% | — | 0 |
 | Drep-1000 | Original | 1 | 5/32 (15.6%) | 5/17 (29.4%) | 5/16 (31.2%) | 82.6 | 22.2 | — | — | 100.0% | 0.00% | 0 |
-| D-2000 | B • Success | 1 | 16/32 (50.0%) | 16/25 (64.0%) | 7/25 (28.0%) | 86.8 | 22.2 | 0.2897 | 16/16 | 100.0% | — | 0 |
-| D-2000 | Original | 1 | 16/32 (50.0%) | 16/25 (64.0%) | 7/25 (28.0%) | 76.6 | 22.1 | — | — | 100.0% | 0.00% | 0 |
+| D-2000 | B • Success | 2 | 25/64 (39.1%) | 25/50 (50.0%) | 18/50 (36.0%) | 86.2 | 22.5 | 0.3259 | 25/28 | 100.0% | — | 0 |
+| D-2000 | Original | 2 | 28/64 (43.8%) | 28/49 (57.1%) | 11/47 (23.4%) | 79.0 | 22.1 | — | — | 100.0% | 0.00% | 0 |
 | Drep-2000 | B • Success | 1 | 21/32 (65.6%) | 21/28 (75.0%) | 8/27 (29.6%) | 83.6 | 24.1 | 0.3483 | 21/21 | 100.0% | — | 0 |
 | Drep-2000 | Original | 1 | 21/32 (65.6%) | 21/28 (75.0%) | 8/27 (29.6%) | 75.6 | 22.8 | — | — | 100.0% | 0.00% | 0 |
 
