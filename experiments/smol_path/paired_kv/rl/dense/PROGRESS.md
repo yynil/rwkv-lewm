@@ -2,7 +2,7 @@
 
 [Reward design](README.md) · [Offline audit](AUDIT.md) · [Terminal-only reference](../D_PROGRESS.md)
 
-In progress. Verified 192/384 training batches and 400/2,000 clean evaluation episodes.
+In progress. Verified 193/384 training batches and 800/2,000 clean evaluation episodes.
 
 ![Learning and matched closed-loop performance](dense.png)
 
@@ -14,7 +14,7 @@ Only the reward changes from the matching terminal-only run. Drep redraws the ex
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | D-1000 | 48 | 1,536 | 42.6% | 84.25% | 109/188 (58.0%) | 53.3% | 0.2253 | 8.04% | 100.0 | yes |
 | Drep-1000 | 48 | 1,536 | 35.2% | 81.94% | 90/171 (52.6%) | 52.6% | 0.1914 | 5.15% | 99.9 | yes |
-| D-2000 | 48 | 1,536 | 33.6% | 79.71% | 86/164 (52.4%) | 53.1% | 0.1917 | 6.59% | 100.1 | yes |
+| D-2000 | 49 | 1,568 | 34.8% | 78.16% | 89/165 (53.9%) | 52.5% | 0.1931 | 5.43% | 100.5 | yes |
 | Drep-2000 | 48 | 1,536 | 37.5% | 80.90% | 96/176 (54.5%) | 54.6% | 0.2131 | 8.68% | 101.2 | yes |
 
 ¹ Includes simulation, replay, archiving and updates. Excludes checkpointing and clean evaluation. Conversion counts successful episodes among those reaching 90% coverage. Feedback counts absolute process rewards above 0.001 outside terminal intervals. Brier and calibration error use decision-weighted pre-update predictions in success units.
@@ -25,7 +25,7 @@ Only the reward changes from the matching terminal-only run. Drep redraws the ex
 | --- | ---: | ---: | ---: | ---: | ---: |
 | D-1000 | 0 | 0 | 0/758 | 1998/3117 | 2.22e-16 |
 | Drep-1000 | 0 | 0 | 0/710 | 1971/3068 | 2.22e-16 |
-| D-2000 | 0 | 0 | 0/819 | 1839/3014 | 3.33e-16 |
+| D-2000 | 0 | 0 | 0/842 | 1903/3115 | 3.33e-16 |
 | Drep-2000 | 0 | 0 | 0/776 | 1822/2978 | 2.22e-16 |
 
 A false win is a disagreement between the sign of total return and simulator success. A worse pose loses over 0.1 coverage point while neither position nor angle improves. The retreat and flat counts only cover nonterminal decision intervals. Paid retreats lose over 0.1 point from at least 90% coverage and still collect positive credit. Flat intervals have unchanged endpoint coverage within 1e−10. The balance check compares total reward plus reset potential against true success. Zero violations cannot rule out every learned shortcut.
@@ -42,6 +42,10 @@ No added action jitter. Success requires coverage strictly above 95%. Retention 
 | 24 | Drep-1000 | 42/100 | 81.03% | 42/68 (61.8%) | 24 | 22 | 18 | +2 pp | -4 pp |
 | 24 | D-2000 | 50/100 | 82.09% | 50/74 (67.6%) | 25 | 19 | 25 | +6 pp | +6 pp |
 | 24 | Drep-2000 | 36/100 | 77.24% | 36/64 (56.2%) | 16 | 28 | 20 | -10 pp | -8 pp |
+| 48 | D-1000 | 38/100 | 83.07% | 38/67 (56.7%) | 20 | 26 | 18 | +0 pp | -8 pp |
+| 48 | Drep-1000 | 41/100 | 81.26% | 41/70 (58.6%) | 18 | 28 | 23 | -2 pp | -5 pp |
+| 48 | D-2000 | 38/100 | 79.04% | 38/63 (60.3%) | 19 | 25 | 19 | +0 pp | -6 pp |
+| 48 | Drep-2000 | 44/100 | 79.92% | 44/71 (62.0%) | 25 | 19 | 19 | +4 pp | +0 pp |
 
 | Round | Paired comparison | Success change in pp [95%] | Peak change in pp [95%] |
 | ---: | --- | ---: | ---: |
@@ -49,6 +53,10 @@ No added action jitter. Success requires coverage strictly above 95%. Retention 
 | 24 | Dense D vs SFT | -1.00 [-9.50, +8.00] | +2.75 [-0.63, +6.28] |
 | 24 | Dense Drep vs terminal Drep | -4.00 [-13.00, +5.50] | -4.67 [-8.57, -0.82] |
 | 24 | Dense Drep vs SFT | -6.00 [-15.00, +3.00] | -1.98 [-5.81, +1.77] |
+| 48 | Dense D vs terminal D | +0.00 [-9.00, +9.50] | -1.89 [-4.75, +0.89] |
+| 48 | Dense D vs SFT | -7.00 [-16.00, +2.00] | -0.05 [-3.70, +3.69] |
+| 48 | Dense Drep vs terminal Drep | +1.00 [-8.00, +9.50] | -2.52 [-6.10, +1.11] |
+| 48 | Dense Drep vs SFT | -2.50 [-11.50, +7.00] | -0.52 [-4.10, +3.09] |
 
 ## Reserved starts
 
