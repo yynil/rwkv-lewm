@@ -1,5 +1,6 @@
 """Run with both the rl and dense directories on PYTHONPATH."""
 
+import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +10,7 @@ from unittest.mock import patch
 import numpy as np
 import rl_policy as rl
 import torch
+from integrity import measure
 from reward import Scale, fit_scale, geometry, potential, score
 from traces import save_once
 from update import attach_prior, credit, update
@@ -193,6 +195,19 @@ class Dense(unittest.TestCase):
             ):
                 update(learner, None, 1, tmp, SCALE, tr, lambda: None, None, None, None)
             self.assertTrue((value(*args) == 0).all())
+
+    def test_safety_receipt_survives_weights_only_reload(self):
+        trace = mixed()
+        stats = measure(trace, score(trace, SCALE))
+        self.assertIs(type(stats["max_imbalance"]), float)
+        self.assertEqual(stats["peak90"], 7)
+        self.assertEqual(stats["converted"], 6)
+        self.assertEqual(stats["false_win"], 0)
+        self.assertEqual(stats["bad_pose"], 0)
+        buf = io.BytesIO()
+        torch.save({"safety": stats}, buf)
+        buf.seek(0)
+        self.assertEqual(torch.load(buf, weights_only=True)["safety"], stats)
 
     def test_cannot_update_if_archive_failed(self):
         value = SimpleNamespace(clock=True)

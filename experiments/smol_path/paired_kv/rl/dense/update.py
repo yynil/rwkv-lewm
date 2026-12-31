@@ -76,7 +76,19 @@ def update(learner, pool, j, folder, scale, tr, stop, digest, validate, summariz
         validate,
         summarize,
     )
+    return apply_record(learner, j, scale, stop, batch, meta, trace, path)
+
+
+def apply_record(learner, j, scale, stop, batch, meta, trace, path):
+    """Score a recorded batch after the paired checks and before optimization."""
+    from integrity import measure
+
+    if not learner.success_only or not learner.flow_ratio or not learner.value.clock:
+        raise ValueError("Invalid D learner")
+    if (rl.HORIZON, rl.EXEC) != (HORIZON, INTERVAL):
+        raise ValueError("Decision timing changed")
     shaped = score(trace, scale)
+    safety = measure(trace, shaped)
     phi, audit = credit(learner.value, batch, shaped)
     raw_hash = sha256(path.read_bytes()).hexdigest()
     reward_path = path.with_suffix(".credit.npz")
@@ -95,6 +107,7 @@ def update(learner, pool, j, folder, scale, tr, stop, digest, validate, summariz
     return dict(
         **meta,
         **stats,
+        safety=safety,
         trajectory_sha=raw_hash,
         credit_sha=sha256(reward_path.read_bytes()).hexdigest(),
         mean_shaped_return=float(shaped["reward"].sum(0).mean()),

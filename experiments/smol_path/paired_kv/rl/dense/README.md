@@ -1,6 +1,6 @@
 # PushT reward shaping and private trajectory replay
 
-[Terminal-only reference](../GROUP_D.md) · [Offline measurements](AUDIT.md)
+[Dense training and evaluation](PROGRESS.md) · [Terminal-only reference](../GROUP_D.md) · [Offline measurements](AUDIT.md)
 
 This is an opt-in reward for the Hybrid policy. The starting point is 40k SFT, with the
 vision tower, connector and world model frozen. Success still requires the first actual
@@ -82,6 +82,24 @@ run a distinct specification containing the reward code version, fixed scale and
 Use the original atomic checkpoint writer and the original clean evaluator. The sealed
 D launcher still selects terminal-only training. Never point that launcher at a new run.
 Use `check_traces.py --source training` to check the new archives with the same simulator.
+
+For the paired study, `fit.spec_for` checks the reference specification and binds
+the frozen calibration. `fit.run` uses the original D evaluation and restart code.
+It compares draws with the same method, seed and round in the terminal-only run.
+The first batch must also reproduce commands, decision inputs, outputs and outcomes.
+Drep has its own action jitter stream. Each branch starts at the matching 40k SFT
+checkpoint. We reload after round 1, checkpoint every 12 rounds, evaluate all 100 fixed
+starts every 24 rounds and evaluate all 100 reserved starts at round 96. The simulator
+success criterion stays unchanged. The chart separates exploration and evaluation.
+
+```bash
+python -B dense/progress.py "$FRESH" "$DENSE_RUN" "$REPORT_DIRECTORY"
+```
+
+Here `FRESH` holds the verified study2, rl1 and rl2 metadata. The new directory contains
+D-1000, Drep-1000, D-2000 and Drep-2000. The report only needs the JSON receipts. The
+training host separately verifies both archives for every round before marking completion.
+Keep checkpoint files, per-episode data, machine configuration and logs private.
 
 The adapter computes dense GAE and independently checks an equivalent implementation
 using the unchanged binary D learner. Its residual value output V receives a detached
