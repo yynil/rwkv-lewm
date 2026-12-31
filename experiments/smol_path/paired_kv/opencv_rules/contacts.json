@@ -1,0 +1,2577 @@
+{
+  "episodes": 12288,
+  "wins": 4186,
+  "actions": 3248438,
+  "starts": 1536,
+  "near_counts": [
+    [
+      3848,
+      3215,
+      3461,
+      1675
+    ],
+    [
+      4186,
+      1279,
+      1823,
+      817
+    ]
+  ],
+  "near_steps": {
+    "won": {
+      "n": 72029,
+      "moving": 12016,
+      "command": [
+        3.9054749,
+        10.2953938,
+        21.5020164
+      ],
+      "pusher": [
+        1.4264432,
+        3.6829464,
+        7.6411837
+      ],
+      "translation": [
+        0.2554309,
+        1.2652779,
+        3.3859441
+      ],
+      "rotation_deg": [
+        0.0418475,
+        0.4283382,
+        2.0010402
+      ],
+      "before": [
+        0.9041861,
+        0.9226512,
+        0.9435717
+      ]
+    },
+    "lost": {
+      "n": 156445,
+      "moving": 17424,
+      "command": [
+        4.2593361,
+        11.410196,
+        25.3284854
+      ],
+      "pusher": [
+        1.5192796,
+        4.0510602,
+        8.9768153
+      ],
+      "translation": [
+        0.2183135,
+        1.2586461,
+        4.0255032
+      ],
+      "rotation_deg": [
+        0.0496365,
+        0.469709,
+        2.22028
+      ],
+      "before": [
+        0.9035051,
+        0.9190873,
+        0.9398489
+      ]
+    },
+    "crossing": {
+      "n": 4186,
+      "moving": 4176,
+      "command": [
+        4.9534577,
+        11.4973885,
+        20.3757849
+      ],
+      "pusher": [
+        2.0751727,
+        4.2655524,
+        7.4410875
+      ],
+      "translation": [
+        0.779736,
+        2.1620805,
+        4.1850438
+      ],
+      "rotation_deg": [
+        0.0948184,
+        0.8445081,
+        2.4757342
+      ],
+      "before": [
+        0.8873852,
+        0.9264177,
+        0.9460176
+      ]
+    },
+    "crossed90": {
+      "n": 3447,
+      "moving": 3437,
+      "command": [
+        4.4977303,
+        10.4170692,
+        19.3174107
+      ],
+      "pusher": [
+        1.9097451,
+        3.8856187,
+        6.9531287
+      ],
+      "translation": [
+        0.7061683,
+        1.8900395,
+        3.4484548
+      ],
+      "rotation_deg": [
+        0.0838488,
+        0.7513319,
+        2.1325131
+      ],
+      "before": [
+        0.909004,
+        0.9316284,
+        0.9467358
+      ]
+    }
+  },
+  "contacts": {
+    "1": {
+      "n": 168318,
+      "direction_agree": 0.9947480364548058,
+      "turn_per_unit_lever": [
+        0.0002908,
+        0.0003314,
+        0.0003662
+      ],
+      "stroke_ratio": [
+        0.5245619,
+        0.7918301,
+        0.9996038
+      ],
+      "median_lever": [
+        7.3776937,
+        26.0058631,
+        48.7420536
+      ]
+    },
+    "2": {
+      "n": 66928,
+      "direction_agree": 0.9989540999282811,
+      "turn_per_unit_lever": [
+        0.0003179,
+        0.0003321,
+        0.0003471
+      ],
+      "stroke_ratio": [
+        0.4648987,
+        0.6030174,
+        0.7399812
+      ],
+      "median_lever": [
+        33.9379462,
+        43.6887532,
+        54.7163113
+      ]
+    },
+    "3": {
+      "n": 71675,
+      "direction_agree": 0.9996093477502616,
+      "turn_per_unit_lever": [
+        0.0003073,
+        0.0003295,
+        0.0003507
+      ],
+      "stroke_ratio": [
+        0.618338,
+        0.7765863,
+        0.9083278
+      ],
+      "median_lever": [
+        19.6628311,
+        28.4836355,
+        38.9041014
+      ]
+    },
+    "4": {
+      "n": 249756,
+      "direction_agree": 0.9952713848716347,
+      "turn_per_unit_lever": [
+        0.0003105,
+        0.0003326,
+        0.0003526
+      ],
+      "stroke_ratio": [
+        0.3934319,
+        0.6137406,
+        0.9591754
+      ],
+      "median_lever": [
+        10.9929922,
+        41.8770775,
+        65.7614986
+      ]
+    },
+    "5": {
+      "n": 32226,
+      "direction_agree": 0.9960280518835722,
+      "turn_per_unit_lever": [
+        0.000245,
+        0.0003204,
+        0.0003946
+      ],
+      "stroke_ratio": [
+        0.7970171,
+        0.9743389,
+        1.06546
+      ],
+      "median_lever": [
+        4.4648076,
+        6.890789,
+        11.2097663
+      ]
+    }
+  },
+  "won": {
+    "n": 4186,
+    "peak": [
+      0.9514494,
+      0.9592806,
+      0.9749393
+    ],
+    "end_cm_error": [
+      0.6511703,
+      1.4323075,
+      2.0193219
+    ],
+    "end_deg": [
+      0.1753682,
+      0.9502926,
+      1.9192234
+    ],
+    "steps": [
+      112,
+      196,
+      278
+    ]
+  },
+  "near_miss": {
+    "n": 3848,
+    "peak": [
+      0.9089539,
+      0.9324997,
+      0.946625
+    ],
+    "end_cm_error": [
+      2.018057,
+      4.606449,
+      11.5704423
+    ],
+    "end_deg": [
+      0.561912,
+      2.9071315,
+      7.5648998
+    ],
+    "steps": [
+      300,
+      300,
+      300
+    ]
+  },
+  "pusher_fraction_from_rest": [
+    0.2956718,
+    0.2956718,
+    0.2956718
+  ],
+  "contact_bins": [
+    {
+      "face": 1,
+      "lever_min": 0,
+      "stroke_min": 0.8,
+      "n": 1706,
+      "median_lever": 4.508,
+      "translate_fraction": [
+        0.7565593,
+        1.0039503,
+        1.1502616
+      ],
+      "turn_per_unit_lever": [
+        0.0002147,
+        0.0003262,
+        0.0004389
+      ],
+      "sign_agreement": 0.986518
+    },
+    {
+      "face": 1,
+      "lever_min": 0,
+      "stroke_min": 3,
+      "n": 2389,
+      "median_lever": 4.488,
+      "translate_fraction": [
+        0.9022965,
+        0.9840496,
+        1.0527457
+      ],
+      "turn_per_unit_lever": [
+        0.0001987,
+        0.0003244,
+        0.0004603
+      ],
+      "sign_agreement": 0.985768
+    },
+    {
+      "face": 1,
+      "lever_min": 0,
+      "stroke_min": 6,
+      "n": 1087,
+      "median_lever": 4.517,
+      "translate_fraction": [
+        0.9348868,
+        0.9892962,
+        1.0333802
+      ],
+      "turn_per_unit_lever": [
+        0.0001665,
+        0.000323,
+        0.0004856
+      ],
+      "sign_agreement": 0.980681
+    },
+    {
+      "face": 1,
+      "lever_min": 5,
+      "stroke_min": 0.8,
+      "n": 7618,
+      "median_lever": 7.307,
+      "translate_fraction": [
+        0.7314735,
+        0.9909284,
+        1.1484395
+      ],
+      "turn_per_unit_lever": [
+        0.0002521,
+        0.0003311,
+        0.0004101
+      ],
+      "sign_agreement": 0.988711
+    },
+    {
+      "face": 1,
+      "lever_min": 5,
+      "stroke_min": 3,
+      "n": 10269,
+      "median_lever": 7.306,
+      "translate_fraction": [
+        0.8846321,
+        0.9731697,
+        1.044347
+      ],
+      "turn_per_unit_lever": [
+        0.0002412,
+        0.0003247,
+        0.0004187
+      ],
+      "sign_agreement": 0.991041
+    },
+    {
+      "face": 1,
+      "lever_min": 5,
+      "stroke_min": 6,
+      "n": 4910,
+      "median_lever": 7.368,
+      "translate_fraction": [
+        0.9173613,
+        0.9760859,
+        1.0241661
+      ],
+      "turn_per_unit_lever": [
+        0.0002228,
+        0.0003235,
+        0.0004252
+      ],
+      "sign_agreement": 0.984929
+    },
+    {
+      "face": 1,
+      "lever_min": 10,
+      "stroke_min": 0.8,
+      "n": 6131,
+      "median_lever": 12.445,
+      "translate_fraction": [
+        0.6801948,
+        0.9589625,
+        1.1182818
+      ],
+      "turn_per_unit_lever": [
+        0.0002788,
+        0.0003307,
+        0.0003844
+      ],
+      "sign_agreement": 0.988256
+    },
+    {
+      "face": 1,
+      "lever_min": 10,
+      "stroke_min": 3,
+      "n": 8042,
+      "median_lever": 12.41,
+      "translate_fraction": [
+        0.8385081,
+        0.941821,
+        1.0161994
+      ],
+      "turn_per_unit_lever": [
+        0.0002704,
+        0.0003269,
+        0.0003879
+      ],
+      "sign_agreement": 0.991047
+    },
+    {
+      "face": 1,
+      "lever_min": 10,
+      "stroke_min": 6,
+      "n": 4622,
+      "median_lever": 12.505,
+      "translate_fraction": [
+        0.8827596,
+        0.9428393,
+        0.9964207
+      ],
+      "turn_per_unit_lever": [
+        0.0002656,
+        0.0003279,
+        0.0003912
+      ],
+      "sign_agreement": 0.990264
+    },
+    {
+      "face": 1,
+      "lever_min": 15,
+      "stroke_min": 0.8,
+      "n": 5399,
+      "median_lever": 17.451,
+      "translate_fraction": [
+        0.6189881,
+        0.9130342,
+        1.0650042
+      ],
+      "turn_per_unit_lever": [
+        0.000292,
+        0.0003311,
+        0.0003698
+      ],
+      "sign_agreement": 0.990554
+    },
+    {
+      "face": 1,
+      "lever_min": 15,
+      "stroke_min": 3,
+      "n": 7332,
+      "median_lever": 17.465,
+      "translate_fraction": [
+        0.8013999,
+        0.89794,
+        0.9743686
+      ],
+      "turn_per_unit_lever": [
+        0.0002865,
+        0.0003296,
+        0.0003727
+      ],
+      "sign_agreement": 0.991544
+    },
+    {
+      "face": 1,
+      "lever_min": 15,
+      "stroke_min": 6,
+      "n": 4657,
+      "median_lever": 17.566,
+      "translate_fraction": [
+        0.8348873,
+        0.8985208,
+        0.9554826
+      ],
+      "turn_per_unit_lever": [
+        0.000284,
+        0.000331,
+        0.0003741
+      ],
+      "sign_agreement": 0.994202
+    },
+    {
+      "face": 1,
+      "lever_min": 20,
+      "stroke_min": 0.8,
+      "n": 4689,
+      "median_lever": 22.461,
+      "translate_fraction": [
+        0.5895717,
+        0.8635413,
+        1.0172508
+      ],
+      "turn_per_unit_lever": [
+        0.0003002,
+        0.0003318,
+        0.0003614
+      ],
+      "sign_agreement": 0.992109
+    },
+    {
+      "face": 1,
+      "lever_min": 20,
+      "stroke_min": 3,
+      "n": 6952,
+      "median_lever": 22.443,
+      "translate_fraction": [
+        0.7485188,
+        0.8464271,
+        0.9214151
+      ],
+      "turn_per_unit_lever": [
+        0.0002956,
+        0.0003306,
+        0.0003641
+      ],
+      "sign_agreement": 0.993815
+    },
+    {
+      "face": 1,
+      "lever_min": 20,
+      "stroke_min": 6,
+      "n": 5050,
+      "median_lever": 22.549,
+      "translate_fraction": [
+        0.7838596,
+        0.8455072,
+        0.906679
+      ],
+      "turn_per_unit_lever": [
+        0.000295,
+        0.0003313,
+        0.0003632
+      ],
+      "sign_agreement": 0.994257
+    },
+    {
+      "face": 1,
+      "lever_min": 25,
+      "stroke_min": 0.8,
+      "n": 4326,
+      "median_lever": 27.391,
+      "translate_fraction": [
+        0.5157531,
+        0.8048655,
+        0.948204
+      ],
+      "turn_per_unit_lever": [
+        0.0003039,
+        0.0003316,
+        0.0003574
+      ],
+      "sign_agreement": 0.993296
+    },
+    {
+      "face": 1,
+      "lever_min": 25,
+      "stroke_min": 3,
+      "n": 6565,
+      "median_lever": 27.462,
+      "translate_fraction": [
+        0.6991701,
+        0.7899341,
+        0.867447
+      ],
+      "turn_per_unit_lever": [
+        0.0003032,
+        0.0003316,
+        0.0003582
+      ],
+      "sign_agreement": 0.995887
+    },
+    {
+      "face": 1,
+      "lever_min": 25,
+      "stroke_min": 6,
+      "n": 5273,
+      "median_lever": 27.515,
+      "translate_fraction": [
+        0.7270044,
+        0.7881617,
+        0.8492745
+      ],
+      "turn_per_unit_lever": [
+        0.0003028,
+        0.0003317,
+        0.0003564
+      ],
+      "sign_agreement": 0.995638
+    },
+    {
+      "face": 1,
+      "lever_min": 30,
+      "stroke_min": 0.8,
+      "n": 3984,
+      "median_lever": 32.521,
+      "translate_fraction": [
+        0.5190926,
+        0.7485677,
+        0.8843212
+      ],
+      "turn_per_unit_lever": [
+        0.0003085,
+        0.0003322,
+        0.0003531
+      ],
+      "sign_agreement": 0.998243
+    },
+    {
+      "face": 1,
+      "lever_min": 30,
+      "stroke_min": 3,
+      "n": 6308,
+      "median_lever": 32.458,
+      "translate_fraction": [
+        0.6517946,
+        0.731533,
+        0.8053957
+      ],
+      "turn_per_unit_lever": [
+        0.0003081,
+        0.0003323,
+        0.0003538
+      ],
+      "sign_agreement": 0.998415
+    },
+    {
+      "face": 1,
+      "lever_min": 30,
+      "stroke_min": 6,
+      "n": 5551,
+      "median_lever": 32.432,
+      "translate_fraction": [
+        0.6749007,
+        0.7301752,
+        0.7888939
+      ],
+      "turn_per_unit_lever": [
+        0.0003077,
+        0.0003315,
+        0.000351
+      ],
+      "sign_agreement": 0.998559
+    },
+    {
+      "face": 1,
+      "lever_min": 35,
+      "stroke_min": 0.8,
+      "n": 3671,
+      "median_lever": 37.461,
+      "translate_fraction": [
+        0.4832469,
+        0.688196,
+        0.8211867
+      ],
+      "turn_per_unit_lever": [
+        0.0003116,
+        0.000333,
+        0.0003518
+      ],
+      "sign_agreement": 0.999728
+    },
+    {
+      "face": 1,
+      "lever_min": 35,
+      "stroke_min": 3,
+      "n": 6003,
+      "median_lever": 37.524,
+      "translate_fraction": [
+        0.5942374,
+        0.6725741,
+        0.7404649
+      ],
+      "turn_per_unit_lever": [
+        0.0003112,
+        0.0003321,
+        0.0003504
+      ],
+      "sign_agreement": 0.999334
+    },
+    {
+      "face": 1,
+      "lever_min": 35,
+      "stroke_min": 6,
+      "n": 5507,
+      "median_lever": 37.484,
+      "translate_fraction": [
+        0.6187983,
+        0.6711346,
+        0.7250951
+      ],
+      "turn_per_unit_lever": [
+        0.0003117,
+        0.0003312,
+        0.0003486
+      ],
+      "sign_agreement": 0.999637
+    },
+    {
+      "face": 1,
+      "lever_min": 40,
+      "stroke_min": 0.8,
+      "n": 3309,
+      "median_lever": 42.449,
+      "translate_fraction": [
+        0.4617877,
+        0.6308471,
+        0.7481576
+      ],
+      "turn_per_unit_lever": [
+        0.0003158,
+        0.0003327,
+        0.000349
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 1,
+      "lever_min": 40,
+      "stroke_min": 3,
+      "n": 5513,
+      "median_lever": 42.47,
+      "translate_fraction": [
+        0.5426199,
+        0.6162323,
+        0.681604
+      ],
+      "turn_per_unit_lever": [
+        0.0003144,
+        0.0003328,
+        0.0003488
+      ],
+      "sign_agreement": 0.999637
+    },
+    {
+      "face": 1,
+      "lever_min": 40,
+      "stroke_min": 6,
+      "n": 5124,
+      "median_lever": 42.443,
+      "translate_fraction": [
+        0.5693517,
+        0.617137,
+        0.6678161
+      ],
+      "turn_per_unit_lever": [
+        0.0003148,
+        0.0003313,
+        0.0003457
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 1,
+      "lever_min": 45,
+      "stroke_min": 0.8,
+      "n": 2977,
+      "median_lever": 47.338,
+      "translate_fraction": [
+        0.4179601,
+        0.5790432,
+        0.6899151
+      ],
+      "turn_per_unit_lever": [
+        0.000317,
+        0.0003328,
+        0.0003477
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 1,
+      "lever_min": 45,
+      "stroke_min": 3,
+      "n": 4671,
+      "median_lever": 47.365,
+      "translate_fraction": [
+        0.4925856,
+        0.5638193,
+        0.6237802
+      ],
+      "turn_per_unit_lever": [
+        0.0003166,
+        0.0003324,
+        0.000347
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 1,
+      "lever_min": 45,
+      "stroke_min": 6,
+      "n": 4739,
+      "median_lever": 47.417,
+      "translate_fraction": [
+        0.5182186,
+        0.5652037,
+        0.6116725
+      ],
+      "turn_per_unit_lever": [
+        0.0003164,
+        0.0003308,
+        0.0003442
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 1,
+      "lever_min": 50,
+      "stroke_min": 0.8,
+      "n": 2310,
+      "median_lever": 52.321,
+      "translate_fraction": [
+        0.3780705,
+        0.5269548,
+        0.632948
+      ],
+      "turn_per_unit_lever": [
+        0.0003176,
+        0.000333,
+        0.0003463
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 1,
+      "lever_min": 50,
+      "stroke_min": 3,
+      "n": 3570,
+      "median_lever": 52.311,
+      "translate_fraction": [
+        0.4380263,
+        0.5165102,
+        0.5715595
+      ],
+      "turn_per_unit_lever": [
+        0.0003179,
+        0.0003323,
+        0.0003461
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 1,
+      "lever_min": 50,
+      "stroke_min": 6,
+      "n": 3727,
+      "median_lever": 52.371,
+      "translate_fraction": [
+        0.4673092,
+        0.5154652,
+        0.5597681
+      ],
+      "turn_per_unit_lever": [
+        0.000318,
+        0.0003313,
+        0.0003451
+      ],
+      "sign_agreement": 0.999732
+    },
+    {
+      "face": 1,
+      "lever_min": 55,
+      "stroke_min": 0.8,
+      "n": 1042,
+      "median_lever": 56.381,
+      "translate_fraction": [
+        0.3185298,
+        0.4879425,
+        0.5910507
+      ],
+      "turn_per_unit_lever": [
+        0.0003164,
+        0.0003325,
+        0.0003419
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 1,
+      "lever_min": 55,
+      "stroke_min": 3,
+      "n": 1596,
+      "median_lever": 56.385,
+      "translate_fraction": [
+        0.3792659,
+        0.4796358,
+        0.5295121
+      ],
+      "turn_per_unit_lever": [
+        0.0003179,
+        0.0003321,
+        0.0003416
+      ],
+      "sign_agreement": 0.999373
+    },
+    {
+      "face": 1,
+      "lever_min": 55,
+      "stroke_min": 6,
+      "n": 1699,
+      "median_lever": 56.453,
+      "translate_fraction": [
+        0.4261215,
+        0.4765594,
+        0.517004
+      ],
+      "turn_per_unit_lever": [
+        0.0003184,
+        0.0003313,
+        0.0003414
+      ],
+      "sign_agreement": 0.999411
+    },
+    {
+      "face": 2,
+      "lever_min": 30,
+      "stroke_min": 0.8,
+      "n": 3448,
+      "median_lever": 33.386,
+      "translate_fraction": [
+        0.4770098,
+        0.7320461,
+        0.8590664
+      ],
+      "turn_per_unit_lever": [
+        0.0003183,
+        0.0003318,
+        0.0003471
+      ],
+      "sign_agreement": 0.99681
+    },
+    {
+      "face": 2,
+      "lever_min": 30,
+      "stroke_min": 3,
+      "n": 4202,
+      "median_lever": 33.411,
+      "translate_fraction": [
+        0.6417531,
+        0.7230722,
+        0.7812889
+      ],
+      "turn_per_unit_lever": [
+        0.000318,
+        0.0003324,
+        0.0003488
+      ],
+      "sign_agreement": 0.997382
+    },
+    {
+      "face": 2,
+      "lever_min": 30,
+      "stroke_min": 6,
+      "n": 2289,
+      "median_lever": 33.412,
+      "translate_fraction": [
+        0.6708457,
+        0.7219679,
+        0.7688955
+      ],
+      "turn_per_unit_lever": [
+        0.0003195,
+        0.0003347,
+        0.0003521
+      ],
+      "sign_agreement": 0.996942
+    },
+    {
+      "face": 2,
+      "lever_min": 35,
+      "stroke_min": 0.8,
+      "n": 4638,
+      "median_lever": 37.365,
+      "translate_fraction": [
+        0.4475576,
+        0.6888549,
+        0.8110757
+      ],
+      "turn_per_unit_lever": [
+        0.0003156,
+        0.0003316,
+        0.0003462
+      ],
+      "sign_agreement": 0.998706
+    },
+    {
+      "face": 2,
+      "lever_min": 35,
+      "stroke_min": 3,
+      "n": 5824,
+      "median_lever": 37.459,
+      "translate_fraction": [
+        0.59027,
+        0.6765078,
+        0.7412523
+      ],
+      "turn_per_unit_lever": [
+        0.0003156,
+        0.0003324,
+        0.000348
+      ],
+      "sign_agreement": 0.998455
+    },
+    {
+      "face": 2,
+      "lever_min": 35,
+      "stroke_min": 6,
+      "n": 3341,
+      "median_lever": 37.532,
+      "translate_fraction": [
+        0.6210245,
+        0.6739295,
+        0.7266288
+      ],
+      "turn_per_unit_lever": [
+        0.0003178,
+        0.0003343,
+        0.0003507
+      ],
+      "sign_agreement": 0.998503
+    },
+    {
+      "face": 2,
+      "lever_min": 40,
+      "stroke_min": 0.8,
+      "n": 4239,
+      "median_lever": 42.462,
+      "translate_fraction": [
+        0.4423446,
+        0.6326764,
+        0.7387408
+      ],
+      "turn_per_unit_lever": [
+        0.0003161,
+        0.000331,
+        0.0003447
+      ],
+      "sign_agreement": 0.999764
+    },
+    {
+      "face": 2,
+      "lever_min": 40,
+      "stroke_min": 3,
+      "n": 5524,
+      "median_lever": 42.445,
+      "translate_fraction": [
+        0.5421821,
+        0.6232618,
+        0.679607
+      ],
+      "turn_per_unit_lever": [
+        0.0003171,
+        0.0003318,
+        0.0003469
+      ],
+      "sign_agreement": 0.999457
+    },
+    {
+      "face": 2,
+      "lever_min": 40,
+      "stroke_min": 6,
+      "n": 3325,
+      "median_lever": 42.535,
+      "translate_fraction": [
+        0.5657648,
+        0.6188033,
+        0.6690285
+      ],
+      "turn_per_unit_lever": [
+        0.0003191,
+        0.0003343,
+        0.0003501
+      ],
+      "sign_agreement": 0.998496
+    },
+    {
+      "face": 2,
+      "lever_min": 45,
+      "stroke_min": 0.8,
+      "n": 3860,
+      "median_lever": 47.455,
+      "translate_fraction": [
+        0.3925777,
+        0.5797244,
+        0.6822743
+      ],
+      "turn_per_unit_lever": [
+        0.0003166,
+        0.0003307,
+        0.0003439
+      ],
+      "sign_agreement": 0.999741
+    },
+    {
+      "face": 2,
+      "lever_min": 45,
+      "stroke_min": 3,
+      "n": 5278,
+      "median_lever": 47.521,
+      "translate_fraction": [
+        0.4925536,
+        0.5683101,
+        0.6237315
+      ],
+      "turn_per_unit_lever": [
+        0.0003182,
+        0.0003318,
+        0.0003461
+      ],
+      "sign_agreement": 0.999621
+    },
+    {
+      "face": 2,
+      "lever_min": 45,
+      "stroke_min": 6,
+      "n": 3338,
+      "median_lever": 47.451,
+      "translate_fraction": [
+        0.5145775,
+        0.5667421,
+        0.6139485
+      ],
+      "turn_per_unit_lever": [
+        0.0003202,
+        0.0003338,
+        0.0003497
+      ],
+      "sign_agreement": 0.998502
+    },
+    {
+      "face": 2,
+      "lever_min": 50,
+      "stroke_min": 0.8,
+      "n": 3584,
+      "median_lever": 52.333,
+      "translate_fraction": [
+        0.3538459,
+        0.530884,
+        0.6309145
+      ],
+      "turn_per_unit_lever": [
+        0.0003166,
+        0.0003305,
+        0.0003421
+      ],
+      "sign_agreement": 0.999442
+    },
+    {
+      "face": 2,
+      "lever_min": 50,
+      "stroke_min": 3,
+      "n": 4883,
+      "median_lever": 52.442,
+      "translate_fraction": [
+        0.4469107,
+        0.520833,
+        0.5724617
+      ],
+      "turn_per_unit_lever": [
+        0.0003188,
+        0.0003318,
+        0.0003445
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 2,
+      "lever_min": 50,
+      "stroke_min": 6,
+      "n": 3087,
+      "median_lever": 52.355,
+      "translate_fraction": [
+        0.4647806,
+        0.5172837,
+        0.5619275
+      ],
+      "turn_per_unit_lever": [
+        0.0003214,
+        0.000334,
+        0.000349
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 2,
+      "lever_min": 55,
+      "stroke_min": 0.8,
+      "n": 1922,
+      "median_lever": 56.468,
+      "translate_fraction": [
+        0.3323007,
+        0.4954956,
+        0.5882801
+      ],
+      "turn_per_unit_lever": [
+        0.0003168,
+        0.0003301,
+        0.0003412
+      ],
+      "sign_agreement": 0.99948
+    },
+    {
+      "face": 2,
+      "lever_min": 55,
+      "stroke_min": 3,
+      "n": 2473,
+      "median_lever": 56.488,
+      "translate_fraction": [
+        0.3746991,
+        0.4834814,
+        0.531552
+      ],
+      "turn_per_unit_lever": [
+        0.0003192,
+        0.0003319,
+        0.0003446
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 2,
+      "lever_min": 55,
+      "stroke_min": 6,
+      "n": 1673,
+      "median_lever": 56.477,
+      "translate_fraction": [
+        0.4190414,
+        0.4815811,
+        0.5210121
+      ],
+      "turn_per_unit_lever": [
+        0.0003212,
+        0.0003337,
+        0.0003483
+      ],
+      "sign_agreement": 0.999402
+    },
+    {
+      "face": 3,
+      "lever_min": 15,
+      "stroke_min": 0.8,
+      "n": 2332,
+      "median_lever": 18.495,
+      "translate_fraction": [
+        0.6311796,
+        0.9078238,
+        1.0652948
+      ],
+      "turn_per_unit_lever": [
+        0.0003111,
+        0.0003318,
+        0.0003627
+      ],
+      "sign_agreement": 0.999571
+    },
+    {
+      "face": 3,
+      "lever_min": 15,
+      "stroke_min": 3,
+      "n": 3629,
+      "median_lever": 18.572,
+      "translate_fraction": [
+        0.7507604,
+        0.8846095,
+        0.9514192
+      ],
+      "turn_per_unit_lever": [
+        0.000308,
+        0.0003301,
+        0.0003636
+      ],
+      "sign_agreement": 0.999449
+    },
+    {
+      "face": 3,
+      "lever_min": 15,
+      "stroke_min": 6,
+      "n": 2191,
+      "median_lever": 18.541,
+      "translate_fraction": [
+        0.8003388,
+        0.8875645,
+        0.940261
+      ],
+      "turn_per_unit_lever": [
+        0.0003028,
+        0.0003264,
+        0.0003658
+      ],
+      "sign_agreement": 0.998174
+    },
+    {
+      "face": 3,
+      "lever_min": 20,
+      "stroke_min": 0.8,
+      "n": 4391,
+      "median_lever": 22.547,
+      "translate_fraction": [
+        0.6274987,
+        0.8646385,
+        1.0088287
+      ],
+      "turn_per_unit_lever": [
+        0.0003076,
+        0.0003323,
+        0.0003567
+      ],
+      "sign_agreement": 0.999089
+    },
+    {
+      "face": 3,
+      "lever_min": 20,
+      "stroke_min": 3,
+      "n": 7008,
+      "median_lever": 22.595,
+      "translate_fraction": [
+        0.7588858,
+        0.8490917,
+        0.9189262
+      ],
+      "turn_per_unit_lever": [
+        0.000302,
+        0.0003289,
+        0.0003545
+      ],
+      "sign_agreement": 0.999001
+    },
+    {
+      "face": 3,
+      "lever_min": 20,
+      "stroke_min": 6,
+      "n": 4472,
+      "median_lever": 22.631,
+      "translate_fraction": [
+        0.7842541,
+        0.8500209,
+        0.9064611
+      ],
+      "turn_per_unit_lever": [
+        0.0002959,
+        0.0003242,
+        0.0003507
+      ],
+      "sign_agreement": 0.999329
+    },
+    {
+      "face": 3,
+      "lever_min": 25,
+      "stroke_min": 0.8,
+      "n": 4584,
+      "median_lever": 27.439,
+      "translate_fraction": [
+        0.6005963,
+        0.8105511,
+        0.9516815
+      ],
+      "turn_per_unit_lever": [
+        0.000313,
+        0.0003322,
+        0.0003522
+      ],
+      "sign_agreement": 0.999782
+    },
+    {
+      "face": 3,
+      "lever_min": 25,
+      "stroke_min": 3,
+      "n": 7310,
+      "median_lever": 27.44,
+      "translate_fraction": [
+        0.7091661,
+        0.7909585,
+        0.859201
+      ],
+      "turn_per_unit_lever": [
+        0.0003079,
+        0.0003297,
+        0.0003507
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 3,
+      "lever_min": 25,
+      "stroke_min": 6,
+      "n": 4818,
+      "median_lever": 27.549,
+      "translate_fraction": [
+        0.7357338,
+        0.7953067,
+        0.8503548
+      ],
+      "turn_per_unit_lever": [
+        0.0003011,
+        0.0003256,
+        0.0003476
+      ],
+      "sign_agreement": 0.99917
+    },
+    {
+      "face": 3,
+      "lever_min": 30,
+      "stroke_min": 0.8,
+      "n": 3996,
+      "median_lever": 32.366,
+      "translate_fraction": [
+        0.567488,
+        0.7496392,
+        0.871332
+      ],
+      "turn_per_unit_lever": [
+        0.0003154,
+        0.0003321,
+        0.0003489
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 3,
+      "lever_min": 30,
+      "stroke_min": 3,
+      "n": 6407,
+      "median_lever": 32.363,
+      "translate_fraction": [
+        0.6503648,
+        0.7341481,
+        0.8028156
+      ],
+      "turn_per_unit_lever": [
+        0.0003106,
+        0.0003295,
+        0.0003484
+      ],
+      "sign_agreement": 0.999844
+    },
+    {
+      "face": 3,
+      "lever_min": 30,
+      "stroke_min": 6,
+      "n": 4266,
+      "median_lever": 32.381,
+      "translate_fraction": [
+        0.6747871,
+        0.7363107,
+        0.7904736
+      ],
+      "turn_per_unit_lever": [
+        0.0003071,
+        0.0003266,
+        0.0003472
+      ],
+      "sign_agreement": 0.999766
+    },
+    {
+      "face": 3,
+      "lever_min": 35,
+      "stroke_min": 0.8,
+      "n": 2969,
+      "median_lever": 37.286,
+      "translate_fraction": [
+        0.487294,
+        0.685644,
+        0.8130409
+      ],
+      "turn_per_unit_lever": [
+        0.0003172,
+        0.0003323,
+        0.0003484
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 3,
+      "lever_min": 35,
+      "stroke_min": 3,
+      "n": 4997,
+      "median_lever": 37.305,
+      "translate_fraction": [
+        0.5849646,
+        0.6749586,
+        0.7434881
+      ],
+      "turn_per_unit_lever": [
+        0.0003121,
+        0.0003298,
+        0.0003476
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 3,
+      "lever_min": 35,
+      "stroke_min": 6,
+      "n": 3392,
+      "median_lever": 37.333,
+      "translate_fraction": [
+        0.6122191,
+        0.6752638,
+        0.7329248
+      ],
+      "turn_per_unit_lever": [
+        0.0003094,
+        0.0003274,
+        0.0003475
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 3,
+      "lever_min": 40,
+      "stroke_min": 0.8,
+      "n": 1254,
+      "median_lever": 41.309,
+      "translate_fraction": [
+        0.4097086,
+        0.6373201,
+        0.7529865
+      ],
+      "turn_per_unit_lever": [
+        0.0003136,
+        0.0003312,
+        0.0003431
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 3,
+      "lever_min": 40,
+      "stroke_min": 3,
+      "n": 2154,
+      "median_lever": 41.379,
+      "translate_fraction": [
+        0.5088612,
+        0.6258363,
+        0.6846152
+      ],
+      "turn_per_unit_lever": [
+        0.0003131,
+        0.0003297,
+        0.0003431
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 3,
+      "lever_min": 40,
+      "stroke_min": 6,
+      "n": 1505,
+      "median_lever": 41.374,
+      "translate_fraction": [
+        0.5613942,
+        0.629675,
+        0.6768678
+      ],
+      "turn_per_unit_lever": [
+        0.0003111,
+        0.0003277,
+        0.0003421
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 4,
+      "lever_min": 0,
+      "stroke_min": 0.8,
+      "n": 1591,
+      "median_lever": 4.496,
+      "translate_fraction": [
+        0.6601518,
+        0.9923742,
+        1.1400533
+      ],
+      "turn_per_unit_lever": [
+        0.0002199,
+        0.0003303,
+        0.0004377
+      ],
+      "sign_agreement": 0.962916
+    },
+    {
+      "face": 4,
+      "lever_min": 0,
+      "stroke_min": 3,
+      "n": 1647,
+      "median_lever": 4.482,
+      "translate_fraction": [
+        0.8568232,
+        0.9823206,
+        1.0507683
+      ],
+      "turn_per_unit_lever": [
+        0.0001985,
+        0.0003259,
+        0.0004309
+      ],
+      "sign_agreement": 0.949605
+    },
+    {
+      "face": 4,
+      "lever_min": 0,
+      "stroke_min": 6,
+      "n": 776,
+      "median_lever": 4.502,
+      "translate_fraction": [
+        0.9360991,
+        0.9862984,
+        1.0332717
+      ],
+      "turn_per_unit_lever": [
+        0.0001711,
+        0.0003221,
+        0.0004589
+      ],
+      "sign_agreement": 0.938144
+    },
+    {
+      "face": 4,
+      "lever_min": 5,
+      "stroke_min": 0.8,
+      "n": 6771,
+      "median_lever": 7.33,
+      "translate_fraction": [
+        0.6542632,
+        0.9828518,
+        1.1421209
+      ],
+      "turn_per_unit_lever": [
+        0.0002607,
+        0.0003305,
+        0.000394
+      ],
+      "sign_agreement": 0.985822
+    },
+    {
+      "face": 4,
+      "lever_min": 5,
+      "stroke_min": 3,
+      "n": 7356,
+      "median_lever": 7.44,
+      "translate_fraction": [
+        0.8770319,
+        0.972348,
+        1.0420247
+      ],
+      "turn_per_unit_lever": [
+        0.0002506,
+        0.0003286,
+        0.0003985
+      ],
+      "sign_agreement": 0.98124
+    },
+    {
+      "face": 4,
+      "lever_min": 5,
+      "stroke_min": 6,
+      "n": 3673,
+      "median_lever": 7.406,
+      "translate_fraction": [
+        0.9208843,
+        0.9763951,
+        1.0259083
+      ],
+      "turn_per_unit_lever": [
+        0.0002142,
+        0.0003243,
+        0.0004129
+      ],
+      "sign_agreement": 0.962701
+    },
+    {
+      "face": 4,
+      "lever_min": 10,
+      "stroke_min": 0.8,
+      "n": 5728,
+      "median_lever": 12.446,
+      "translate_fraction": [
+        0.6001365,
+        0.9541774,
+        1.1088433
+      ],
+      "turn_per_unit_lever": [
+        0.0002867,
+        0.0003307,
+        0.0003712
+      ],
+      "sign_agreement": 0.994763
+    },
+    {
+      "face": 4,
+      "lever_min": 10,
+      "stroke_min": 3,
+      "n": 6327,
+      "median_lever": 12.54,
+      "translate_fraction": [
+        0.8282515,
+        0.9414258,
+        1.0126995
+      ],
+      "turn_per_unit_lever": [
+        0.0002801,
+        0.0003279,
+        0.0003731
+      ],
+      "sign_agreement": 0.991939
+    },
+    {
+      "face": 4,
+      "lever_min": 10,
+      "stroke_min": 6,
+      "n": 3338,
+      "median_lever": 12.555,
+      "translate_fraction": [
+        0.8873721,
+        0.9453364,
+        0.9969425
+      ],
+      "turn_per_unit_lever": [
+        0.000268,
+        0.0003286,
+        0.0003822
+      ],
+      "sign_agreement": 0.980527
+    },
+    {
+      "face": 4,
+      "lever_min": 15,
+      "stroke_min": 0.8,
+      "n": 5077,
+      "median_lever": 17.407,
+      "translate_fraction": [
+        0.6180387,
+        0.9130385,
+        1.0693543
+      ],
+      "turn_per_unit_lever": [
+        0.0003004,
+        0.000331,
+        0.0003619
+      ],
+      "sign_agreement": 0.996849
+    },
+    {
+      "face": 4,
+      "lever_min": 15,
+      "stroke_min": 3,
+      "n": 6076,
+      "median_lever": 17.499,
+      "translate_fraction": [
+        0.7957343,
+        0.8981521,
+        0.9711075
+      ],
+      "turn_per_unit_lever": [
+        0.0002953,
+        0.0003293,
+        0.0003637
+      ],
+      "sign_agreement": 0.995721
+    },
+    {
+      "face": 4,
+      "lever_min": 15,
+      "stroke_min": 6,
+      "n": 3469,
+      "median_lever": 17.628,
+      "translate_fraction": [
+        0.8388156,
+        0.9013514,
+        0.9580894
+      ],
+      "turn_per_unit_lever": [
+        0.0002889,
+        0.0003303,
+        0.0003713
+      ],
+      "sign_agreement": 0.992217
+    },
+    {
+      "face": 4,
+      "lever_min": 20,
+      "stroke_min": 0.8,
+      "n": 4876,
+      "median_lever": 22.453,
+      "translate_fraction": [
+        0.5820706,
+        0.8636287,
+        1.0107986
+      ],
+      "turn_per_unit_lever": [
+        0.0003062,
+        0.000331,
+        0.0003565
+      ],
+      "sign_agreement": 0.994463
+    },
+    {
+      "face": 4,
+      "lever_min": 20,
+      "stroke_min": 3,
+      "n": 6253,
+      "median_lever": 22.541,
+      "translate_fraction": [
+        0.7412856,
+        0.8472147,
+        0.9204721
+      ],
+      "turn_per_unit_lever": [
+        0.0003032,
+        0.0003306,
+        0.0003582
+      ],
+      "sign_agreement": 0.995842
+    },
+    {
+      "face": 4,
+      "lever_min": 20,
+      "stroke_min": 6,
+      "n": 4130,
+      "median_lever": 22.602,
+      "translate_fraction": [
+        0.7853427,
+        0.8503933,
+        0.9062651
+      ],
+      "turn_per_unit_lever": [
+        0.0002999,
+        0.0003309,
+        0.0003614
+      ],
+      "sign_agreement": 0.994431
+    },
+    {
+      "face": 4,
+      "lever_min": 25,
+      "stroke_min": 0.8,
+      "n": 4670,
+      "median_lever": 27.488,
+      "translate_fraction": [
+        0.5477235,
+        0.8063598,
+        0.9441681
+      ],
+      "turn_per_unit_lever": [
+        0.0003095,
+        0.0003315,
+        0.0003519
+      ],
+      "sign_agreement": 0.995931
+    },
+    {
+      "face": 4,
+      "lever_min": 25,
+      "stroke_min": 3,
+      "n": 6378,
+      "median_lever": 27.545,
+      "translate_fraction": [
+        0.7036342,
+        0.7906777,
+        0.8644363
+      ],
+      "turn_per_unit_lever": [
+        0.000308,
+        0.0003308,
+        0.0003545
+      ],
+      "sign_agreement": 0.995767
+    },
+    {
+      "face": 4,
+      "lever_min": 25,
+      "stroke_min": 6,
+      "n": 4688,
+      "median_lever": 27.61,
+      "translate_fraction": [
+        0.7291216,
+        0.7908001,
+        0.8472482
+      ],
+      "turn_per_unit_lever": [
+        0.0003072,
+        0.0003317,
+        0.000356
+      ],
+      "sign_agreement": 0.995947
+    },
+    {
+      "face": 4,
+      "lever_min": 30,
+      "stroke_min": 0.8,
+      "n": 4588,
+      "median_lever": 32.497,
+      "translate_fraction": [
+        0.5218481,
+        0.7482013,
+        0.8737141
+      ],
+      "turn_per_unit_lever": [
+        0.0003135,
+        0.0003322,
+        0.0003488
+      ],
+      "sign_agreement": 0.996731
+    },
+    {
+      "face": 4,
+      "lever_min": 30,
+      "stroke_min": 3,
+      "n": 6849,
+      "median_lever": 32.547,
+      "translate_fraction": [
+        0.6489454,
+        0.7342034,
+        0.8015677
+      ],
+      "turn_per_unit_lever": [
+        0.0003125,
+        0.0003318,
+        0.0003518
+      ],
+      "sign_agreement": 0.996788
+    },
+    {
+      "face": 4,
+      "lever_min": 30,
+      "stroke_min": 6,
+      "n": 5408,
+      "median_lever": 32.583,
+      "translate_fraction": [
+        0.67433,
+        0.732096,
+        0.7891942
+      ],
+      "turn_per_unit_lever": [
+        0.0003115,
+        0.0003322,
+        0.0003529
+      ],
+      "sign_agreement": 0.996857
+    },
+    {
+      "face": 4,
+      "lever_min": 35,
+      "stroke_min": 0.8,
+      "n": 4439,
+      "median_lever": 37.455,
+      "translate_fraction": [
+        0.4951767,
+        0.6899293,
+        0.819322
+      ],
+      "turn_per_unit_lever": [
+        0.0003156,
+        0.0003328,
+        0.0003482
+      ],
+      "sign_agreement": 0.997747
+    },
+    {
+      "face": 4,
+      "lever_min": 35,
+      "stroke_min": 3,
+      "n": 7128,
+      "median_lever": 37.472,
+      "translate_fraction": [
+        0.5991512,
+        0.6745522,
+        0.7407168
+      ],
+      "turn_per_unit_lever": [
+        0.0003155,
+        0.0003324,
+        0.0003492
+      ],
+      "sign_agreement": 0.996633
+    },
+    {
+      "face": 4,
+      "lever_min": 35,
+      "stroke_min": 6,
+      "n": 6454,
+      "median_lever": 37.599,
+      "translate_fraction": [
+        0.6200154,
+        0.6731687,
+        0.7272486
+      ],
+      "turn_per_unit_lever": [
+        0.0003157,
+        0.0003325,
+        0.0003501
+      ],
+      "sign_agreement": 0.995817
+    },
+    {
+      "face": 4,
+      "lever_min": 40,
+      "stroke_min": 0.8,
+      "n": 4667,
+      "median_lever": 42.515,
+      "translate_fraction": [
+        0.4793041,
+        0.6325992,
+        0.7521726
+      ],
+      "turn_per_unit_lever": [
+        0.0003173,
+        0.0003329,
+        0.0003462
+      ],
+      "sign_agreement": 0.996572
+    },
+    {
+      "face": 4,
+      "lever_min": 40,
+      "stroke_min": 3,
+      "n": 7438,
+      "median_lever": 42.493,
+      "translate_fraction": [
+        0.5503966,
+        0.6184876,
+        0.6790191
+      ],
+      "turn_per_unit_lever": [
+        0.0003174,
+        0.0003327,
+        0.0003471
+      ],
+      "sign_agreement": 0.996236
+    },
+    {
+      "face": 4,
+      "lever_min": 40,
+      "stroke_min": 6,
+      "n": 7528,
+      "median_lever": 42.609,
+      "translate_fraction": [
+        0.5668257,
+        0.6162691,
+        0.6664698
+      ],
+      "turn_per_unit_lever": [
+        0.0003181,
+        0.0003331,
+        0.0003482
+      ],
+      "sign_agreement": 0.996945
+    },
+    {
+      "face": 4,
+      "lever_min": 45,
+      "stroke_min": 0.8,
+      "n": 4580,
+      "median_lever": 47.422,
+      "translate_fraction": [
+        0.4479734,
+        0.5810304,
+        0.6882306
+      ],
+      "turn_per_unit_lever": [
+        0.0003199,
+        0.0003328,
+        0.0003447
+      ],
+      "sign_agreement": 0.995852
+    },
+    {
+      "face": 4,
+      "lever_min": 45,
+      "stroke_min": 3,
+      "n": 7923,
+      "median_lever": 47.491,
+      "translate_fraction": [
+        0.5038163,
+        0.5664681,
+        0.6225354
+      ],
+      "turn_per_unit_lever": [
+        0.0003193,
+        0.0003326,
+        0.0003455
+      ],
+      "sign_agreement": 0.997476
+    },
+    {
+      "face": 4,
+      "lever_min": 45,
+      "stroke_min": 6,
+      "n": 8628,
+      "median_lever": 47.579,
+      "translate_fraction": [
+        0.5182711,
+        0.5632339,
+        0.6083084
+      ],
+      "turn_per_unit_lever": [
+        0.0003205,
+        0.0003332,
+        0.0003464
+      ],
+      "sign_agreement": 0.998609
+    },
+    {
+      "face": 4,
+      "lever_min": 50,
+      "stroke_min": 0.8,
+      "n": 4475,
+      "median_lever": 52.494,
+      "translate_fraction": [
+        0.3915724,
+        0.5287505,
+        0.6309828
+      ],
+      "turn_per_unit_lever": [
+        0.000321,
+        0.0003332,
+        0.0003456
+      ],
+      "sign_agreement": 0.997542
+    },
+    {
+      "face": 4,
+      "lever_min": 50,
+      "stroke_min": 3,
+      "n": 7612,
+      "median_lever": 52.516,
+      "translate_fraction": [
+        0.4577157,
+        0.5170685,
+        0.5707206
+      ],
+      "turn_per_unit_lever": [
+        0.0003203,
+        0.0003328,
+        0.0003451
+      ],
+      "sign_agreement": 0.998555
+    },
+    {
+      "face": 4,
+      "lever_min": 50,
+      "stroke_min": 6,
+      "n": 9367,
+      "median_lever": 52.519,
+      "translate_fraction": [
+        0.4729917,
+        0.5154667,
+        0.5571611
+      ],
+      "turn_per_unit_lever": [
+        0.0003214,
+        0.000333,
+        0.0003453
+      ],
+      "sign_agreement": 0.99968
+    },
+    {
+      "face": 4,
+      "lever_min": 55,
+      "stroke_min": 0.8,
+      "n": 4171,
+      "median_lever": 57.433,
+      "translate_fraction": [
+        0.3757883,
+        0.4844438,
+        0.573842
+      ],
+      "turn_per_unit_lever": [
+        0.0003221,
+        0.0003333,
+        0.0003448
+      ],
+      "sign_agreement": 0.99952
+    },
+    {
+      "face": 4,
+      "lever_min": 55,
+      "stroke_min": 3,
+      "n": 7413,
+      "median_lever": 57.495,
+      "translate_fraction": [
+        0.4200121,
+        0.4727346,
+        0.5192235
+      ],
+      "turn_per_unit_lever": [
+        0.0003217,
+        0.000333,
+        0.0003439
+      ],
+      "sign_agreement": 0.99973
+    },
+    {
+      "face": 4,
+      "lever_min": 55,
+      "stroke_min": 6,
+      "n": 9622,
+      "median_lever": 57.53,
+      "translate_fraction": [
+        0.4325724,
+        0.4700964,
+        0.5076852
+      ],
+      "turn_per_unit_lever": [
+        0.0003227,
+        0.0003331,
+        0.0003445
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 4,
+      "lever_min": 60,
+      "stroke_min": 0.8,
+      "n": 3993,
+      "median_lever": 62.43,
+      "translate_fraction": [
+        0.3306434,
+        0.4405419,
+        0.5276559
+      ],
+      "turn_per_unit_lever": [
+        0.0003233,
+        0.0003336,
+        0.0003437
+      ],
+      "sign_agreement": 0.999499
+    },
+    {
+      "face": 4,
+      "lever_min": 60,
+      "stroke_min": 3,
+      "n": 7100,
+      "median_lever": 62.436,
+      "translate_fraction": [
+        0.3806846,
+        0.4302989,
+        0.4737308
+      ],
+      "turn_per_unit_lever": [
+        0.0003229,
+        0.0003332,
+        0.0003442
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 4,
+      "lever_min": 60,
+      "stroke_min": 6,
+      "n": 9560,
+      "median_lever": 62.447,
+      "translate_fraction": [
+        0.3935707,
+        0.4301283,
+        0.464655
+      ],
+      "turn_per_unit_lever": [
+        0.0003234,
+        0.0003333,
+        0.0003439
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 4,
+      "lever_min": 65,
+      "stroke_min": 0.8,
+      "n": 3620,
+      "median_lever": 67.39,
+      "translate_fraction": [
+        0.3073645,
+        0.403657,
+        0.4817879
+      ],
+      "turn_per_unit_lever": [
+        0.0003243,
+        0.0003337,
+        0.0003444
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 4,
+      "lever_min": 65,
+      "stroke_min": 3,
+      "n": 6414,
+      "median_lever": 67.413,
+      "translate_fraction": [
+        0.3447472,
+        0.394213,
+        0.4338886
+      ],
+      "turn_per_unit_lever": [
+        0.0003235,
+        0.0003334,
+        0.0003444
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 4,
+      "lever_min": 65,
+      "stroke_min": 6,
+      "n": 8431,
+      "median_lever": 67.382,
+      "translate_fraction": [
+        0.3578716,
+        0.392414,
+        0.4247528
+      ],
+      "turn_per_unit_lever": [
+        0.0003242,
+        0.0003335,
+        0.0003437
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 4,
+      "lever_min": 70,
+      "stroke_min": 0.8,
+      "n": 1935,
+      "median_lever": 71.401,
+      "translate_fraction": [
+        0.2593953,
+        0.3758557,
+        0.4523616
+      ],
+      "turn_per_unit_lever": [
+        0.0003248,
+        0.0003338,
+        0.0003417
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 4,
+      "lever_min": 70,
+      "stroke_min": 3,
+      "n": 3309,
+      "median_lever": 71.456,
+      "translate_fraction": [
+        0.2955778,
+        0.3656942,
+        0.4010749
+      ],
+      "turn_per_unit_lever": [
+        0.000324,
+        0.0003336,
+        0.0003414
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 4,
+      "lever_min": 70,
+      "stroke_min": 6,
+      "n": 4280,
+      "median_lever": 71.449,
+      "translate_fraction": [
+        0.3284755,
+        0.3658961,
+        0.3947366
+      ],
+      "turn_per_unit_lever": [
+        0.0003242,
+        0.0003334,
+        0.0003414
+      ],
+      "sign_agreement": 1
+    },
+    {
+      "face": 5,
+      "lever_min": 0,
+      "stroke_min": 0.8,
+      "n": 2193,
+      "median_lever": 4.467,
+      "translate_fraction": [
+        0.7072175,
+        1.0030786,
+        1.1591351
+      ],
+      "turn_per_unit_lever": [
+        0.0002391,
+        0.0003255,
+        0.0004152
+      ],
+      "sign_agreement": 0.992248
+    },
+    {
+      "face": 5,
+      "lever_min": 0,
+      "stroke_min": 3,
+      "n": 2959,
+      "median_lever": 4.472,
+      "translate_fraction": [
+        0.9012408,
+        0.987966,
+        1.0560477
+      ],
+      "turn_per_unit_lever": [
+        0.000225,
+        0.0003186,
+        0.0004169
+      ],
+      "sign_agreement": 0.992565
+    },
+    {
+      "face": 5,
+      "lever_min": 0,
+      "stroke_min": 6,
+      "n": 1405,
+      "median_lever": 4.487,
+      "translate_fraction": [
+        0.928061,
+        0.9889946,
+        1.0360533
+      ],
+      "turn_per_unit_lever": [
+        0.0002144,
+        0.0003094,
+        0.0004192
+      ],
+      "sign_agreement": 0.991459
+    },
+    {
+      "face": 5,
+      "lever_min": 5,
+      "stroke_min": 0.8,
+      "n": 6611,
+      "median_lever": 6.906,
+      "translate_fraction": [
+        0.653987,
+        0.987171,
+        1.1422843
+      ],
+      "turn_per_unit_lever": [
+        0.0002595,
+        0.0003264,
+        0.0003949
+      ],
+      "sign_agreement": 0.996067
+    },
+    {
+      "face": 5,
+      "lever_min": 5,
+      "stroke_min": 3,
+      "n": 8649,
+      "median_lever": 6.944,
+      "translate_fraction": [
+        0.8357573,
+        0.9740047,
+        1.0447975
+      ],
+      "turn_per_unit_lever": [
+        0.0002488,
+        0.0003179,
+        0.0003952
+      ],
+      "sign_agreement": 0.997225
+    },
+    {
+      "face": 5,
+      "lever_min": 5,
+      "stroke_min": 6,
+      "n": 4414,
+      "median_lever": 7.057,
+      "translate_fraction": [
+        0.9079219,
+        0.9751116,
+        1.0243543
+      ],
+      "turn_per_unit_lever": [
+        0.0002393,
+        0.0003133,
+        0.0004066
+      ],
+      "sign_agreement": 0.997734
+    },
+    {
+      "face": 5,
+      "lever_min": 10,
+      "stroke_min": 0.8,
+      "n": 1817,
+      "median_lever": 11.318,
+      "translate_fraction": [
+        0.5377313,
+        0.9536966,
+        1.1179725
+      ],
+      "turn_per_unit_lever": [
+        0.000266,
+        0.0003258,
+        0.0003677
+      ],
+      "sign_agreement": 0.996698
+    },
+    {
+      "face": 5,
+      "lever_min": 10,
+      "stroke_min": 3,
+      "n": 2587,
+      "median_lever": 11.296,
+      "translate_fraction": [
+        0.7008438,
+        0.9417882,
+        1.01868
+      ],
+      "turn_per_unit_lever": [
+        0.0002538,
+        0.0003192,
+        0.0003702
+      ],
+      "sign_agreement": 0.996908
+    },
+    {
+      "face": 5,
+      "lever_min": 10,
+      "stroke_min": 6,
+      "n": 1591,
+      "median_lever": 11.369,
+      "translate_fraction": [
+        0.8013299,
+        0.9456357,
+        1.0000176
+      ],
+      "turn_per_unit_lever": [
+        0.0002468,
+        0.0003175,
+        0.0003688
+      ],
+      "sign_agreement": 0.998114
+    }
+  ],
+  "sign_fraction": 0.9961097,
+  "admitted": 588903,
+  "turn_gain": [
+    0.0003023,
+    0.0003318,
+    0.0003564
+  ],
+  "settled": {
+    "won": {
+      "steps": 72029,
+      "back_more_1pct": 2404,
+      "improved_more_1pct": 5401,
+      "stationary": 59324
+    },
+    "lost": {
+      "steps": 156445,
+      "back_more_1pct": 6948,
+      "improved_more_1pct": 2662,
+      "stationary": 137879
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 [Verified training curves and simulation results](PROGRESS.md)
 
+[RGB-only PushT expert, matched closed-loop results and camera calibration](opencv_rules/README.md)
+
 [PushT study audit, independent checkpoint, eight-action tests and history resets](PAPER_AUDIT.md)
 
 The [20,000-update replication](STUDY20.md) pairs two seeds at batch 32. See the [20k training curves and closed-loop results](STUDY20_PROGRESS.md).
