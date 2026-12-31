@@ -63,7 +63,7 @@ def plot(out, path, final):
     plt.close(fig)
 
 
-def write(root, output, panels, final):
+def write(root, output, panels, final, reference=False):
     out = analyze(panels)
     mixed = out["full"]
     n = mixed["n"]
@@ -139,6 +139,10 @@ def write(root, output, panels, final):
                   'Every comparison here uses the local full-policy rerun on the same GPU as the masks. '
                   'Checks covered model identity, packed episode data, the time-indexed noise stream, '
                   'first commands, termination and a complete re-score from the saved trajectories.', ""])
+    if reference:
+        from reference_compare import summary as reference_summary
+        assert final
+        lines.extend(reference_summary(root, Path(os.environ["F"])))
     output.mkdir(parents=True, exist_ok=True)
     plot(out, output / "paths.png", final)
     (output/"PROGRESS.md").write_text("\n".join(lines), encoding="utf-8")
@@ -148,10 +152,12 @@ def write(root, output, panels, final):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
-    parser.add_argument("--partial", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--partial", action="store_true")
+    mode.add_argument("--reference", action="store_true", help="Compare with the archived SFT baseline")
     args = parser.parse_args()
     root = Path(os.environ["W"])
     panels = verified(root, Path(os.environ["F"]), final=not args.partial)
     if not panels:
         parser.error("No fully matched blocks")
-    write(root, args.output, panels, final=not args.partial)
+    write(root, args.output, panels, final=not args.partial, reference=args.reference)
