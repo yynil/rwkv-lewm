@@ -6,7 +6,7 @@ Verified 0/320000 SFT updates and 0/8000 closed-loop episodes.
 
 A uses direct visual features plus layer outputs. B uses final H. C uses H and current Z. D uses only layer outputs.
 
-Queued behind the ongoing RL ablations and their independent archive checks.
+Queued after [B, C and D flow updates](../rl/dense/flow_updates/PROGRESS.md) and independent verification of their archives.
 
 No formal SFT results yet. Local interface tests are excluded from all counts.
 

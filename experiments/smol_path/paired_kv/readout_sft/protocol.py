@@ -11,7 +11,7 @@ FIXED = tuple(range(5000, 40001, 5000))
 RESERVED = (20000, 40000)
 STAGES = ("fit1000", "fit2000", "test1000", "test2000")
 NAMES = tuple(f"{a}-{s}" for s in SEEDS for a in ARMS)
-PARENT = "2e477e98ebe1f0cf12d1309f76a3ffdc865f31879a40c056bf7836c2744cda86"
+PARENT = "f6ed86fa53f23f6515a1a9ecc5908461d288c273cb1774915e3537bbeb707175"
 INITIAL = "398a1c6f083ae6eb18709a1b889efc928f1b473775e37f9b1204c9fd58020ff6"
 Z_SHA = "8796442fb3a8de4a5c6d9f403e838417523c5feea017ee5901a21d8a4cd33b4b"
 TAPS = "97495076ad87ef935bf09f95bf4785ed0faafa004d38f54055fe8c23fdcafce2"
@@ -130,13 +130,13 @@ def make_spec(base, code, initial, arm, seed):
 
 
 def check_predecessor(fresh):
-    root = fresh / "rl5"
+    root = fresh / "rl6"
     prev = sha(fresh / "rl4/complete.json")
     ref = sha(fresh / "rl3/complete.json")
     assert read(root / "complete.json") == dict(
         strict_pairs=True,
         code=PARENT,
-        stages=["clock", "local", "joint"],
+        stages=["B", "C", "D"],
         train_episodes=36864,
         archives=1152,
         evaluations=6000,
@@ -150,7 +150,7 @@ def check_predecessor(fresh):
         all_stages=True,
         control_metrics=sha(root / "control.json"),
     )
-    for stage in ("clock", "local", "joint"):
+    for stage in ("B", "C", "D"):
         assert read(root / (stage + ".json")) == dict(
             code=PARENT,
             stage=stage,

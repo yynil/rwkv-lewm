@@ -1,5 +1,7 @@
 # PushT reward shaping and private trajectory replay
 
+[Success replay, positive group credit and per-draw flow updates](flow_updates/README.md) · [Paired progress](flow_updates/PROGRESS.md)
+
 [Dense training and evaluation](PROGRESS.md) · [Terminal-only reference](../GROUP_D.md) · [Offline measurements](AUDIT.md)
 
 This is an opt-in reward for the Hybrid policy. The starting point is 40k SFT, with the

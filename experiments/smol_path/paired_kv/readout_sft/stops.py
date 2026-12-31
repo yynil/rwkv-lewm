@@ -27,14 +27,17 @@ def stop():
             "rl_v3",
             "rl4",
             "rl_v4",
+            "readout_v1",
             "rl5",
             "rl_v5",
+            "rl6",
+            "rl_v6",
             "rl4/cadence",
             "rl4/g80",
             "rl4/g50",
-            "rl5/clock",
-            "rl5/local",
-            "rl5/joint",
+            "rl6/B",
+            "rl6/C",
+            "rl6/D",
         )
     ]
     if os.path.lexists(FRESH.parent / "HOLD"):

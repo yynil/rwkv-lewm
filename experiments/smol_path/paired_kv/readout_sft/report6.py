@@ -33,9 +33,10 @@ def inspect(fresh, code):
         assert not root.exists()
         return curves, panels, done, False
     verify_anchors(fresh)
-    parent = sha(fresh / "rl5/complete.json")
-    prior = read(fresh / "rl5/complete.json")
+    parent = sha(fresh / "rl6/complete.json")
+    prior = read(fresh / "rl6/complete.json")
     assert prior["strict_pairs"] and prior["code"] == PARENT and prior["evaluations"] == 6000
+    assert prior["stages"]==["B","C","D"]
     assert prior["archives"] == 1152 and prior["train_episodes"] == 36864
     assert read(root / "predecessor.json") == dict(code=code, parent=parent, audit=True)
     for stage in STAGES:
@@ -230,7 +231,7 @@ def report(fresh, out, code):
         lines += ["All stages verified. Independent archive audit is reported separately.", ""]
     elif not (fresh / "readouts1/predecessor.json").exists():
         lines += [
-            "Queued behind the ongoing RL ablations and their independent archive checks.",
+            "Queued after [B, C and D flow updates](../rl/dense/flow_updates/PROGRESS.md) and independent verification of their archives.",
             "",
             "No formal SFT results yet. Local interface tests are excluded from all counts.",
             "",

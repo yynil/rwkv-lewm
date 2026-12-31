@@ -1,5 +1,7 @@
 # PushT · Time calibration and local GAE
 
+**Cancelled before training.** The [success replay and per-draw flow experiments](../flow_updates/README.md) take this slot. The original protocol remains below for reference.
+
 [Live results](PROGRESS.md) · [Original dense FPO](../PROGRESS.md) · [Earlier controls](../ablation/README.md) · [Credit diagnosis](../credit_audit/README.md)
 
 This is a 2 × 2 experiment on the Hybrid **RL fine-tuning stage**. The original SmolVLA action expert learns from demonstrations via flow matching. The independent value head here belongs to the subsequent FPO + GAE update. The policy never queries that head when selecting actions.

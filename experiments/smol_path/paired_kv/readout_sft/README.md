@@ -1,5 +1,7 @@
 # PushT SFT with four frozen world model inputs
 
+This four-arm SFT study follows [the three flow update experiments](../rl/dense/flow_updates/PROGRESS.md) and their independent archive audit. The input-route labels here describe a separate experiment.
+
 [Live progress and curves](PROGRESS.md) · [Prior inference masks](../path_ablation/README.md) · [40k schedule](../STUDY40.md)
 
 Can a newly trained SmolVLA action expert control PushT from the final Hybrid dynamics output alone? Does giving the expert a second view of the current observation through the learned world projector help? The earlier mask experiment measured dependence in a policy trained with both input paths. Here each expert can adapt to its own inputs during supervised training.
