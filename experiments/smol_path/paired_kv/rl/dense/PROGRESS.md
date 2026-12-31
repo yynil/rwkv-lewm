@@ -2,7 +2,7 @@
 
 [Reward design](README.md) · [Offline audit](AUDIT.md) · [Terminal-only reference](../D_PROGRESS.md)
 
-In progress. Verified 5/384 training batches and 0/2,000 clean evaluation episodes.
+In progress. Verified 6/384 training batches and 0/2,000 clean evaluation episodes.
 
 ![Learning and matched closed-loop performance](dense.png)
 
@@ -15,7 +15,7 @@ Only the reward changes from the matching terminal-only run. Drep redraws the ex
 | D-1000 | 1 | 32 | 31.2% | 77.37% | 10/21 (47.6%) | 57.0% | 0.2007 | 11.16% | 105.6 | yes |
 | Drep-1000 | 1 | 32 | 15.6% | 74.31% | 5/17 (29.4%) | 55.5% | 0.1219 | 9.97% | 104.8 | yes |
 | D-2000 | 2 | 64 | 43.8% | 85.48% | 28/49 (57.1%) | 58.0% | 0.2318 | 10.06% | 101.0 | yes |
-| Drep-2000 | 1 | 32 | 65.6% | 91.92% | 21/28 (75.0%) | 59.7% | 0.3571 | 31.07% | 98.4 | yes |
+| Drep-2000 | 2 | 64 | 51.6% | 89.36% | 33/54 (61.1%) | 59.5% | 0.2873 | 19.89% | 99.6 | yes |
 
 ¹ Includes simulation, replay, archiving and updates. Excludes checkpointing and clean evaluation. Conversion counts successful episodes among those reaching 90% coverage. Feedback counts absolute process rewards above 0.001 outside terminal intervals. Brier and calibration error use decision-weighted pre-update predictions in success units.
 
@@ -26,7 +26,7 @@ Only the reward changes from the matching terminal-only run. Drep redraws the ex
 | D-1000 | 0 | 0 | 0/14 | 19/39 | 1.11e-16 |
 | Drep-1000 | 0 | 0 | 0/15 | 33/52 | 1.11e-16 |
 | D-2000 | 0 | 0 | 0/42 | 66/131 | 1.11e-16 |
-| Drep-2000 | 0 | 0 | 0/16 | 50/71 | 2.22e-16 |
+| Drep-2000 | 0 | 0 | 0/41 | 96/153 | 2.22e-16 |
 
 A false win is a disagreement between the sign of total return and simulator success. A worse pose loses over 0.1 coverage point while neither position nor angle improves. The retreat and flat counts only cover nonterminal decision intervals. Paid retreats lose over 0.1 point from at least 90% coverage and still collect positive credit. Flat intervals have unchanged endpoint coverage within 1e−10. The balance check compares total reward plus reset potential against true success. Zero violations cannot rule out every learned shortcut.
 
