@@ -1,0 +1,371 @@
+{
+  "evaluator": "lerobot.scripts.lerobot_eval.eval_policy",
+  "lerobot_commit": "9f4476652dc4371618fcbe1607620e2e3b9e46a2",
+  "task": "gym_pusht/PushT-v0",
+  "fps": 10,
+  "max_episode_steps": 300,
+  "policy_inputs": [
+    "observation.image"
+  ],
+  "trainable_parameters": 0,
+  "panels": {
+    "fixed": {
+      "panel": "fixed",
+      "start": 1000,
+      "count": 100,
+      "batch": 10,
+      "workers": 6,
+      "summary": {
+        "n_episodes": 100,
+        "n_success": 100,
+        "pc_success": 100.0,
+        "pc_success_ci95": [
+          96.30065017930143,
+          100.0
+        ],
+        "actions": 3694,
+        "mean_steps": 36.94,
+        "max_steps": 55,
+        "median_steps": 37.0,
+        "p99_steps": 54.010000000000005,
+        "mean_peak": 0.9679431837378221,
+        "reached90": 100,
+        "converted": 100,
+        "slipped": 0,
+        "stall24": 0,
+        "observed24": 0,
+        "verified_rgb_frames": 3794,
+        "verified_commands": 3694,
+        "wall_s": 21.39161861600587,
+        "eval_process_s": 7.3968892097473145,
+        "prior_gym": {
+          "n": 100,
+          "success_agreement": 100,
+          "same_steps": 17,
+          "identical_action_sequences": 0,
+          "gym_versions": {
+            "gym-pusht": "0.1.8",
+            "gymnasium": "1.4.0",
+            "pymunk": "6.11.1",
+            "pygame": "2.6.1",
+            "shapely": "2.2.0",
+            "numpy": "2.4.6",
+            "opencv": "4.14.0"
+          }
+        }
+      }
+    },
+    "reserved": {
+      "panel": "reserved",
+      "start": 73000,
+      "count": 100,
+      "batch": 10,
+      "workers": 6,
+      "summary": {
+        "n_episodes": 100,
+        "n_success": 100,
+        "pc_success": 100.0,
+        "pc_success_ci95": [
+          96.30065017930143,
+          100.0
+        ],
+        "actions": 3654,
+        "mean_steps": 36.54,
+        "max_steps": 62,
+        "median_steps": 35.0,
+        "p99_steps": 58.04000000000002,
+        "mean_peak": 0.9676167430170505,
+        "reached90": 100,
+        "converted": 100,
+        "slipped": 0,
+        "stall24": 0,
+        "observed24": 0,
+        "verified_rgb_frames": 3754,
+        "verified_commands": 3654,
+        "wall_s": 13.822931235015858,
+        "eval_process_s": 7.405233144760132,
+        "prior_gym": {
+          "n": 100,
+          "success_agreement": 100,
+          "same_steps": 23,
+          "identical_action_sequences": 0,
+          "gym_versions": {
+            "gym-pusht": "0.1.8",
+            "gymnasium": "1.4.0",
+            "pymunk": "6.11.1",
+            "pygame": "2.6.1",
+            "shapely": "2.2.0",
+            "numpy": "2.4.6",
+            "opencv": "4.14.0"
+          }
+        }
+      }
+    },
+    "fresh": {
+      "panel": "fresh",
+      "start": 970000,
+      "count": 1000,
+      "batch": 10,
+      "workers": 6,
+      "summary": {
+        "n_episodes": 1000,
+        "n_success": 1000,
+        "pc_success": 100.0,
+        "pc_success_ci95": [
+          99.61732415144449,
+          100.0
+        ],
+        "actions": 37251,
+        "mean_steps": 37.251,
+        "max_steps": 70,
+        "median_steps": 37.0,
+        "p99_steps": 60.0,
+        "mean_peak": 0.9671579932254376,
+        "reached90": 1000,
+        "converted": 1000,
+        "slipped": 0,
+        "stall24": 0,
+        "observed24": 2,
+        "verified_rgb_frames": 38251,
+        "verified_commands": 37251,
+        "wall_s": 47.277972565963864,
+        "eval_process_s": 95.78735613822937,
+        "prior_gym": {
+          "n": 1000,
+          "success_agreement": 1000,
+          "same_steps": 196,
+          "identical_action_sequences": 0,
+          "gym_versions": {
+            "gym-pusht": "0.1.8",
+            "gymnasium": "1.4.0",
+            "pymunk": "6.11.1",
+            "pygame": "2.6.1",
+            "shapely": "2.2.0",
+            "numpy": "2.4.6",
+            "opencv": "4.14.0"
+          }
+        }
+      }
+    },
+    "independent": {
+      "panel": "independent",
+      "start": 31000000,
+      "count": 10000,
+      "batch": 10,
+      "workers": 8,
+      "summary": {
+        "n_episodes": 10000,
+        "n_success": 10000,
+        "pc_success": 100.0,
+        "pc_success_ci95": [
+          99.96160016293234,
+          100.0
+        ],
+        "actions": 367992,
+        "mean_steps": 36.7992,
+        "max_steps": 82,
+        "median_steps": 37.0,
+        "p99_steps": 60.0,
+        "mean_peak": 0.9675679391742266,
+        "reached90": 10000,
+        "converted": 10000,
+        "slipped": 2,
+        "stall24": 0,
+        "observed24": 7,
+        "verified_rgb_frames": 377992,
+        "verified_commands": 367992,
+        "wall_s": 198.31499020702904,
+        "eval_process_s": 790.2508451938629
+      }
+    }
+  },
+  "source_sha256": {
+    "expert.py": "bcd26b8e1e4eeac8153112f1126ba5d84cd0252762bb8310f27e404937178285",
+    "table_frame.py": "6272840650cd69c4bbe3dd1be93a48737d30927a2acf972767f57a65021e4dd1",
+    "lerobot_policy.py": "0184a04ffb533ed41a38f9f575f7d830090945fe22bd25298f78f4995ca825a7",
+    "run_lerobot.py": "82b0c4611a98d7e9bd84b1dd9bf77786d79479b3bfda1b80925b366529b71e0f",
+    "evaluate.py": "c12ee247b43297709b36d04a676decbe22cb26adce6d8135e3ada43f9b21ba41"
+  },
+  "versions": {
+    "lerobot": "0.7.2",
+    "gym-pusht": "0.1.8",
+    "gymnasium": "1.4.0",
+    "pymunk": "6.11.1",
+    "pygame-ce": "2.5.8",
+    "shapely": "2.2.0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "opencv": "4.14.0",
+    "python": "3.12.13"
+  },
+  "align_rails": false,
+  "renderer_control": {
+    "pygame": "2.6.1",
+    "controller_sha256": "bcd26b8e1e4eeac8153112f1126ba5d84cd0252762bb8310f27e404937178285",
+    "panels": {
+      "fixed": {
+        "n": 100,
+        "wins": 100,
+        "identical_to_gym_classic": {
+          "success": 100,
+          "steps": 100,
+          "actions_sha256": 100
+        },
+        "identical_to_lerobot_ce": {
+          "success": 100,
+          "steps": 17,
+          "actions_sha256": 0
+        },
+        "same_rgb_as_ce": 0
+      },
+      "reserved": {
+        "n": 100,
+        "wins": 100,
+        "identical_to_gym_classic": {
+          "success": 100,
+          "steps": 100,
+          "actions_sha256": 100
+        },
+        "identical_to_lerobot_ce": {
+          "success": 100,
+          "steps": 23,
+          "actions_sha256": 0
+        },
+        "same_rgb_as_ce": 0
+      },
+      "fresh": {
+        "n": 1000,
+        "wins": 1000,
+        "identical_to_gym_classic": {
+          "success": 1000,
+          "steps": 1000,
+          "actions_sha256": 1000
+        },
+        "identical_to_lerobot_ce": {
+          "success": 1000,
+          "steps": 196,
+          "actions_sha256": 0
+        },
+        "same_rgb_as_ce": 0
+      }
+    }
+  },
+  "independent_histograms_by_action_count": {
+    "steps": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      3,
+      2,
+      2,
+      7,
+      9,
+      15,
+      20,
+      23,
+      40,
+      50,
+      64,
+      81,
+      107,
+      113,
+      148,
+      146,
+      176,
+      217,
+      249,
+      255,
+      301,
+      293,
+      367,
+      418,
+      385,
+      366,
+      362,
+      396,
+      359,
+      394,
+      404,
+      373,
+      359,
+      375,
+      311,
+      308,
+      300,
+      277,
+      256,
+      225,
+      232,
+      165,
+      177,
+      156,
+      129,
+      123,
+      80,
+      76,
+      55,
+      66,
+      40,
+      29,
+      29,
+      23,
+      15,
+      11,
+      9,
+      6,
+      5,
+      1,
+      1,
+      7,
+      2,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "after90_steps": [
+      1961,
+      1715,
+      1146,
+      105,
+      359,
+      806,
+      816,
+      724,
+      849,
+      822,
+      335,
+      143,
+      51,
+      47,
+      41,
+      28,
+      14,
+      12,
+      11,
+      3,
+      1,
+      2,
+      0,
+      2,
+      0,
+      2,
+      3,
+      1,
+      1
+    ]
+  }
+}

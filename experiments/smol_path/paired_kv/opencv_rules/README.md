@@ -1,5 +1,7 @@
 # PushT with a camera and contact rules
 
+[中文说明](README.zh-CN.md) · [LeRobot evaluation and setup](LEROBOT.md) · [LeRobot results](lerobot_summary.json)
+
 **10,000 successes in 10,000 new starts** in the standard `gym_pusht/PushT-v0` simulation. [The policy](expert.py) takes one 96 × 96 RGB image per action. It uses OpenCV and NumPy on a CPU, with no learned parameters, environment calls, state input, reward feedback or seed lookup. It knows the table scale, target pose, object geometry, colors and command convention. It is specific to this task.
 
 ![Matched PushT tests and sensitivity to misalignment](overview.png)

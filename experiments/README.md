@@ -16,6 +16,7 @@ These scripts use the repository's RWKV-v7 backend and a separate fused CUDA rec
 | `length` | 8-step and 16-step resets, continuous simulator bank and extrapolation |
 | [`parallel`](parallel/README.md) | Optional paired evaluation shards and parallel cap16 updates |
 | [`robot`](robot/README.md) | [Meta-World results](../docs/metaworld/README.md) and LeRobot simulation tests |
+| [OpenCV PushT](smol_path/paired_kv/opencv_rules/README.md) | RGB-only controller, contact statistics and [LeRobot evaluation](smol_path/paired_kv/opencv_rules/LEROBOT.md) |
 
 ## Environment
 

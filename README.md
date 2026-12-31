@@ -17,6 +17,10 @@ a fixed-size rollout state instead of a growing Transformer KV cache?
 > step. A [separate PushT experiment](docs/pusht-stateful/README.md)
 > evaluates continuous RWKV state with SADL and an INTACT action head.
 
+**Standalone PushT demo** · [OpenCV contact rules](experiments/smol_path/paired_kv/opencv_rules/README.md) · [LeRobot evaluation](experiments/smol_path/paired_kv/opencv_rules/LEROBOT.md) · [中文说明](experiments/smol_path/paired_kv/opencv_rules/README.zh-CN.md)
+
+The CPU controller solved 10,000 new starts in LeRobot using RGB and known table geometry. It is a task-specific reference for the learned policies.
+
 ## Project goals
 
 - Preserve LeWM's compact, end-to-end latent planning pipeline.

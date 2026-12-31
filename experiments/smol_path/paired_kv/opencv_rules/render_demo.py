@@ -5,7 +5,7 @@ import os
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
-import sys
+import argparse
 import subprocess
 from functools import lru_cache
 from pathlib import Path
@@ -38,21 +38,32 @@ def label(d, x, y, s, size=22, color=INK, bold=False, anchor="lm"):
     d.text((x, y), s, font=font(size, bold), fill=color, anchor=anchor)
 
 
-def rollout(seed):
+def rollout(seed, frames=None, actions=None):
     policy = Rules()
     env = gym.make("gym_pusht/PushT-v0", obs_type="pixels_agent_pos")
     obs, _ = env.reset(seed=seed)
     seq = []
     cover = None
-    for _ in range(300):
+    for t in range(300):
         rgb = obs["pixels"].copy()
+        if frames is not None:
+            assert rgb.tobytes() == frames[t].tobytes()
+            rgb = frames[t]
         action = policy.act(rgb.copy())
+        if actions is not None:
+            assert action.tobytes() == actions[t].tobytes()
+            action = actions[t]
         trace = policy.trace.copy()
         seq.append((rgb, trace, cover, False))
         obs, _, ok, timeout, info = env.step(action)
         cover = info["coverage"]
         if ok or timeout:
-            seq.append((obs["pixels"].copy(), {}, cover, ok))
+            final = obs["pixels"].copy()
+            if frames is not None:
+                assert len(actions) == t + 1 == len(frames) - 1
+                assert final.tobytes() == frames[-1].tobytes()
+                final = frames[-1]
+            seq.append((final, {}, cover, ok))
             break
     env.close()
     print(seed, len(seq) - 1, round(cover, 5), ok, flush=True)
@@ -114,9 +125,47 @@ def card(img, d, x, seed, steps, j):
     label(d, x + 435, 768, "目标 > 95%", 17, MUTED, anchor="rm")
 
 
-def main(output):
+def lerobot_scenes():
+    """Keep LeRobot frames and actions. Derive the overlay only after evaluation."""
+    from lerobot.envs import close_envs, make_env, make_env_pre_post_processors
+    from lerobot.envs.configs import PushtEnvConfig
+    from lerobot.scripts.lerobot_eval import eval_policy
+    from lerobot.utils.constants import ACTION, OBS_IMAGE
+
+    from lerobot_policy import RulePolicy, decode_rgb, processors
+
+    cfg = PushtEnvConfig()
+    policy = RulePolicy()
+    envs = make_env(cfg, n_envs=len(SEEDS))
+    try:
+        result = eval_policy(
+            envs[cfg.task][0],
+            policy,
+            *make_env_pre_post_processors(cfg, policy.config),
+            *processors(),
+            n_episodes=len(SEEDS),
+            start_seed=SEEDS[0],
+            return_episode_data=True,
+        )
+    finally:
+        close_envs(envs)
+    data = result["episodes"]
+    scenes = []
+    for i, (seed, row) in enumerate(zip(SEEDS, result["per_episode"], strict=True)):
+        assert seed == row["seed"] and i == row["episode_ix"]
+        selected = data["episode_index"] == i
+        frames = decode_rgb(data[OBS_IMAGE][selected])
+        actions = data[ACTION][selected][:-1].numpy()
+        scene = rollout(seed, frames, actions)
+        assert bool(scene[-1][-1]) == row["success"]
+        scenes.append(scene)
+    return scenes
+
+
+def main(output, lerobot=False):
     assert not Path(output).exists()
-    scenes = [rollout(i) for i in SEEDS]
+    scenes = lerobot_scenes() if lerobot else [rollout(i) for i in SEEDS]
+    source = "LeRobot" if lerobot else "Gym"
     args = [
         "ffmpeg",
         "-loglevel",
@@ -155,7 +204,7 @@ def main(output):
         for j in range(-5, max(map(len, scenes)) + 10):
             img = Image.new("RGB", (W, H), "#EEF4F4")
             d = ImageDraw.Draw(img)
-            label(d, 37, 51, "PushT    /    纯视觉规则控制", 38, INK, True)
+            label(d, 37, 51, f"{source} PushT    /    纯视觉规则控制", 38, INK, True)
             label(
                 d,
                 40,
@@ -172,7 +221,7 @@ def main(output):
                 d,
                 37,
                 818,
-                "Gym PushT    ·    三个独立演示场景    ·    颜色、形状和目标位置为任务先验",
+                f"{source} PushT    ·    三个独立演示场景    ·    颜色、形状和目标位置为任务先验",
                 17,
                 MUTED,
             )
@@ -184,4 +233,8 @@ def main(output):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output")
+    parser.add_argument("--lerobot", action="store_true", help="Use LeRobot eval_policy frames")
+    args = parser.parse_args()
+    main(args.output, args.lerobot)

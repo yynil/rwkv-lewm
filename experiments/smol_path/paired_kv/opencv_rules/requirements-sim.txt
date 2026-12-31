@@ -1,0 +1,7 @@
+# CPython 3.12, Linux x86-64. Hashes checked against the LeRobot uv.lock.
+cffi==2.1.1 --hash=sha256:c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf
+gym-pusht==0.1.8 --hash=sha256:1dfbbee8ecf03914f5c0ea8e03f8cfe366f46ab3ff7ce3fa428b1459d76bb05d
+pycparser==3.12 --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
+pygame-ce==2.5.8 --hash=sha256:bf9c8b4376077efec6ae31443172ae98545f278d0e4426852e81c28ab1f5d7c2
+pymunk==6.11.1 --hash=sha256:e63c59f4194468c741b1cecbd550c59d3d297ce977159d524fd858a40edb01e3
+shapely==2.2.0 --hash=sha256:650a5f4d8a8e3c96982079d8c99b6ddbe6602bbd1e34c75c2b95dbc0d28ac997
