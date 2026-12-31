@@ -51,7 +51,7 @@ The correction assumes visible rails and integer translations. Subpixel motion, 
 Install the versions in [RULES.md](RULES.md), then run from this directory in Python 3.11 with assertions enabled. Choose fresh output paths.
 
 ```sh
-python -B -m unittest -v test_expert
+python -B -m unittest -v test_expert test_table_frame
 python -B evaluate.py --out panel-run --workers 8
 python -B pure_pixels.py --workers 6 --output independent.json
 python -B stress_rgb.py

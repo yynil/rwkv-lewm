@@ -96,7 +96,7 @@ def card(img, d, x, seed, steps, j):
         d,
         x + 435,
         652,
-        f"{cov:.1%}" if cov is not None else "—",
+        (f"{cov:.3%}" if win else f"{cov:.1%}") if cov is not None else "—",
         28,
         TEAL if win else INK,
         True,
