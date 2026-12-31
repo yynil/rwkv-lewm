@@ -2,7 +2,7 @@
 
 [Reward design](README.md) · [Offline audit](AUDIT.md) · [Terminal-only reference](../D_PROGRESS.md)
 
-In progress. Verified 10/384 training batches and 0/2,000 clean evaluation episodes.
+In progress. Verified 54/384 training batches and 0/2,000 clean evaluation episodes.
 
 ![Learning and matched closed-loop performance](dense.png)
 
@@ -12,10 +12,10 @@ Only the reward changes from the matching terminal-only run. Drep redraws the ex
 
 | Fit | Rounds | Episodes | Success | Peak | Conversion | Feedback | Brier | ECE | Seconds per round¹ | Reload |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| D-1000 | 2 | 64 | 34.4% | 76.39% | 22/39 (56.4%) | 55.0% | 0.1953 | 9.99% | 103.3 | yes |
-| Drep-1000 | 2 | 64 | 23.4% | 74.88% | 15/37 (40.5%) | 54.6% | 0.1586 | 9.08% | 104.4 | yes |
-| D-2000 | 3 | 96 | 42.7% | 83.01% | 41/70 (58.6%) | 57.8% | 0.2183 | 9.53% | 99.4 | yes |
-| Drep-2000 | 3 | 96 | 44.8% | 84.25% | 43/71 (60.6%) | 59.7% | 0.2382 | 11.82% | 100.3 | yes |
+| D-1000 | 13 | 416 | 35.5% | 81.27% | 91/175 (52.0%) | 54.2% | 0.2167 | 10.86% | 100.6 | yes |
+| Drep-1000 | 13 | 416 | 37.1% | 80.78% | 95/172 (55.2%) | 55.8% | 0.2093 | 6.85% | 99.9 | yes |
+| D-2000 | 14 | 448 | 41.0% | 81.91% | 105/180 (58.3%) | 55.9% | 0.2318 | 10.40% | 98.4 | yes |
+| Drep-2000 | 14 | 448 | 37.9% | 83.49% | 97/183 (53.0%) | 55.2% | 0.2292 | 12.06% | 100.0 | yes |
 
 ¹ Includes simulation, replay, archiving and updates. Excludes checkpointing and clean evaluation. Conversion counts successful episodes among those reaching 90% coverage. Feedback counts absolute process rewards above 0.001 outside terminal intervals. Brier and calibration error use decision-weighted pre-update predictions in success units.
 
@@ -23,10 +23,10 @@ Only the reward changes from the matching terminal-only run. Drep redraws the ex
 
 | Fit | False wins | Rewarded worse poses | Paid retreats after 90% | Flat intervals after 90% | Largest return residual |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| D-1000 | 0 | 0 | 0/25 | 43/80 | 1.11e-16 |
-| Drep-1000 | 0 | 0 | 0/34 | 67/113 | 1.11e-16 |
-| D-2000 | 0 | 0 | 0/54 | 99/182 | 2.22e-16 |
-| Drep-2000 | 0 | 0 | 0/49 | 129/203 | 2.22e-16 |
+| D-1000 | 0 | 0 | 0/223 | 562/891 | 2.22e-16 |
+| Drep-1000 | 0 | 0 | 0/188 | 446/726 | 2.22e-16 |
+| D-2000 | 0 | 0 | 0/240 | 485/829 | 2.22e-16 |
+| Drep-2000 | 0 | 0 | 0/231 | 554/901 | 2.22e-16 |
 
 A false win is a disagreement between the sign of total return and simulator success. A worse pose loses over 0.1 coverage point while neither position nor angle improves. The retreat and flat counts only cover nonterminal decision intervals. Paid retreats lose over 0.1 point from at least 90% coverage and still collect positive credit. Flat intervals have unchanged endpoint coverage within 1e−10. The balance check compares total reward plus reset potential against true success. Zero violations cannot rule out every learned shortcut.
 
