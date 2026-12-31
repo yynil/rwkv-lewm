@@ -1,0 +1,7 @@
+*.npz
+raw/
+recovered/
+training/
+rejected/
+scored/
+private/
