@@ -1,0 +1,882 @@
+{
+  "B_1_96": {
+    "arrival_slips": {
+      "by_boundary": 0,
+      "lost": 0,
+      "n": 1112,
+      "recover": 716,
+      "rule_by_boundary": 271,
+      "rule_wins": 1099,
+      "rule_within24": 1098,
+      "rule_within8": 876,
+      "weight": 383,
+      "wins": 383,
+      "within24": 4,
+      "within8": 0
+    },
+    "arrivals": {
+      "by_boundary": 1249,
+      "lost": 0,
+      "n": 7592,
+      "recover": 3765,
+      "rule_by_boundary": 3375,
+      "rule_wins": 7515,
+      "rule_within24": 7513,
+      "rule_within8": 6211,
+      "weight": 3750,
+      "wins": 3750,
+      "within24": 1758,
+      "within8": 1411
+    },
+    "audit": {
+      "actions": 3260909,
+      "bad": 2814,
+      "bad_flipped_final": 0,
+      "bad_flipped_norm": 0,
+      "bad_mass": 2.5673218790185053,
+      "bad_pos_negtd": 0,
+      "bad_rawpos": 0,
+      "bad_rpos": 0,
+      "bad_slots": 39548,
+      "bad_tdpos": 0,
+      "bad_trained": 791,
+      "bad_trained_failed": 0,
+      "bad_won": 791,
+      "batches": 384,
+      "decisions": 413376,
+      "drop90": 5421,
+      "episodes": 12288,
+      "fargoal": 447,
+      "high": 23068,
+      "nonterminal": 401088,
+      "over_n": 1698,
+      "paid90_n": 1,
+      "posdrop": 6286,
+      "positive": 179922,
+      "severe_n": 577,
+      "stall": 6460,
+      "stall_mass": 5.457194692038495,
+      "stall_rpos": 0,
+      "stall_slots": 79848,
+      "stall_trained": 1597,
+      "strict": 18805,
+      "strict_rpos": 0,
+      "wins": 4259
+    },
+    "coverage": {
+      "ever": 8124,
+      "only_terminal_hit": 509,
+      "timeout90": 3865
+    },
+    "forks": 3758,
+    "strata": {
+      "conflict": {
+        "hold": {
+          "both": 84,
+          "higher_r": 78,
+          "higher_r_both": 76,
+          "higher_r_neither": 2,
+          "median_extra_steps_if_both": 4.0,
+          "neither": 2
+        },
+        "n": 86,
+        "positive_weight": 11,
+        "rule": {
+          "both": 84,
+          "higher_r": 18,
+          "higher_r_both": 18,
+          "median_extra_steps_if_both": 11.0,
+          "neither": 1,
+          "other_only": 1
+        },
+        "wins": 11
+      },
+      "harm": {
+        "hold": {
+          "both": 667,
+          "higher_r": 124,
+          "higher_r_both": 124,
+          "median_extra_steps_if_both": 2
+        },
+        "n": 667,
+        "positive_weight": 667,
+        "rule": {
+          "both": 667,
+          "median_extra_steps_if_both": 10
+        },
+        "wins": 667
+      },
+      "late": {
+        "hold": {
+          "alt_r_nonpositive": 80,
+          "both": 1037,
+          "higher_r": 1378,
+          "higher_r_both": 895,
+          "higher_r_logged_only": 96,
+          "higher_r_neither": 299,
+          "higher_r_other_only": 88,
+          "logged_only": 106,
+          "median_extra_steps_if_both": -1,
+          "neither": 335,
+          "other_only": 96,
+          "positive_weight": 0,
+          "rule_also_wins": 87,
+          "same_suffix_confirmed": 1,
+          "strictly_failed_in_archive": 88
+        },
+        "n": 1574,
+        "positive_weight": 140,
+        "rule": {
+          "alt_r_nonpositive": 0,
+          "both": 1130,
+          "higher_r": 70,
+          "higher_r_both": 46,
+          "higher_r_logged_only": 3,
+          "higher_r_neither": 11,
+          "higher_r_other_only": 10,
+          "logged_only": 13,
+          "median_extra_steps_if_both": 7.0,
+          "neither": 103,
+          "other_only": 328,
+          "positive_weight": 0,
+          "rule_also_wins": 10,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 10
+        },
+        "suffix": {
+          "inversions": 23,
+          "trials": 1434,
+          "won": 32
+        },
+        "wins": 140
+      },
+      "mix": {
+        "hold": {
+          "both": 1,
+          "higher_r": 1,
+          "higher_r_both": 1,
+          "median_extra_steps_if_both": 0
+        },
+        "n": 1,
+        "positive_weight": 1,
+        "rule": {
+          "both": 1,
+          "median_extra_steps_if_both": 1
+        },
+        "wins": 1
+      },
+      "peak": {
+        "hold": {
+          "alt_r_nonpositive": 19,
+          "both": 1424,
+          "higher_r": 1393,
+          "higher_r_both": 1333,
+          "higher_r_logged_only": 2,
+          "higher_r_neither": 32,
+          "higher_r_other_only": 26,
+          "logged_only": 2,
+          "median_extra_steps_if_both": 4.0,
+          "neither": 37,
+          "other_only": 28,
+          "positive_weight": 0,
+          "rule_also_wins": 26,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 26
+        },
+        "n": 1491,
+        "positive_weight": 469,
+        "rule": {
+          "both": 1426,
+          "higher_r": 8,
+          "higher_r_both": 8,
+          "median_extra_steps_if_both": 12.0,
+          "neither": 11,
+          "other_only": 54
+        },
+        "wins": 469
+      }
+    },
+    "tail_signs": {
+      "all_n": 4434,
+      "all_negative": 2036,
+      "all_positive_weight": 711,
+      "all_rule_finishes": 452,
+      "all_rule_finishes_and_weight": 183,
+      "all_rule_finishes_weight_and_timed_out": 0,
+      "slip_n": 1112,
+      "slip_negative": 1112,
+      "slip_positive_weight": 383,
+      "slip_rule_finishes": 271,
+      "slip_rule_finishes_and_weight": 109,
+      "slip_rule_finishes_weight_and_timed_out": 0
+    }
+  },
+  "C_1_72": {
+    "arrival_slips": {
+      "by_boundary": 0,
+      "lost": 0,
+      "n": 867,
+      "recover": 577,
+      "rule_by_boundary": 191,
+      "rule_wins": 862,
+      "rule_within24": 861,
+      "rule_within8": 698,
+      "weight": 239,
+      "wins": 285,
+      "within24": 1,
+      "within8": 0
+    },
+    "arrivals": {
+      "by_boundary": 1053,
+      "lost": 2,
+      "n": 5852,
+      "recover": 2825,
+      "rule_by_boundary": 2592,
+      "rule_wins": 5770,
+      "rule_within24": 5768,
+      "rule_within8": 4837,
+      "weight": 2576,
+      "wins": 2947,
+      "within24": 1450,
+      "within8": 1169
+    },
+    "audit": {
+      "actions": 2422450,
+      "bad": 2231,
+      "bad_flipped_final": 0,
+      "bad_flipped_norm": 0,
+      "bad_mass": 1.8427046427587048,
+      "bad_pos_negtd": 0,
+      "bad_rawpos": 0,
+      "bad_rpos": 0,
+      "bad_slots": 25850,
+      "bad_tdpos": 0,
+      "bad_trained": 517,
+      "bad_trained_failed": 0,
+      "bad_won": 613,
+      "batches": 288,
+      "decisions": 307106,
+      "drop90": 4348,
+      "episodes": 9216,
+      "fargoal": 351,
+      "high": 16388,
+      "nonterminal": 297890,
+      "over_n": 1344,
+      "paid90_n": 1,
+      "posdrop": 4893,
+      "positive": 133971,
+      "severe_n": 379,
+      "stall": 3816,
+      "stall_mass": 2.8666674597498147,
+      "stall_rpos": 0,
+      "stall_slots": 41500,
+      "stall_trained": 830,
+      "strict": 14771,
+      "strict_rpos": 0,
+      "wins": 3349
+    },
+    "coverage": {
+      "ever": 6265,
+      "only_terminal_hit": 402,
+      "timeout90": 2916
+    },
+    "forks": 2834,
+    "strata": {
+      "conflict": {
+        "hold": {
+          "alt_r_nonpositive": 1,
+          "both": 70,
+          "higher_r": 67,
+          "higher_r_both": 63,
+          "higher_r_neither": 3,
+          "higher_r_other_only": 1,
+          "median_extra_steps_if_both": 4.5,
+          "neither": 3,
+          "other_only": 1,
+          "positive_weight": 0,
+          "rule_also_wins": 1,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 1
+        },
+        "n": 74,
+        "positive_weight": 12,
+        "rule": {
+          "alt_r_nonpositive": 1,
+          "both": 70,
+          "higher_r": 10,
+          "higher_r_both": 9,
+          "higher_r_other_only": 1,
+          "median_extra_steps_if_both": 12.0,
+          "neither": 2,
+          "other_only": 2,
+          "positive_weight": 0,
+          "rule_also_wins": 1,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 1
+        },
+        "wins": 16
+      },
+      "harm": {
+        "hold": {
+          "both": 449,
+          "higher_r": 105,
+          "higher_r_both": 105,
+          "median_extra_steps_if_both": 3
+        },
+        "n": 449,
+        "positive_weight": 449,
+        "rule": {
+          "both": 449,
+          "median_extra_steps_if_both": 10
+        },
+        "wins": 449
+      },
+      "late": {
+        "hold": {
+          "alt_r_nonpositive": 63,
+          "both": 753,
+          "higher_r": 1068,
+          "higher_r_both": 672,
+          "higher_r_logged_only": 90,
+          "higher_r_neither": 233,
+          "higher_r_other_only": 73,
+          "logged_only": 96,
+          "median_extra_steps_if_both": -1,
+          "neither": 264,
+          "other_only": 77,
+          "positive_weight": 3,
+          "rule_also_wins": 73,
+          "same_suffix_confirmed": 1,
+          "strictly_failed_in_archive": 70
+        },
+        "n": 1190,
+        "positive_weight": 75,
+        "rule": {
+          "alt_r_nonpositive": 0,
+          "both": 840,
+          "higher_r": 52,
+          "higher_r_both": 34,
+          "higher_r_logged_only": 1,
+          "higher_r_neither": 7,
+          "higher_r_other_only": 10,
+          "logged_only": 9,
+          "median_extra_steps_if_both": 7.0,
+          "neither": 76,
+          "other_only": 265,
+          "positive_weight": 0,
+          "rule_also_wins": 10,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 10
+        },
+        "suffix": {
+          "inversions": 13,
+          "trials": 1104,
+          "won": 23
+        },
+        "wins": 86
+      },
+      "mix": {
+        "hold": {
+          "both": 1,
+          "higher_r": 1,
+          "higher_r_both": 1,
+          "median_extra_steps_if_both": -2
+        },
+        "n": 1,
+        "positive_weight": 0,
+        "rule": {
+          "both": 1,
+          "median_extra_steps_if_both": 6
+        },
+        "wins": 0
+      },
+      "peak": {
+        "hold": {
+          "alt_r_nonpositive": 12,
+          "both": 1115,
+          "higher_r": 1108,
+          "higher_r_both": 1054,
+          "higher_r_logged_only": 2,
+          "higher_r_neither": 35,
+          "higher_r_other_only": 17,
+          "logged_only": 2,
+          "median_extra_steps_if_both": 4,
+          "neither": 35,
+          "other_only": 18,
+          "positive_weight": 0,
+          "rule_also_wins": 17,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 17
+        },
+        "n": 1170,
+        "positive_weight": 289,
+        "rule": {
+          "both": 1117,
+          "higher_r": 4,
+          "higher_r_both": 4,
+          "median_extra_steps_if_both": 12,
+          "neither": 8,
+          "other_only": 45
+        },
+        "wins": 348
+      }
+    },
+    "tail_signs": {
+      "all_n": 3412,
+      "all_negative": 1605,
+      "all_positive_weight": 477,
+      "all_rule_finishes": 353,
+      "all_rule_finishes_and_weight": 114,
+      "all_rule_finishes_weight_and_timed_out": 0,
+      "slip_n": 867,
+      "slip_negative": 866,
+      "slip_positive_weight": 239,
+      "slip_rule_finishes": 191,
+      "slip_rule_finishes_and_weight": 55,
+      "slip_rule_finishes_weight_and_timed_out": 0
+    }
+  },
+  "FPO_1_96": {
+    "arrival_slips": {
+      "by_boundary": 0,
+      "lost": 0,
+      "n": 1051,
+      "recover": 709,
+      "rule_by_boundary": 218,
+      "rule_wins": 1039,
+      "rule_within24": 1039,
+      "rule_within8": 822,
+      "weight": 343,
+      "wins": 330,
+      "within24": 3,
+      "within8": 0
+    },
+    "arrivals": {
+      "by_boundary": 1366,
+      "lost": 1,
+      "n": 7508,
+      "recover": 3742,
+      "rule_by_boundary": 3377,
+      "rule_wins": 7416,
+      "rule_within24": 7415,
+      "rule_within8": 6179,
+      "weight": 3729,
+      "wins": 3675,
+      "within24": 1891,
+      "within8": 1497
+    },
+    "audit": {
+      "actions": 3248438,
+      "bad": 2984,
+      "bad_flipped_final": 631,
+      "bad_flipped_norm": 2,
+      "bad_mass": 0.0,
+      "bad_pos_negtd": 708,
+      "bad_rawpos": 749,
+      "bad_rpos": 0,
+      "bad_slots": 0,
+      "bad_tdpos": 201,
+      "bad_trained": 751,
+      "bad_trained_failed": 1,
+      "bad_won": 750,
+      "batches": 384,
+      "decisions": 411765,
+      "drop90": 5513,
+      "episodes": 12288,
+      "fargoal": 415,
+      "high": 25188,
+      "nonterminal": 399477,
+      "over_n": 1490,
+      "paid90_n": 1,
+      "posdrop": 6208,
+      "positive": 175603,
+      "severe_n": 504,
+      "stall": 7843,
+      "stall_mass": 0.0,
+      "stall_rpos": 0,
+      "stall_slots": 0,
+      "stall_trained": 1650,
+      "strict": 17594,
+      "strict_rpos": 0,
+      "wins": 4186
+    },
+    "coverage": {
+      "ever": 8034,
+      "only_terminal_hit": 511,
+      "timeout90": 3848
+    },
+    "forks": 3439,
+    "strata": {
+      "conflict": {
+        "hold": {
+          "alt_r_nonpositive": 1,
+          "both": 71,
+          "higher_r": 62,
+          "higher_r_both": 61,
+          "higher_r_other_only": 1,
+          "median_extra_steps_if_both": 4,
+          "other_only": 1,
+          "positive_weight": 0,
+          "rule_also_wins": 1,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 1
+        },
+        "n": 72,
+        "positive_weight": 26,
+        "rule": {
+          "both": 71,
+          "higher_r": 13,
+          "higher_r_both": 13,
+          "median_extra_steps_if_both": 13,
+          "other_only": 1
+        },
+        "wins": 18
+      },
+      "harm": {
+        "hold": {
+          "both": 628,
+          "higher_r": 173,
+          "higher_r_both": 173,
+          "median_extra_steps_if_both": 2.0
+        },
+        "n": 628,
+        "positive_weight": 628,
+        "rule": {
+          "both": 628,
+          "median_extra_steps_if_both": 10.0
+        },
+        "wins": 627
+      },
+      "late": {
+        "hold": {
+          "alt_r_nonpositive": 96,
+          "both": 959,
+          "higher_r": 1273,
+          "higher_r_both": 815,
+          "higher_r_logged_only": 90,
+          "higher_r_neither": 266,
+          "higher_r_other_only": 102,
+          "logged_only": 102,
+          "median_extra_steps_if_both": -1,
+          "neither": 303,
+          "other_only": 110,
+          "positive_weight": 2,
+          "rule_also_wins": 100,
+          "same_suffix_confirmed": 1,
+          "strictly_failed_in_archive": 100
+        },
+        "n": 1474,
+        "positive_weight": 104,
+        "rule": {
+          "alt_r_nonpositive": 0,
+          "both": 1046,
+          "higher_r": 62,
+          "higher_r_both": 44,
+          "higher_r_logged_only": 3,
+          "higher_r_neither": 9,
+          "higher_r_other_only": 6,
+          "logged_only": 15,
+          "median_extra_steps_if_both": 7.0,
+          "neither": 102,
+          "other_only": 311,
+          "positive_weight": 1,
+          "rule_also_wins": 6,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 5
+        },
+        "suffix": {
+          "inversions": 22,
+          "trials": 1370,
+          "won": 31
+        },
+        "wins": 104
+      },
+      "mix": {
+        "hold": {
+          "both": 1,
+          "higher_r": 1,
+          "higher_r_both": 1,
+          "median_extra_steps_if_both": 4
+        },
+        "n": 1,
+        "positive_weight": 0,
+        "rule": {
+          "both": 1,
+          "median_extra_steps_if_both": 12
+        },
+        "wins": 0
+      },
+      "peak": {
+        "hold": {
+          "alt_r_nonpositive": 25,
+          "both": 1262,
+          "higher_r": 1274,
+          "higher_r_both": 1199,
+          "higher_r_logged_only": 1,
+          "higher_r_neither": 41,
+          "higher_r_other_only": 33,
+          "logged_only": 2,
+          "median_extra_steps_if_both": 4.0,
+          "neither": 42,
+          "other_only": 33,
+          "positive_weight": 0,
+          "rule_also_wins": 32,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 33
+        },
+        "n": 1339,
+        "positive_weight": 385,
+        "rule": {
+          "both": 1263,
+          "higher_r": 5,
+          "higher_r_both": 5,
+          "logged_only": 1,
+          "median_extra_steps_if_both": 11,
+          "neither": 10,
+          "other_only": 65
+        },
+        "wins": 372
+      }
+    },
+    "tail_signs": {
+      "all_n": 4306,
+      "all_negative": 1908,
+      "all_positive_weight": 645,
+      "all_rule_finishes": 385,
+      "all_rule_finishes_and_weight": 140,
+      "all_rule_finishes_weight_and_timed_out": 3,
+      "slip_n": 1051,
+      "slip_negative": 1050,
+      "slip_positive_weight": 343,
+      "slip_rule_finishes": 217,
+      "slip_rule_finishes_and_weight": 85,
+      "slip_rule_finishes_weight_and_timed_out": 2
+    }
+  },
+  "pooled": {
+    "arrival_slips": {
+      "by_boundary": 0,
+      "lost": 0,
+      "n": 3030,
+      "recover": 2002,
+      "rule_by_boundary": 680,
+      "rule_wins": 3000,
+      "rule_within24": 2998,
+      "rule_within8": 2396,
+      "weight": 965,
+      "wins": 998,
+      "within24": 8,
+      "within8": 0
+    },
+    "arrivals": {
+      "by_boundary": 3668,
+      "lost": 3,
+      "n": 20952,
+      "recover": 10332,
+      "rule_by_boundary": 9344,
+      "rule_wins": 20701,
+      "rule_within24": 20696,
+      "rule_within8": 17227,
+      "weight": 10055,
+      "wins": 10372,
+      "within24": 5099,
+      "within8": 4077
+    },
+    "audit": {
+      "actions": 8931797,
+      "bad": 8029,
+      "bad_flipped_final": 631,
+      "bad_flipped_norm": 2,
+      "bad_mass": 4.4100265217772145,
+      "bad_pos_negtd": 708,
+      "bad_rawpos": 749,
+      "bad_rpos": 0,
+      "bad_slots": 65398,
+      "bad_tdpos": 201,
+      "bad_trained": 2059,
+      "bad_trained_failed": 1,
+      "bad_won": 2154,
+      "batches": 1056,
+      "decisions": 1132247,
+      "drop90": 15282,
+      "episodes": 33792,
+      "fargoal": 1213,
+      "high": 64644,
+      "nonterminal": 1098455,
+      "over_n": 4532,
+      "paid90_n": 3,
+      "posdrop": 17387,
+      "positive": 489496,
+      "severe_n": 1460,
+      "stall": 18119,
+      "stall_mass": 8.323862151788306,
+      "stall_rpos": 0,
+      "stall_slots": 121348,
+      "stall_trained": 4077,
+      "strict": 51170,
+      "strict_rpos": 0,
+      "wins": 11794
+    },
+    "coverage": {
+      "ever": 22423,
+      "only_terminal_hit": 1422,
+      "timeout90": 10629
+    },
+    "forks": 10031,
+    "strata": {
+      "conflict": {
+        "hold": {
+          "alt_r_nonpositive": 2,
+          "both": 225,
+          "higher_r": 207,
+          "higher_r_both": 200,
+          "higher_r_neither": 5,
+          "higher_r_other_only": 2,
+          "median_extra_steps_if_both": 4,
+          "neither": 5,
+          "other_only": 2,
+          "positive_weight": 0,
+          "rule_also_wins": 2,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 2
+        },
+        "n": 232,
+        "positive_weight": 49,
+        "rule": {
+          "alt_r_nonpositive": 1,
+          "both": 225,
+          "higher_r": 41,
+          "higher_r_both": 40,
+          "higher_r_other_only": 1,
+          "median_extra_steps_if_both": 12,
+          "neither": 3,
+          "other_only": 4,
+          "positive_weight": 0,
+          "rule_also_wins": 1,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 1
+        },
+        "wins": 45
+      },
+      "harm": {
+        "hold": {
+          "both": 1744,
+          "higher_r": 402,
+          "higher_r_both": 402,
+          "median_extra_steps_if_both": 2.0
+        },
+        "n": 1744,
+        "positive_weight": 1744,
+        "rule": {
+          "both": 1744,
+          "median_extra_steps_if_both": 10.0
+        },
+        "wins": 1743
+      },
+      "late": {
+        "hold": {
+          "alt_r_nonpositive": 239,
+          "both": 2749,
+          "higher_r": 3719,
+          "higher_r_both": 2382,
+          "higher_r_logged_only": 276,
+          "higher_r_neither": 798,
+          "higher_r_other_only": 263,
+          "logged_only": 304,
+          "median_extra_steps_if_both": -1,
+          "neither": 902,
+          "other_only": 283,
+          "positive_weight": 5,
+          "rule_also_wins": 260,
+          "same_suffix_confirmed": 3,
+          "strictly_failed_in_archive": 258
+        },
+        "n": 4238,
+        "positive_weight": 319,
+        "rule": {
+          "alt_r_nonpositive": 0,
+          "both": 3016,
+          "higher_r": 184,
+          "higher_r_both": 124,
+          "higher_r_logged_only": 7,
+          "higher_r_neither": 27,
+          "higher_r_other_only": 26,
+          "logged_only": 37,
+          "median_extra_steps_if_both": 7.0,
+          "neither": 281,
+          "other_only": 904,
+          "positive_weight": 1,
+          "rule_also_wins": 26,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 25
+        },
+        "suffix": {
+          "inversions": 58,
+          "trials": 3908,
+          "won": 86
+        },
+        "wins": 330
+      },
+      "mix": {
+        "hold": {
+          "both": 3,
+          "higher_r": 3,
+          "higher_r_both": 3,
+          "median_extra_steps_if_both": 0
+        },
+        "n": 3,
+        "positive_weight": 1,
+        "rule": {
+          "both": 3,
+          "median_extra_steps_if_both": 6
+        },
+        "wins": 1
+      },
+      "peak": {
+        "hold": {
+          "alt_r_nonpositive": 56,
+          "both": 3801,
+          "higher_r": 3775,
+          "higher_r_both": 3586,
+          "higher_r_logged_only": 5,
+          "higher_r_neither": 108,
+          "higher_r_other_only": 76,
+          "logged_only": 6,
+          "median_extra_steps_if_both": 4,
+          "neither": 114,
+          "other_only": 79,
+          "positive_weight": 0,
+          "rule_also_wins": 75,
+          "same_suffix_confirmed": 0,
+          "strictly_failed_in_archive": 76
+        },
+        "n": 4000,
+        "positive_weight": 1143,
+        "rule": {
+          "both": 3806,
+          "higher_r": 17,
+          "higher_r_both": 17,
+          "logged_only": 1,
+          "median_extra_steps_if_both": 12.0,
+          "neither": 29,
+          "other_only": 164
+        },
+        "wins": 1189
+      }
+    },
+    "tail_signs": {
+      "all_n": 12152,
+      "all_negative": 5549,
+      "all_positive_weight": 1833,
+      "all_rule_finishes": 1190,
+      "all_rule_finishes_and_weight": 437,
+      "all_rule_finishes_weight_and_timed_out": 3,
+      "slip_n": 3030,
+      "slip_negative": 3028,
+      "slip_positive_weight": 965,
+      "slip_rule_finishes": 679,
+      "slip_rule_finishes_and_weight": 249,
+      "slip_rule_finishes_weight_and_timed_out": 2
+    }
+  }
+}
