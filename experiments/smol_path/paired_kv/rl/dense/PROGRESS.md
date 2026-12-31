@@ -2,7 +2,7 @@
 
 [Reward design](README.md) · [Offline audit](AUDIT.md) · [Terminal-only reference](../D_PROGRESS.md)
 
-In progress. Verified 282/384 training batches and 800/2,000 clean evaluation episodes.
+In progress. Verified 294/384 training batches and 1,200/2,000 clean evaluation episodes.
 
 ![Learning and matched closed-loop performance](dense.png)
 
@@ -12,10 +12,10 @@ Only the reward changes from the matching terminal-only run. Drep redraws the ex
 
 | Fit | Rounds | Episodes | Success | Peak | Conversion | Feedback | Brier | ECE | Seconds per round¹ | Reload |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| D-1000 | 70 | 2,240 | 33.6% | 80.77% | 86/170 (50.6%) | 51.5% | 0.1916 | 7.20% | 101.1 | yes |
-| Drep-1000 | 70 | 2,240 | 30.9% | 80.99% | 79/163 (48.5%) | 49.9% | 0.1845 | 7.74% | 100.1 | yes |
-| D-2000 | 71 | 2,272 | 28.1% | 77.52% | 72/147 (49.0%) | 51.1% | 0.1646 | 7.55% | 101.0 | yes |
-| Drep-2000 | 71 | 2,272 | 36.7% | 81.78% | 94/169 (55.6%) | 52.8% | 0.2034 | 7.65% | 100.4 | yes |
+| D-1000 | 73 | 2,336 | 30.1% | 81.66% | 77/168 (45.8%) | 52.3% | 0.1740 | 7.70% | 101.1 | yes |
+| Drep-1000 | 73 | 2,336 | 28.1% | 80.24% | 72/160 (45.0%) | 49.4% | 0.1691 | 9.25% | 100.6 | yes |
+| D-2000 | 74 | 2,368 | 29.3% | 80.50% | 75/154 (48.7%) | 52.9% | 0.1682 | 4.91% | 100.6 | yes |
+| Drep-2000 | 74 | 2,368 | 38.3% | 83.91% | 98/179 (54.7%) | 53.5% | 0.2120 | 6.43% | 100.6 | yes |
 
 ¹ Includes simulation, replay, archiving and updates. Excludes checkpointing and clean evaluation. Conversion counts successful episodes among those reaching 90% coverage. Feedback counts absolute process rewards above 0.001 outside terminal intervals. Brier and calibration error use decision-weighted pre-update predictions in success units.
 
@@ -23,10 +23,10 @@ Only the reward changes from the matching terminal-only run. Drep redraws the ex
 
 | Fit | False wins | Rewarded worse poses | Paid retreats after 90% | Flat intervals after 90% | Largest return residual |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| D-1000 | 0 | 0 | 0/1104 | 2985/4635 | 2.22e-16 |
-| Drep-1000 | 0 | 0 | 0/1030 | 3233/4835 | 2.22e-16 |
-| D-2000 | 0 | 0 | 0/1107 | 2905/4551 | 3.33e-16 |
-| Drep-2000 | 0 | 0 | 0/1085 | 2612/4226 | 2.22e-16 |
+| D-1000 | 0 | 0 | 0/1149 | 3102/4826 | 2.22e-16 |
+| Drep-1000 | 0 | 0 | 0/1062 | 3356/5016 | 2.22e-16 |
+| D-2000 | 0 | 0 | 0/1150 | 3017/4721 | 3.33e-16 |
+| Drep-2000 | 0 | 0 | 0/1172 | 2825/4572 | 2.22e-16 |
 
 A false win is a disagreement between the sign of total return and simulator success. A worse pose loses over 0.1 coverage point while neither position nor angle improves. The retreat and flat counts only cover nonterminal decision intervals. Paid retreats lose over 0.1 point from at least 90% coverage and still collect positive credit. Flat intervals have unchanged endpoint coverage within 1e−10. The balance check compares total reward plus reset potential against true success. Zero violations cannot rule out every learned shortcut.
 
@@ -46,6 +46,10 @@ No added action jitter. Success requires coverage strictly above 95%. Retention 
 | 48 | Drep-1000 | 41/100 | 81.26% | 41/70 (58.6%) | 18 | 28 | 23 | -2 pp | -5 pp |
 | 48 | D-2000 | 38/100 | 79.04% | 38/63 (60.3%) | 19 | 25 | 19 | +0 pp | -6 pp |
 | 48 | Drep-2000 | 44/100 | 79.92% | 44/71 (62.0%) | 25 | 19 | 19 | +4 pp | +0 pp |
+| 72 | D-1000 | 30/100 | 79.65% | 30/65 (46.2%) | 18 | 28 | 12 | -5 pp | -16 pp |
+| 72 | Drep-1000 | 29/100 | 79.68% | 29/59 (49.2%) | 14 | 32 | 15 | -2 pp | -17 pp |
+| 72 | D-2000 | 38/100 | 78.25% | 38/60 (63.3%) | 23 | 21 | 15 | -5 pp | -6 pp |
+| 72 | Drep-2000 | 29/100 | 76.00% | 29/57 (50.9%) | 18 | 26 | 11 | -2 pp | -15 pp |
 
 | Round | Paired comparison | Success change in pp [95%] | Peak change in pp [95%] |
 | ---: | --- | ---: | ---: |
@@ -57,6 +61,10 @@ No added action jitter. Success requires coverage strictly above 95%. Retention 
 | 48 | Dense D vs SFT | -7.00 [-16.00, +2.00] | -0.05 [-3.70, +3.69] |
 | 48 | Dense Drep vs terminal Drep | +1.00 [-8.00, +9.50] | -2.52 [-6.10, +1.11] |
 | 48 | Dense Drep vs SFT | -2.50 [-11.50, +7.00] | -0.52 [-4.10, +3.09] |
+| 72 | Dense D vs terminal D | -5.00 [-13.00, +3.00] | -1.85 [-5.63, +1.98] |
+| 72 | Dense D vs SFT | -11.00 [-19.50, -2.50] | -2.16 [-6.34, +2.16] |
+| 72 | Dense Drep vs terminal Drep | -2.00 [-10.50, +6.50] | -4.23 [-7.99, -0.53] |
+| 72 | Dense Drep vs SFT | -16.00 [-25.00, -7.50] | -3.27 [-6.77, +0.27] |
 
 ## Reserved starts
 
