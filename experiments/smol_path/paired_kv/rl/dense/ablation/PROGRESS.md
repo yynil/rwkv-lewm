@@ -2,11 +2,22 @@
 
 [Protocol](README.md) · [Dense control](../PROGRESS.md) · [Near-goal diagnosis](../near_goal/README.md)
 
-Verified 0/768 new training batches and 4400/8800 clean evaluation episodes.
+Verified 19/768 new training batches and 4800/8800 clean evaluation episodes.
 
 In progress.
 
 ![Matched fixed-start results](ablation.png)
+
+## Training with action noise
+
+The last eight completed rounds per fit are shown separately from clean control.
+
+| λ | Fit | Updates | Wins | Conversion | Peak | Sample s | Update s | Peak MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.80 | D-1000 | 4/96 | 46/128 (35.9%) | 46/90 (51.1%) | 80.7% | 80.9 | 22.6 | 12416 |
+| 0.80 | D-2000 | 5/96 | 79/160 (49.4%) | 79/122 (64.8%) | 84.6% | 77.3 | 22.0 | 12416 |
+| 0.80 | Drep-1000 | 5/96 | 49/160 (30.6%) | 49/107 (45.8%) | 79.8% | 78.6 | 22.1 | 12416 |
+| 0.80 | Drep-2000 | 5/96 | 68/160 (42.5%) | 68/122 (55.7%) | 85.6% | 77.9 | 22.5 | 12416 |
 
 ## Clean closed loop
 
@@ -62,9 +73,13 @@ Success requires a first hit strictly above 95%. Conversion divides wins by star
 | 0 | SFT-2000 | Fixed 8 | 42/100 | 79.50% | 42/65 (64.6%) | 16/59 (27.1%) | 38/65 (58.5%) | 33.5 |
 | 0 | SFT-2000 | Adaptive | 38/100 | 79.30% | 38/63 (60.3%) | 18/59 (30.5%) | 32/63 (50.8%) | 35.7 |
 | 96 | D-1000 | Fixed 8 · λ 0.95 | 21/100 | 75.26% | 21/42 (50.0%) | 15/37 (40.5%) | 22/42 (52.4%) | 35.9 |
+| 96 | D-1000 | Adaptive · λ 0.95 | 15/100 | 75.24% | 15/42 (35.7%) | 22/37 (59.5%) | 21/42 (50.0%) | 37.3 |
 | 96 | D-2000 | Fixed 8 · λ 0.95 | 19/100 | 72.59% | 19/44 (43.2%) | 18/41 (43.9%) | 22/44 (50.0%) | 35.5 |
+| 96 | D-2000 | Adaptive · λ 0.95 | 14/100 | 71.96% | 14/38 (36.8%) | 18/34 (52.9%) | 20/38 (52.6%) | 37.6 |
 | 96 | Drep-1000 | Fixed 8 · λ 0.95 | 12/100 | 65.78% | 12/26 (46.2%) | 7/25 (28.0%) | 10/26 (38.5%) | 36.0 |
+| 96 | Drep-1000 | Adaptive · λ 0.95 | 7/100 | 65.60% | 7/26 (26.9%) | 10/21 (47.6%) | 12/26 (46.2%) | 37.5 |
 | 96 | Drep-2000 | Fixed 8 · λ 0.95 | 26/100 | 76.69% | 26/54 (48.1%) | 19/50 (38.0%) | 33/54 (61.1%) | 34.0 |
+| 96 | Drep-2000 | Adaptive · λ 0.95 | 24/100 | 76.72% | 24/54 (44.4%) | 23/51 (45.1%) | 33/54 (61.1%) | 37.0 |
 
 ## Paired differences
 
@@ -78,7 +93,9 @@ Each comparison subtracts the fixed 8-step control at the same round and seeds. 
 | eval | D | 48 | Adaptive · λ 0.95 | -0.5 [-7.5, +6.5] | 22 | 23 | -4.2 (118) | +18.8 (112) |
 | eval | D | 72 | Adaptive · λ 0.95 | -9.5 [-16.0, -3.0] | 15 | 34 | -13.2 (114) | +17.6 (108) |
 | eval | D | 96 | Adaptive · λ 0.95 | +0.5 [-5.5, +6.5] | 19 | 18 | +3.0 (66) | -3.4 (59) |
+| new | D | 96 | Adaptive · λ 0.95 | -5.5 [-11.5, +0.5] | 12 | 23 | -14.1 (71) | +15.6 (64) |
 | eval | Drep | 24 | Adaptive · λ 0.95 | +4.5 [-1.5, +10.5] | 28 | 19 | +7.1 (127) | +9.0 (122) |
 | eval | Drep | 48 | Adaptive · λ 0.95 | -2.5 [-9.5, +4.5] | 23 | 28 | +0.8 (129) | +20.2 (119) |
 | eval | Drep | 72 | Adaptive · λ 0.95 | -1.5 [-8.5, +6.0] | 26 | 29 | +4.0 (100) | +18.2 (88) |
 | eval | Drep | 96 | Adaptive · λ 0.95 | +0.5 [-5.0, +5.5] | 20 | 19 | +1.2 (85) | +16.5 (79) |
+| new | Drep | 96 | Adaptive · λ 0.95 | -3.5 [-9.0, +2.0] | 15 | 22 | -4.4 (68) | +12.7 (63) |
