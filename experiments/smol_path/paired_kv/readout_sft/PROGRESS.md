@@ -1,12 +1,12 @@
 # PushT · What does the action expert need?
 
-Verified 307489/320000 SFT updates and 6000/8000 closed-loop episodes.
+Verified 320000/320000 SFT updates and 6800/8000 closed-loop episodes.
 
 [Protocol and controls](README.md) · Frozen visual tower and Hybrid · Two training seeds
 
 A uses direct visual features plus layer outputs. B uses final H. C uses H and current Z. D uses only layer outputs.
 
-Completed stages are fit1000.
+Completed stages are fit1000, fit2000.
 
 ![Training loss, clipping, success and coverage](readouts.png)
 
@@ -18,10 +18,10 @@ Training curves use 250-update bins weighted by update count. The table reports 
 | B | 1000 | 40000 | 0.07140 | 0.0% | 141.2 | 6.78 |
 | C | 1000 | 40000 | 0.07035 | 0.0% | 144.0 | 6.80 |
 | D | 1000 | 40000 | 0.06740 | 0.0% | 146.5 | 6.80 |
-| A | 2000 | 36872 | 0.05408 | 0.0% | 145.7 | 6.80 |
-| B | 2000 | 36071 | 0.07042 | 0.0% | 144.4 | 6.78 |
-| C | 2000 | 37674 | 0.06928 | 0.0% | 144.8 | 6.80 |
-| D | 2000 | 36872 | 0.06817 | 0.0% | 147.0 | 6.80 |
+| A | 2000 | 40000 | 0.05347 | 0.0% | 146.2 | 6.80 |
+| B | 2000 | 40000 | 0.07125 | 0.0% | 145.8 | 6.78 |
+| C | 2000 | 40000 | 0.07023 | 0.0% | 144.6 | 6.80 |
+| D | 2000 | 40000 | 0.06743 | 0.0% | 145.8 | 6.80 |
 
 ## Fixed starts
 
@@ -89,6 +89,10 @@ Each row covers 100 starts. Peak and final coverage are episode means. Wins vs A
 | 40000 | 1000 | B | 25% | 73.2% | 65.1% | 25/56 | 16/52 | 34 | 9/28/16 |
 | 40000 | 1000 | C | 22% | 74.6% | 64.6% | 22/46 | 12/43 | 24 | 12/25/10 |
 | 40000 | 1000 | D | 16% | 72.0% | 60.2% | 16/50 | 5/47 | 31 | 6/31/10 |
+| 40000 | 2000 | A | 39% | 84.2% | 79.9% | 39/73 | 25/69 | 43 | — |
+| 40000 | 2000 | B | 24% | 72.3% | 65.2% | 24/48 | 9/44 | 24 | 12/27/12 |
+| 40000 | 2000 | C | 18% | 71.3% | 62.6% | 18/44 | 8/40 | 26 | 10/29/8 |
+| 40000 | 2000 | D | 18% | 68.8% | 60.1% | 18/40 | 9/35 | 19 | 10/29/8 |
 
 ### Paired differences at 20000 updates
 
@@ -102,6 +106,30 @@ Each row covers 100 starts. Peak and final coverage are episode means. Wins vs A
 | C − D | -1.5 [-8.5, +5.5] | +2.3 [-1.8, +6.6] |
 
 Intervals resample 100 starts, keeping both training seeds together. They do not capture uncertainty across new training seeds.
+
+### Paired differences at 40000 updates
+
+| Contrast | Success Δ pp [95%] | Peak coverage Δ pp [95%] |
+|---|---:|---:|
+| B − A | -13.5 [-23.0, -4.5] | -9.6 [-15.6, -3.8] |
+| C − A | -18.0 [-27.5, -9.5] | -9.5 [-14.2, -5.0] |
+| C − B | -4.5 [-12.5, +3.5] | +0.2 [-4.1, +4.8] |
+| D − A | -21.0 [-29.0, -13.0] | -12.0 [-17.1, -7.3] |
+| B − D | +7.5 [+0.5, +15.0] | +2.4 [-2.3, +7.0] |
+| C − D | +3.0 [-4.5, +10.5] | +2.5 [-1.3, +6.3] |
+
+Intervals resample 100 starts, keeping both training seeds together. They do not capture uncertainty across new training seeds.
+
+## Reserved starts
+
+Each row covers 100 starts. Peak and final coverage are episode means. Wins vs A show kept, lost and gained successes. A dash indicates a pending comparison.
+
+| Step | Seed | Arm | Success | Peak | Final | Won / ≥90% | Stall / eligible | Slips | Wins vs A |
+|---:|---:|---|---:|---:|---:|---:|---:|---:|---|
+| 20000 | 1000 | A | 41% | 84.4% | 79.7% | 41/74 | 19/72 | 40 | — |
+| 20000 | 1000 | B | 14% | 72.2% | 62.1% | 14/40 | 5/35 | 21 | 6/35/8 |
+| 20000 | 1000 | C | 15% | 68.5% | 59.0% | 15/41 | 10/39 | 26 | 8/33/7 |
+| 20000 | 1000 | D | 15% | 71.6% | 62.5% | 15/49 | 8/44 | 32 | 5/36/10 |
 
 All comparisons use the same initial scene and full flow noise stream for each start. SFT predicts 50 actions, executes eight and replans. Success requires coverage above 95%.
 
