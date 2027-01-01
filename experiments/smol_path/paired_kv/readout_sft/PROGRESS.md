@@ -1,6 +1,6 @@
 # PushT · What does the action expert need?
 
-Verified 60460/320000 SFT updates and 1200/8000 closed-loop episodes.
+Verified 80000/320000 SFT updates and 1200/8000 closed-loop episodes.
 
 [Protocol and controls](README.md) · Frozen visual tower and Hybrid · Two training seeds
 
@@ -14,10 +14,10 @@ Training curves use 250-update bins weighted by update count. The table reports 
 
 | Arm | Seed | Checkpoint / 40k | Loss | Clip | ms/update | Peak GiB |
 |---|---:|---:|---:|---:|---:|---:|
-| A | 1000 | 15000 | 0.06527 | 0.0% | 145.0 | 6.80 |
-| B | 1000 | 15230 | 0.09033 | 0.0% | 141.9 | 6.78 |
-| C | 1000 | 15230 | 0.08910 | 0.0% | 142.1 | 6.80 |
-| D | 1000 | 15000 | 0.08459 | 0.0% | 146.9 | 6.80 |
+| A | 1000 | 20000 | 0.06095 | 0.0% | 143.1 | 6.80 |
+| B | 1000 | 20000 | 0.08368 | 0.0% | 141.1 | 6.78 |
+| C | 1000 | 20000 | 0.08222 | 0.0% | 142.7 | 6.80 |
+| D | 1000 | 20000 | 0.07852 | 0.0% | 146.5 | 6.80 |
 | A | 2000 | 0 | — | — | — | — |
 | B | 2000 | 0 | — | — | — | — |
 | C | 2000 | 0 | — | — | — | — |
