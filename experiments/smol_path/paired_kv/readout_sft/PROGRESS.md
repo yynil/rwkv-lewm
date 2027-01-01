@@ -1,6 +1,6 @@
 # PushT · What does the action expert need?
 
-Verified 240080/320000 SFT updates and 4700/8000 closed-loop episodes.
+Verified 241722/320000 SFT updates and 4800/8000 closed-loop episodes.
 
 [Protocol and controls](README.md) · Frozen visual tower and Hybrid · Two training seeds
 
@@ -18,10 +18,10 @@ Training curves use 250-update bins weighted by update count. The table reports 
 | B | 1000 | 40000 | 0.07140 | 0.0% | 141.2 | 6.78 |
 | C | 1000 | 40000 | 0.07035 | 0.0% | 144.0 | 6.80 |
 | D | 1000 | 40000 | 0.06740 | 0.0% | 146.5 | 6.80 |
-| A | 2000 | 20040 | 0.06141 | 0.0% | 144.8 | 6.80 |
+| A | 2000 | 20841 | 0.06278 | 0.0% | 144.6 | 6.80 |
 | B | 2000 | 20000 | 0.08337 | 0.0% | 145.0 | 6.78 |
-| C | 2000 | 20040 | 0.08261 | 0.0% | 145.5 | 6.80 |
-| D | 2000 | 20000 | 0.07851 | 0.0% | 149.0 | 6.80 |
+| C | 2000 | 20841 | 0.08381 | 0.0% | 143.9 | 6.80 |
+| D | 2000 | 20040 | 0.07888 | 0.0% | 148.8 | 6.80 |
 
 ## Fixed starts
 
@@ -58,6 +58,7 @@ Each row covers 100 starts. Peak and final coverage are episode means. Wins vs A
 | 20000 | 1000 | C | 15% | 73.3% | 64.7% | 15/47 | 8/42 | 32 | 10/30/5 |
 | 20000 | 1000 | D | 19% | 74.8% | 64.4% | 19/52 | 8/47 | 35 | 8/32/11 |
 | 20000 | 2000 | A | 37% | 79.4% | 74.6% | 37/66 | 21/66 | 35 | — |
+| 20000 | 2000 | B | 23% | 69.7% | 60.9% | 23/45 | 6/40 | 26 | 10/27/13 |
 | 20000 | 2000 | C | 19% | 75.3% | 66.4% | 19/47 | 5/46 | 28 | 9/28/10 |
 | 20000 | 2000 | D | 18% | 69.2% | 59.8% | 18/42 | 6/38 | 26 | 8/29/10 |
 | 25000 | 1000 | A | 34% | 81.8% | 77.9% | 34/72 | 23/63 | 36 | — |
@@ -76,6 +77,19 @@ Each row covers 100 starts. Peak and final coverage are episode means. Wins vs A
 | 40000 | 1000 | B | 25% | 73.2% | 65.1% | 25/56 | 16/52 | 34 | 9/28/16 |
 | 40000 | 1000 | C | 22% | 74.6% | 64.6% | 22/46 | 12/43 | 24 | 12/25/10 |
 | 40000 | 1000 | D | 16% | 72.0% | 60.2% | 16/50 | 5/47 | 31 | 6/31/10 |
+
+### Paired differences at 20000 updates
+
+| Contrast | Success Δ pp [95%] | Peak coverage Δ pp [95%] |
+|---|---:|---:|
+| B − A | -16.0 [-24.5, -7.0] | -8.2 [-13.4, -3.5] |
+| C − A | -21.5 [-29.0, -14.0] | -4.1 [-9.0, +0.7] |
+| C − B | -5.5 [-14.5, +3.0] | +4.1 [+0.2, +8.2] |
+| D − A | -20.0 [-28.5, -11.5] | -6.4 [-11.6, -1.3] |
+| B − D | +4.0 [-4.5, +12.5] | -1.8 [-6.4, +3.1] |
+| C − D | -1.5 [-8.5, +5.5] | +2.3 [-1.8, +6.6] |
+
+Intervals resample 100 starts, keeping both training seeds together. They do not capture uncertainty across new training seeds.
 
 All comparisons use the same initial scene and full flow noise stream for each start. SFT predicts 50 actions, executes eight and replans. Success requires coverage above 95%.
 
