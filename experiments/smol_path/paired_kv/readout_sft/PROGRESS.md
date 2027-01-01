@@ -1,12 +1,12 @@
 # PushT · What does the action expert need?
 
-Verified 320000/320000 SFT updates and 6800/8000 closed-loop episodes.
+Verified 320000/320000 SFT updates and 7600/8000 closed-loop episodes.
 
 [Protocol and controls](README.md) · Frozen visual tower and Hybrid · Two training seeds
 
 A uses direct visual features plus layer outputs. B uses final H. C uses H and current Z. D uses only layer outputs.
 
-Completed stages are fit1000, fit2000.
+Completed stages are fit1000, fit2000, test1000.
 
 ![Training loss, clipping, success and coverage](readouts.png)
 
@@ -130,6 +130,27 @@ Each row covers 100 starts. Peak and final coverage are episode means. Wins vs A
 | 20000 | 1000 | B | 14% | 72.2% | 62.1% | 14/40 | 5/35 | 21 | 6/35/8 |
 | 20000 | 1000 | C | 15% | 68.5% | 59.0% | 15/41 | 10/39 | 26 | 8/33/7 |
 | 20000 | 1000 | D | 15% | 71.6% | 62.5% | 15/49 | 8/44 | 32 | 5/36/10 |
+| 20000 | 2000 | A | 33% | 82.0% | 75.1% | 33/70 | 15/67 | 45 | — |
+| 20000 | 2000 | B | 18% | 70.1% | 59.5% | 18/36 | 6/35 | 18 | 9/24/9 |
+| 20000 | 2000 | C | 17% | 69.9% | 60.6% | 17/41 | 7/38 | 27 | 11/22/6 |
+| 20000 | 2000 | D | 13% | 72.7% | 61.4% | 13/43 | 10/38 | 26 | 2/31/11 |
+| 40000 | 1000 | A | 31% | 79.9% | 74.0% | 31/61 | 13/53 | 31 | — |
+| 40000 | 1000 | B | 15% | 72.7% | 62.4% | 15/42 | 4/35 | 28 | 7/24/8 |
+| 40000 | 1000 | C | 19% | 77.4% | 67.2% | 19/51 | 10/44 | 35 | 8/23/11 |
+| 40000 | 1000 | D | 22% | 71.1% | 62.9% | 22/42 | 5/33 | 22 | 7/24/15 |
+
+### Paired differences at 20000 updates
+
+| Contrast | Success Δ pp [95%] | Peak coverage Δ pp [95%] |
+|---|---:|---:|
+| B − A | -21.0 [-28.5, -14.0] | -12.0 [-17.3, -7.0] |
+| C − A | -21.0 [-28.5, -14.0] | -14.0 [-18.4, -9.7] |
+| C − B | +0.0 [-6.0, +6.0] | -2.0 [-6.6, +2.8] |
+| D − A | -23.0 [-31.5, -14.5] | -11.1 [-15.7, -6.6] |
+| B − D | +2.0 [-4.0, +8.0] | -1.0 [-5.8, +3.6] |
+| C − D | +2.0 [-4.5, +9.0] | -3.0 [-7.6, +1.7] |
+
+Intervals resample 100 starts, keeping both training seeds together. They do not capture uncertainty across new training seeds.
 
 All comparisons use the same initial scene and full flow noise stream for each start. SFT predicts 50 actions, executes eight and replans. Success requires coverage above 95%.
 
