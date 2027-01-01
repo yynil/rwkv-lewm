@@ -1,6 +1,6 @@
 # PushT · What does the action expert need?
 
-Verified 60230/320000 SFT updates and 1100/8000 closed-loop episodes.
+Verified 60460/320000 SFT updates and 1200/8000 closed-loop episodes.
 
 [Protocol and controls](README.md) · Frozen visual tower and Hybrid · Two training seeds
 
@@ -16,7 +16,7 @@ Training curves use 250-update bins weighted by update count. The table reports 
 |---|---:|---:|---:|---:|---:|---:|
 | A | 1000 | 15000 | 0.06527 | 0.0% | 145.0 | 6.80 |
 | B | 1000 | 15230 | 0.09033 | 0.0% | 141.9 | 6.78 |
-| C | 1000 | 15000 | 0.08871 | 0.0% | 143.1 | 6.80 |
+| C | 1000 | 15230 | 0.08910 | 0.0% | 142.1 | 6.80 |
 | D | 1000 | 15000 | 0.08459 | 0.0% | 146.9 | 6.80 |
 | A | 2000 | 0 | — | — | — | — |
 | B | 2000 | 0 | — | — | — | — |
@@ -40,6 +40,7 @@ Each row covers 100 starts. Peak and final coverage are episode means. Wins vs A
 | 15000 | 1000 | A | 32% | 83.7% | 76.7% | 32/73 | 29/69 | 45 | — |
 | 15000 | 1000 | B | 14% | 67.9% | 59.1% | 14/40 | 5/32 | 22 | 3/29/11 |
 | 15000 | 1000 | C | 11% | 70.4% | 58.9% | 11/39 | 7/37 | 29 | 7/25/4 |
+| 15000 | 1000 | D | 15% | 72.4% | 61.4% | 15/47 | 7/40 | 33 | 6/26/9 |
 
 All comparisons use the same initial scene and full flow noise stream for each start. SFT predicts 50 actions, executes eight and replans. Success requires coverage above 95%.
 
