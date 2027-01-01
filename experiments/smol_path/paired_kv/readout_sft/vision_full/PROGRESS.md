@@ -4,7 +4,7 @@
 
 RL is on hold. E and F use the same 206 demonstrations, 32-example batches, 40k schedule and 50-action plans with 8 commands executed. The two seeds are 1000 and 2000.
 
-Verified 36874/160000 SFT updates and 400/4000 closed-loop episodes.
+Verified 40040/160000 SFT updates and 500/4000 closed-loop episodes.
 
 Awaiting the final archive checks.
 
@@ -16,10 +16,10 @@ Training values summarize up to eight recent log intervals per fit. Seconds excl
 
 | Run | Step | Loss | Clip | Vision grad | World grad | s per batch | Peak GiB |
 |---|---|---|---|---|---|---|---|
-| E-1000 | 13627 | 0.04392 | 0.0% | 0.470 | 0.000 | 1.918 | 10.87 |
-| F-1000 | 4810 | 0.13596 | 0.0% | 0.510 | 0.519 | 5.900 | 11.59 |
-| E-2000 | 14429 | 0.03777 | 0.0% | 0.452 | 0.000 | 1.847 | 10.87 |
-| F-2000 | 4008 | 0.15613 | 0.0% | 0.569 | 0.562 | 5.981 | 11.59 |
+| E-1000 | 15000 | 0.03636 | 0.0% | 0.439 | 0.000 | 1.909 | 10.87 |
+| F-1000 | 5000 | 0.12897 | 0.0% | 0.483 | 0.504 | 5.926 | 11.59 |
+| E-2000 | 15230 | 0.03740 | 0.0% | 0.447 | 0.000 | 1.845 | 10.87 |
+| F-2000 | 4810 | 0.13217 | 0.0% | 0.506 | 0.517 | 6.037 | 11.59 |
 
 ## Fixed starts
 
@@ -35,6 +35,8 @@ Each row covers 100 complete rollouts. Conversion is successful scenes over scen
 | 10000 | 1000 | E | 66% | 90.2% | 66/92 | 17/91 | 61 |
 | 10000 | 2000 | A | 28% | 70.1% | 28/54 | 14/51 | 30 |
 | 10000 | 2000 | E | 69% | 85.8% | 69/87 | 21/87 | 46 |
+| 15000 | 2000 | A | 33% | 79.2% | 33/68 | 23/64 | 42 |
+| 15000 | 2000 | E | 76% | 86.4% | 76/89 | 15/89 | 45 |
 
 Paired differences in percentage points with 95% scene-bootstrap intervals. Both seeds share each resampled scene. Conditional differences use the common 90% subset only.
 
@@ -53,6 +55,7 @@ Forecast horizon is measured in simulator commands. Only trajectories long enoug
 | eval | 5000 | E-2000 | 22.047 | 125.136 | 10.587 | 47.659 |
 | eval | 10000 | E-1000 | 24.214 | 108.090 | 10.691 | 43.095 |
 | eval | 10000 | E-2000 | 25.885 | 124.027 | 12.629 | 45.814 |
+| eval | 15000 | E-2000 | 26.490 | 125.440 | 12.490 | 45.856 |
 
 | Panel | Step | Run | Horizon | N | Persistence | Recursive | Shuffled | Direct | Shuffled |
 |---|---|---|---|---|---|---|---|---|---|
@@ -72,3 +75,7 @@ Forecast horizon is measured in simulator commands. Only trajectories long enoug
 | eval | 10000 | E-2000 | 20 | 100 | 0.26928 | 0.38357 | 0.59839 | 0.57048 | 0.71313 |
 | eval | 10000 | E-2000 | 40 | 100 | 0.38872 | 0.49375 | 0.73203 | 0.45457 | 0.49464 |
 | eval | 10000 | E-2000 | 80 | 99 | 0.45399 | 0.6971 | 0.91622 | 0.42368 | 0.45574 |
+| eval | 15000 | E-2000 | 5 | 100 | 0.045196 | 0.16326 | 0.18837 | 0.67221 | 0.69924 |
+| eval | 15000 | E-2000 | 20 | 100 | 0.27885 | 0.40221 | 0.61839 | 0.57829 | 0.7113 |
+| eval | 15000 | E-2000 | 40 | 100 | 0.4044 | 0.51658 | 0.76247 | 0.46426 | 0.49986 |
+| eval | 15000 | E-2000 | 80 | 99 | 0.46849 | 0.72016 | 0.9245 | 0.44076 | 0.46756 |
