@@ -1,12 +1,12 @@
 # PushT · What does the action expert need?
 
-Verified 320000/320000 SFT updates and 7600/8000 closed-loop episodes.
+Verified 320000/320000 SFT updates and 8000/8000 closed-loop episodes.
 
 [Protocol and controls](README.md) · Frozen visual tower and Hybrid · Two training seeds
 
 A uses direct visual features plus layer outputs. B uses final H. C uses H and current Z. D uses only layer outputs.
 
-Completed stages are fit1000, fit2000, test1000.
+All stages verified. Independent archive audit is reported separately.
 
 ![Training loss, clipping, success and coverage](readouts.png)
 
@@ -138,6 +138,10 @@ Each row covers 100 starts. Peak and final coverage are episode means. Wins vs A
 | 40000 | 1000 | B | 15% | 72.7% | 62.4% | 15/42 | 4/35 | 28 | 7/24/8 |
 | 40000 | 1000 | C | 19% | 77.4% | 67.2% | 19/51 | 10/44 | 35 | 8/23/11 |
 | 40000 | 1000 | D | 22% | 71.1% | 62.9% | 22/42 | 5/33 | 22 | 7/24/15 |
+| 40000 | 2000 | A | 34% | 81.3% | 74.7% | 34/61 | 23/57 | 31 | — |
+| 40000 | 2000 | B | 13% | 67.6% | 57.8% | 13/38 | 15/34 | 21 | 4/30/9 |
+| 40000 | 2000 | C | 13% | 72.8% | 63.5% | 13/41 | 17/37 | 24 | 7/27/6 |
+| 40000 | 2000 | D | 13% | 72.9% | 57.7% | 13/42 | 9/41 | 30 | 5/29/8 |
 
 ### Paired differences at 20000 updates
 
@@ -149,6 +153,19 @@ Each row covers 100 starts. Peak and final coverage are episode means. Wins vs A
 | D − A | -23.0 [-31.5, -14.5] | -11.1 [-15.7, -6.6] |
 | B − D | +2.0 [-4.0, +8.0] | -1.0 [-5.8, +3.6] |
 | C − D | +2.0 [-4.5, +9.0] | -3.0 [-7.6, +1.7] |
+
+Intervals resample 100 starts, keeping both training seeds together. They do not capture uncertainty across new training seeds.
+
+### Paired differences at 40000 updates
+
+| Contrast | Success Δ pp [95%] | Peak coverage Δ pp [95%] |
+|---|---:|---:|
+| B − A | -18.5 [-27.0, -10.0] | -10.5 [-15.7, -5.2] |
+| C − A | -16.5 [-24.5, -8.5] | -5.6 [-10.2, -1.2] |
+| C − B | +2.0 [-4.5, +9.0] | +4.9 [+0.2, +9.7] |
+| D − A | -15.0 [-24.0, -6.5] | -8.7 [-13.0, -4.4] |
+| B − D | -3.5 [-11.0, +4.0] | -1.8 [-6.4, +2.9] |
+| C − D | -1.5 [-8.5, +5.5] | +3.1 [-1.1, +7.3] |
 
 Intervals resample 100 starts, keeping both training seeds together. They do not capture uncertainty across new training seeds.
 
