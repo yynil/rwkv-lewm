@@ -4,7 +4,7 @@
 
 RL is on hold. E and F use the same 206 demonstrations, 32-example batches, 40k schedule and 50-action plans with 8 commands executed. The two seeds are 1000 and 2000.
 
-Verified 13208/160000 SFT updates and 100/4000 closed-loop episodes.
+Verified 13208/160000 SFT updates and 200/4000 closed-loop episodes.
 
 Awaiting the final archive checks.
 
@@ -27,6 +27,8 @@ Each row covers 100 complete rollouts. Conversion is successful scenes over scen
 
 | Step | Seed | Arm | Success | Peak | Conversion | Stall 24 | Slips |
 |---|---|---|---|---|---|---|---|
+| 5000 | 1000 | A | 4% | 52.6% | 4/12 | 0/10 | 8 |
+| 5000 | 1000 | E | 33% | 79.3% | 33/70 | 13/62 | 46 |
 | 5000 | 2000 | A | 3% | 54.8% | 3/15 | 1/12 | 9 |
 | 5000 | 2000 | E | 23% | 77.2% | 23/54 | 5/50 | 41 |
 
@@ -34,6 +36,7 @@ Paired differences in percentage points with 95% scene-bootstrap intervals. Both
 
 | Step | Contrast | Success difference | Common 90% pairs | Conditional difference |
 |---|---|---|---|---|
+| 5000 | E − A | +24.5 [+18.0, +31.5] | 18 | +44.4 [+15.4, +71.4] |
 
 ## State prediction on the same archived A trials
 
@@ -41,10 +44,15 @@ Forecast horizon is measured in simulator commands. Only trajectories long enoug
 
 | Panel | Step | Run | H rank | H energy | Z rank | Z energy |
 |---|---|---|---|---|---|---|
+| eval | 5000 | E-1000 | 21.947 | 109.470 | 10.348 | 43.301 |
 | eval | 5000 | E-2000 | 22.047 | 125.136 | 10.587 | 47.659 |
 
 | Panel | Step | Run | Horizon | N | Persistence | Recursive | Shuffled | Direct | Shuffled |
 |---|---|---|---|---|---|---|---|---|---|
+| eval | 5000 | E-1000 | 5 | 100 | 0.035056 | 0.12438 | 0.14463 | 0.7688 | 0.72855 |
+| eval | 5000 | E-1000 | 20 | 100 | 0.26206 | 0.36403 | 0.52521 | 0.6131 | 0.66605 |
+| eval | 5000 | E-1000 | 40 | 100 | 0.38058 | 0.47687 | 0.6435 | 0.42766 | 0.4427 |
+| eval | 5000 | E-1000 | 80 | 99 | 0.46458 | 0.62424 | 0.75127 | 0.38492 | 0.39697 |
 | eval | 5000 | E-2000 | 5 | 100 | 0.049089 | 0.16788 | 0.1989 | 0.71085 | 0.70216 |
 | eval | 5000 | E-2000 | 20 | 100 | 0.29321 | 0.4157 | 0.66568 | 0.55923 | 0.71098 |
 | eval | 5000 | E-2000 | 40 | 100 | 0.42911 | 0.56328 | 0.80603 | 0.43815 | 0.47805 |
