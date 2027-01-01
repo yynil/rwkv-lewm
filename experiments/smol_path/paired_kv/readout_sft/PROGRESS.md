@@ -1,12 +1,12 @@
 # PushT · What does the action expert need?
 
-Verified 149092/320000 SFT updates and 2800/8000 closed-loop episodes.
+Verified 160000/320000 SFT updates and 3200/8000 closed-loop episodes.
 
 [Protocol and controls](README.md) · Frozen visual tower and Hybrid · Two training seeds
 
 A uses direct visual features plus layer outputs. B uses final H. C uses H and current Z. D uses only layer outputs.
 
-Completed stages are pending.
+Completed stages are fit1000.
 
 ![Training loss, clipping, success and coverage](readouts.png)
 
@@ -14,10 +14,10 @@ Training curves use 250-update bins weighted by update count. The table reports 
 
 | Arm | Seed | Checkpoint / 40k | Loss | Clip | ms/update | Peak GiB |
 |---|---:|---:|---:|---:|---:|---:|
-| A | 1000 | 36872 | 0.05166 | 0.0% | 142.7 | 6.80 |
-| B | 1000 | 37674 | 0.07064 | 0.0% | 141.6 | 6.78 |
-| C | 1000 | 37674 | 0.06940 | 0.0% | 143.9 | 6.80 |
-| D | 1000 | 36872 | 0.06597 | 0.0% | 145.7 | 6.80 |
+| A | 1000 | 40000 | 0.05306 | 0.0% | 142.6 | 6.80 |
+| B | 1000 | 40000 | 0.07140 | 0.0% | 141.2 | 6.78 |
+| C | 1000 | 40000 | 0.07035 | 0.0% | 144.0 | 6.80 |
+| D | 1000 | 40000 | 0.06740 | 0.0% | 146.5 | 6.80 |
 | A | 2000 | 0 | — | — | — | — |
 | B | 2000 | 0 | — | — | — | — |
 | C | 2000 | 0 | — | — | — | — |
@@ -57,6 +57,10 @@ Each row covers 100 starts. Peak and final coverage are episode means. Wins vs A
 | 35000 | 1000 | B | 14% | 70.9% | 60.2% | 14/47 | 13/45 | 36 | 9/38/5 |
 | 35000 | 1000 | C | 22% | 74.3% | 65.4% | 22/53 | 12/48 | 32 | 12/35/10 |
 | 35000 | 1000 | D | 26% | 75.2% | 67.3% | 26/55 | 12/51 | 32 | 15/32/11 |
+| 40000 | 1000 | A | 37% | 80.6% | 74.9% | 37/73 | 33/70 | 46 | — |
+| 40000 | 1000 | B | 25% | 73.2% | 65.1% | 25/56 | 16/52 | 34 | 9/28/16 |
+| 40000 | 1000 | C | 22% | 74.6% | 64.6% | 22/46 | 12/43 | 24 | 12/25/10 |
+| 40000 | 1000 | D | 16% | 72.0% | 60.2% | 16/50 | 5/47 | 31 | 6/31/10 |
 
 All comparisons use the same initial scene and full flow noise stream for each start. SFT predicts 50 actions, executes eight and replans. Success requires coverage above 95%.
 
