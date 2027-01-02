@@ -4,7 +4,7 @@
 
 RL is on hold. E and F use the same 206 demonstrations, 32-example batches, 40k schedule and 50-action plans with 8 commands executed. The two seeds are 1000 and 2000.
 
-Verified 103324/160000 SFT updates and 1900/4000 closed-loop episodes.
+Verified 104927/160000 SFT updates and 2100/4000 closed-loop episodes.
 
 Awaiting the final archive checks.
 
@@ -16,10 +16,10 @@ Training values summarize up to eight recent log intervals per fit. Seconds excl
 
 | Run | Step | Loss | Clip | Vision grad | World grad | s per batch | Peak GiB |
 |---|---|---|---|---|---|---|---|
-| E-1000 | 38475 | 0.02593 | 0.0% | 0.438 | 0.000 | 1.922 | 10.87 |
+| E-1000 | 39277 | 0.02636 | 0.0% | 0.447 | 0.000 | 1.926 | 10.87 |
 | F-1000 | 12825 | 0.03971 | 0.0% | 0.253 | 0.312 | 6.001 | 11.59 |
 | E-2000 | 40000 | 0.02690 | 0.0% | 0.463 | 0.000 | 1.849 | 10.87 |
-| F-2000 | 12024 | 0.04490 | 0.0% | 0.259 | 0.324 | 6.030 | 11.59 |
+| F-2000 | 12825 | 0.04145 | 0.0% | 0.256 | 0.320 | 6.099 | 11.59 |
 
 ## Fixed starts
 
@@ -78,6 +78,22 @@ Paired differences in percentage points with 95% scene-bootstrap intervals. Both
 | 30000 | E − A | +29.5 [+19.0, +39.5] | 134 | +17.9 [+5.8, +29.8] |
 | 35000 | E − A | +36.5 [+27.5, +45.5] | 121 | +22.3 [+10.5, +34.2] |
 
+## Reserved starts, previously used in other studies
+
+Each row covers 100 complete rollouts. Conversion is successful scenes over scenes reaching 90% overlap. Stalls count 24-step stationary periods per eligible scene.
+
+| Step | Seed | Arm | Success | Peak | Conversion | Stall 24 | Slips |
+|---|---|---|---|---|---|---|---|
+| 20000 | 2000 | A | 33% | 82.0% | 33/70 | 15/67 | 45 |
+| 20000 | 2000 | E | 69% | 86.8% | 69/86 | 15/84 | 45 |
+| 40000 | 2000 | A | 34% | 81.3% | 34/61 | 23/57 | 31 |
+| 40000 | 2000 | E | 71% | 89.3% | 71/90 | 18/90 | 41 |
+
+Paired differences in percentage points with 95% scene-bootstrap intervals. Both seeds share each resampled scene. Conditional differences use the common 90% subset only.
+
+| Step | Contrast | Success difference | Common 90% pairs | Conditional difference |
+|---|---|---|---|---|
+
 ## State prediction on the same archived A trials
 
 Forecast horizon is measured in simulator commands. Only trajectories long enough for that horizon enter the denominator. Each pair of errors uses recorded and shuffled controls. H and Z are measured at reset. Latent distances can change scale as weights move.
@@ -103,6 +119,8 @@ Forecast horizon is measured in simulator commands. Only trajectories long enoug
 | eval | 35000 | E-1000 | 26.259 | 108.560 | 11.270 | 42.601 |
 | eval | 35000 | E-2000 | 27.607 | 125.966 | 12.772 | 45.700 |
 | eval | 40000 | E-2000 | 27.632 | 126.016 | 12.775 | 45.719 |
+| new | 20000 | E-2000 | 28.153 | 123.688 | 13.739 | 44.324 |
+| new | 40000 | E-2000 | 29.200 | 124.071 | 13.973 | 44.104 |
 
 | Panel | Step | Run | Horizon | N | Persistence | Recursive | Shuffled | Direct | Shuffled |
 |---|---|---|---|---|---|---|---|---|---|
@@ -182,3 +200,11 @@ Forecast horizon is measured in simulator commands. Only trajectories long enoug
 | eval | 40000 | E-2000 | 20 | 100 | 0.27736 | 0.40983 | 0.61124 | 0.58647 | 0.7134 |
 | eval | 40000 | E-2000 | 40 | 100 | 0.40821 | 0.53559 | 0.76083 | 0.48055 | 0.51446 |
 | eval | 40000 | E-2000 | 80 | 99 | 0.46527 | 0.73123 | 0.92572 | 0.45167 | 0.47807 |
+| new | 20000 | E-2000 | 5 | 100 | 0.051049 | 0.16146 | 0.18758 | 0.59778 | 0.66067 |
+| new | 20000 | E-2000 | 20 | 100 | 0.28962 | 0.38013 | 0.59605 | 0.50669 | 0.60728 |
+| new | 20000 | E-2000 | 40 | 100 | 0.38384 | 0.51332 | 0.73222 | 0.47073 | 0.49797 |
+| new | 20000 | E-2000 | 80 | 100 | 0.42155 | 0.64403 | 0.78083 | 0.40908 | 0.43836 |
+| new | 40000 | E-2000 | 5 | 100 | 0.052915 | 0.16399 | 0.18871 | 0.59652 | 0.65984 |
+| new | 40000 | E-2000 | 20 | 100 | 0.29098 | 0.3869 | 0.59152 | 0.5108 | 0.60605 |
+| new | 40000 | E-2000 | 40 | 100 | 0.38459 | 0.52116 | 0.73073 | 0.47897 | 0.50452 |
+| new | 40000 | E-2000 | 80 | 100 | 0.41977 | 0.65015 | 0.78416 | 0.41531 | 0.44515 |
