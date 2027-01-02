@@ -4,7 +4,7 @@
 
 RL is on hold. E and F use the same 206 demonstrations, 32-example batches, 40k schedule and 50-action plans with 8 commands executed. The two seeds are 1000 and 2000.
 
-Verified 76952/160000 SFT updates and 1200/4000 closed-loop episodes.
+Verified 78095/160000 SFT updates and 1300/4000 closed-loop episodes.
 
 Awaiting the final archive checks.
 
@@ -18,8 +18,8 @@ Training values summarize up to eight recent log intervals per fit. Seconds excl
 |---|---|---|---|---|---|---|---|
 | E-1000 | 28857 | 0.03028 | 0.0% | 0.483 | 0.000 | 1.914 | 10.87 |
 | F-1000 | 9619 | 0.06341 | 0.0% | 0.291 | 0.369 | 5.937 | 11.59 |
-| E-2000 | 29658 | 0.02917 | 0.0% | 0.486 | 0.000 | 1.828 | 10.87 |
-| F-2000 | 8818 | 0.06900 | 0.0% | 0.303 | 0.374 | 6.012 | 11.59 |
+| E-2000 | 30000 | 0.02960 | 0.0% | 0.474 | 0.000 | 1.824 | 10.87 |
+| F-2000 | 9619 | 0.06181 | 0.0% | 0.288 | 0.360 | 6.031 | 11.59 |
 
 ## Fixed starts
 
@@ -49,6 +49,8 @@ Each row covers 100 complete rollouts. Conversion is successful scenes over scen
 | 25000 | 1000 | E | 68% | 90.2% | 68/93 | 19/91 | 52 |
 | 25000 | 2000 | A | 27% | 77.8% | 27/65 | 13/62 | 41 |
 | 25000 | 2000 | E | 73% | 86.3% | 73/89 | 18/89 | 51 |
+| 30000 | 2000 | A | 40% | 78.7% | 40/69 | 21/63 | 44 |
+| 30000 | 2000 | E | 74% | 89.4% | 74/91 | 13/89 | 44 |
 
 Paired differences in percentage points with 95% scene-bootstrap intervals. Both seeds share each resampled scene. Conditional differences use the common 90% subset only.
 
@@ -80,6 +82,7 @@ Forecast horizon is measured in simulator commands. Only trajectories long enoug
 | eval | 20000 | E-2000 | 26.705 | 125.662 | 12.612 | 45.850 |
 | eval | 25000 | E-1000 | 26.063 | 107.713 | 11.242 | 42.231 |
 | eval | 25000 | E-2000 | 26.925 | 124.071 | 12.644 | 45.156 |
+| eval | 30000 | E-2000 | 27.478 | 125.224 | 12.703 | 45.662 |
 
 | Panel | Step | Run | Horizon | N | Persistence | Recursive | Shuffled | Direct | Shuffled |
 |---|---|---|---|---|---|---|---|---|---|
@@ -131,3 +134,7 @@ Forecast horizon is measured in simulator commands. Only trajectories long enoug
 | eval | 25000 | E-2000 | 20 | 100 | 0.27044 | 0.39711 | 0.59876 | 0.58104 | 0.71027 |
 | eval | 25000 | E-2000 | 40 | 100 | 0.39996 | 0.51634 | 0.7437 | 0.47174 | 0.50668 |
 | eval | 25000 | E-2000 | 80 | 99 | 0.46038 | 0.71152 | 0.91372 | 0.44831 | 0.47507 |
+| eval | 30000 | E-2000 | 5 | 100 | 0.045784 | 0.16331 | 0.18665 | 0.66835 | 0.69974 |
+| eval | 30000 | E-2000 | 20 | 100 | 0.27609 | 0.40458 | 0.60719 | 0.5833 | 0.71253 |
+| eval | 30000 | E-2000 | 40 | 100 | 0.40554 | 0.52853 | 0.75538 | 0.47726 | 0.51197 |
+| eval | 30000 | E-2000 | 80 | 99 | 0.46314 | 0.72165 | 0.91991 | 0.45015 | 0.47648 |
