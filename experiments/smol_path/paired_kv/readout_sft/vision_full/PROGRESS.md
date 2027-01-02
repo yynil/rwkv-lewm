@@ -4,7 +4,7 @@
 
 RL is on hold. E and F use the same 206 demonstrations, 32-example batches, 40k schedule and 50-action plans with 8 commands executed. The two seeds are 1000 and 2000.
 
-Verified 112064/160000 SFT updates and 2600/4000 closed-loop episodes.
+Verified 112865/160000 SFT updates and 2600/4000 closed-loop episodes.
 
 Awaiting the final archive checks.
 
@@ -17,7 +17,7 @@ Training values summarize up to eight recent log intervals per fit. Seconds excl
 | Run | Step | Loss | Clip | Vision grad | World grad | s per batch | Peak GiB |
 |---|---|---|---|---|---|---|---|
 | E-1000 | 40000 | 0.02769 | 0.0% | 0.458 | 0.000 | 1.920 | 10.87 |
-| F-1000 | 16032 | 0.02923 | 0.0% | 0.230 | 0.281 | 6.034 | 11.59 |
+| F-1000 | 16833 | 0.02941 | 0.0% | 0.231 | 0.283 | 5.958 | 11.59 |
 | E-2000 | 40000 | 0.02690 | 0.0% | 0.463 | 0.000 | 1.849 | 10.87 |
 | F-2000 | 16032 | 0.03101 | 0.0% | 0.234 | 0.289 | 6.093 | 11.59 |
 
