@@ -2,7 +2,7 @@
 
 在 1,000 个新起点上，学习接触响应后再做规划，在线四步版、缓存版和原规则各成功 1,000 次。**四步预测的收益主要体现在在线控制的步数与回退次数。** 单步在线决策也全部完成了任务。所有数字来自同一台机器的 Gym PushT 闭环，完整数据见 [results.json](results.json)。
 
-[预训练与随机初始化的同配置对照](INITIALIZATION.md) · [相机平移、旋转和桌边自动校准](CAMERA.md) · [RGB 学生、视频 JEPA 与相机外观随机化](rgb_student/README.md) · [双镜头视频 JEPA、动作分支与强畸变测试](multiview_jepa/README.md)
+[预训练与随机初始化的同配置对照](INITIALIZATION.md) · [相机平移、旋转和桌边自动校准](CAMERA.md) · [RGB 学生、视频 JEPA 与相机外观随机化](rgb_student/README.md) · [双镜头视频 JEPA、动作分支与强畸变测试](multiview_jepa/README.md) · [强畸变训练数据审核与配对结果](validated_lens/README.md)
 
 ## 同起点闭环
 
