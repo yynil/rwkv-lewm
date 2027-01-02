@@ -2,9 +2,9 @@
 
 [Study protocol](README.md) · [E/F reference](../vision_full/PROGRESS.md)
 
-Verified 3208/320000 checkpointed updates and 0/8000 closed-loop episodes.
+Verified 4812/320000 checkpointed updates and 0/8000 closed-loop episodes.
 
-Observed 4254 formal updates including unsaved work. All eight startup and restore checks passed. Rehearsal updates are excluded.
+Observed 5108 formal updates including unsaved work. All eight startup and restore checks passed. Rehearsal updates are excluded.
 
 ## Training
 
@@ -14,10 +14,10 @@ The trailing eight intervals are weighted by update count. Timing omits the firs
 
 | Fit | Step | Saved | Passes | Joint | Action | JEPA | Grad | Clip | s/batch | GiB |
 |---|---|---|---|---|---|---|---|---|---|---|
-| J1-1000 | 1350 | 802 | 1.684 | 0.41817 | 0.27895 | 0.01896 | 1.82 | 0.0% | 6.595 | 9.84 |
-| J2-1000 | 802 | 802 | 1.001 | 0.40999 | 0.28648 | 0.01306 | 4.02 | 0.0% | 6.526 | 11.30 |
-| J3-1000 | 1300 | 802 | 1.622 | 0.47999 | 0.33589 | 0.02055 | 3.30 | 0.0% | 6.888 | 9.84 |
-| J4-1000 | 802 | 802 | 1.001 | 0.44349 | 0.32678 | 0.01094 | 5.58 | 2.8% | 6.813 | 11.30 |
+| J1-1000 | 1604 | 1604 | 2.001 | 0.38934 | 0.25535 | 0.01675 | 1.81 | 0.0% | 6.620 | 9.84 |
+| J2-1000 | 1000 | 802 | 1.248 | 0.38210 | 0.26716 | 0.01251 | 3.20 | 0.0% | 6.559 | 11.30 |
+| J3-1000 | 1604 | 1604 | 2.001 | 0.44276 | 0.30517 | 0.01789 | 3.18 | 0.0% | 6.930 | 9.84 |
+| J4-1000 | 900 | 802 | 1.123 | 0.42382 | 0.31142 | 0.01046 | 4.81 | 0.3% | 6.823 | 11.30 |
 
 ![Loss and closed-loop curves](curves.png)
 
