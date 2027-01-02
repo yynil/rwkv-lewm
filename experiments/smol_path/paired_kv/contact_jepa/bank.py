@@ -80,7 +80,7 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def build(root, out):
+def build(root, out, validation_groups=None):
     files = sorted(root.glob("*.npz"))
     assert files
     rng = np.random.default_rng(12407)
@@ -138,6 +138,8 @@ def build(root, out):
             approach = rng.choice(approach, min(len(approach), 4), replace=False)
             rows = np.r_[near, approach]
             if len(rows):
+                if validation_groups is not None and key == "val":
+                    validation_groups.extend([seed] * len(rows))
                 data[key].append(examples(obs, cmd, rows))
                 st["windows"] += len(rows)
                 st["near"] += len(near)

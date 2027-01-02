@@ -129,7 +129,7 @@ def run(root, parent, epochs=3, bs=512):
         seed=5316,
         epochs=epochs,
         batch=bs,
-        parent=sha(parent),
+        parent=sha(parent) if parent is not None else None,
         bank=sha(root / "data.json"),
         train=sha(root / "train.npz"),
         val=sha(root / "val.npz"),
@@ -257,6 +257,12 @@ def run(root, parent, epochs=3, bs=512):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
-    p.add_argument("parent", type=Path)
+    init = p.add_mutually_exclusive_group(required=True)
+    init.add_argument("parent", type=Path, nargs="?")
+    init.add_argument(
+        "--scratch",
+        action="store_true",
+        help="Use standard fresh Hybrid and prefix initialization, without pretrained weights.",
+    )
     args = p.parse_args()
     run(args.root, args.parent)
