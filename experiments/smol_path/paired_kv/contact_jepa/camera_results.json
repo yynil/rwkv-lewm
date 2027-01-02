@@ -1,0 +1,875 @@
+{
+  "first": 42000000,
+  "n": 100,
+  "settings": {
+    "base": [
+      0,
+      0,
+      0
+    ],
+    "body90": [
+      0,
+      0,
+      0
+    ],
+    "x1": [
+      1,
+      0,
+      0
+    ],
+    "x2": [
+      2,
+      0,
+      0
+    ],
+    "rot1": [
+      0,
+      0,
+      1
+    ],
+    "rot5": [
+      0,
+      0,
+      5
+    ],
+    "both": [
+      1,
+      0,
+      5
+    ],
+    "neg": [
+      -1,
+      0,
+      -5
+    ],
+    "rot15": [
+      0,
+      0,
+      15
+    ],
+    "xy": [
+      2,
+      -1,
+      10
+    ],
+    "varied": null
+  },
+  "controller": "scratch_5316_online4",
+  "panels": {
+    "base": {
+      "raw": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9693612324335312,
+        "mean_steps": 36.25,
+        "median_steps": 35.0,
+        "p95_steps": 55.05,
+        "reach90": 100,
+        "regression": 5,
+        "conversion": 1.0,
+        "depth_histogram": [
+          112,
+          107,
+          92,
+          77,
+          86,
+          1037
+        ],
+        "horizons": 4,
+        "frames": 3625,
+        "no_block": 0,
+        "no_pusher": 0
+      }
+    },
+    "body90": {
+      "raw": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.970075458654282,
+        "mean_steps": 36.34,
+        "median_steps": 36.0,
+        "p95_steps": 53.05,
+        "reach90": 100,
+        "regression": 5,
+        "conversion": 1.0,
+        "depth_histogram": [
+          88,
+          108,
+          104,
+          78,
+          74,
+          1039
+        ],
+        "horizons": 4,
+        "frames": 3634,
+        "no_block": 0,
+        "no_pusher": 0
+      }
+    },
+    "x1": {
+      "raw": {
+        "n": 100,
+        "success": 7,
+        "rate": 0.07,
+        "peak": 0.9196602953275003,
+        "mean_steps": 280.65,
+        "median_steps": 300.0,
+        "p95_steps": 300.0,
+        "reach90": 91,
+        "regression": 77,
+        "conversion": 0.07692307692307693,
+        "depth_histogram": [
+          20441,
+          711,
+          130,
+          75,
+          72,
+          1055
+        ],
+        "horizons": 4,
+        "frames": 28065,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "known": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9693612324335312,
+        "mean_steps": 36.25,
+        "median_steps": 35.0,
+        "p95_steps": 55.05,
+        "reach90": 100,
+        "regression": 5,
+        "conversion": 1.0,
+        "depth_histogram": [
+          112,
+          107,
+          92,
+          77,
+          86,
+          1037
+        ],
+        "horizons": 4,
+        "frames": 3625,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "auto": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9707834248576583,
+        "mean_steps": 36.52,
+        "median_steps": 36.0,
+        "p95_steps": 55.0,
+        "reach90": 100,
+        "regression": 4,
+        "conversion": 1.0,
+        "depth_histogram": [
+          106,
+          125,
+          108,
+          69,
+          85,
+          1032
+        ],
+        "horizons": 4,
+        "frames": 3652,
+        "no_block": 0,
+        "no_pusher": 0,
+        "fallback": 0,
+        "mean_absolute_calibration_xy_deg": [
+          0.007156967574804723,
+          4.067332987824921e-05,
+          0.0025234440407171676
+        ]
+      }
+    },
+    "x2": {
+      "raw": {
+        "n": 100,
+        "success": 0,
+        "rate": 0.0,
+        "peak": 0.8410095923434625,
+        "mean_steps": 300.0,
+        "median_steps": 300.0,
+        "p95_steps": 300.0,
+        "reach90": 18,
+        "regression": 18,
+        "conversion": 0.0,
+        "depth_histogram": [
+          15337,
+          8746,
+          184,
+          102,
+          90,
+          1114
+        ],
+        "horizons": 4,
+        "frames": 30000,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "known": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9691733234966137,
+        "mean_steps": 36.26,
+        "median_steps": 35.0,
+        "p95_steps": 55.05,
+        "reach90": 100,
+        "regression": 6,
+        "conversion": 1.0,
+        "depth_histogram": [
+          111,
+          108,
+          92,
+          77,
+          86,
+          1037
+        ],
+        "horizons": 4,
+        "frames": 3626,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "auto": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9706668610015703,
+        "mean_steps": 36.47,
+        "median_steps": 36.0,
+        "p95_steps": 55.05,
+        "reach90": 100,
+        "regression": 3,
+        "conversion": 1.0,
+        "depth_histogram": [
+          104,
+          126,
+          107,
+          69,
+          83,
+          1034
+        ],
+        "horizons": 4,
+        "frames": 3647,
+        "no_block": 0,
+        "no_pusher": 0,
+        "fallback": 0,
+        "mean_absolute_calibration_xy_deg": [
+          0.0071361789397630096,
+          9.343839625825526e-05,
+          0.002893811996738711
+        ]
+      }
+    },
+    "rot1": {
+      "raw": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.968267370321372,
+        "mean_steps": 35.83,
+        "median_steps": 37.0,
+        "p95_steps": 51.0,
+        "reach90": 100,
+        "regression": 2,
+        "conversion": 1.0,
+        "depth_histogram": [
+          91,
+          92,
+          112,
+          79,
+          76,
+          1068
+        ],
+        "horizons": 4,
+        "frames": 3583,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "known": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9677439850675384,
+        "mean_steps": 37.18,
+        "median_steps": 35.5,
+        "p95_steps": 59.0,
+        "reach90": 100,
+        "regression": 10,
+        "conversion": 1.0,
+        "depth_histogram": [
+          138,
+          89,
+          105,
+          83,
+          93,
+          1064
+        ],
+        "horizons": 4,
+        "frames": 3718,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "auto": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9691360217973346,
+        "mean_steps": 36.47,
+        "median_steps": 36.0,
+        "p95_steps": 54.0,
+        "reach90": 100,
+        "regression": 6,
+        "conversion": 1.0,
+        "depth_histogram": [
+          125,
+          100,
+          104,
+          79,
+          82,
+          1058
+        ],
+        "horizons": 4,
+        "frames": 3647,
+        "no_block": 0,
+        "no_pusher": 0,
+        "fallback": 0,
+        "mean_absolute_calibration_xy_deg": [
+          0.00016873630127441859,
+          0.00025360520408228065,
+          0.19850178754860082
+        ]
+      }
+    },
+    "rot5": {
+      "raw": {
+        "n": 100,
+        "success": 9,
+        "rate": 0.09,
+        "peak": 0.9303982813143199,
+        "mean_steps": 279.27,
+        "median_steps": 300.0,
+        "p95_steps": 300.0,
+        "reach90": 100,
+        "regression": 74,
+        "conversion": 0.09,
+        "depth_histogram": [
+          16908,
+          1050,
+          158,
+          86,
+          88,
+          1121
+        ],
+        "horizons": 4,
+        "frames": 27927,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "known": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9678365572807829,
+        "mean_steps": 36.21,
+        "median_steps": 35.0,
+        "p95_steps": 55.099999999999994,
+        "reach90": 100,
+        "regression": 10,
+        "conversion": 1.0,
+        "depth_histogram": [
+          78,
+          85,
+          104,
+          76,
+          87,
+          1081
+        ],
+        "horizons": 4,
+        "frames": 3621,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "auto": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9677100195019379,
+        "mean_steps": 35.97,
+        "median_steps": 35.0,
+        "p95_steps": 56.05,
+        "reach90": 100,
+        "regression": 8,
+        "conversion": 1.0,
+        "depth_histogram": [
+          68,
+          94,
+          102,
+          76,
+          90,
+          1084
+        ],
+        "horizons": 4,
+        "frames": 3597,
+        "no_block": 0,
+        "no_pusher": 0,
+        "fallback": 0,
+        "mean_absolute_calibration_xy_deg": [
+          0.00041547285452979226,
+          0.0005037200152317725,
+          0.22391688667790105
+        ]
+      }
+    },
+    "both": {
+      "raw": {
+        "n": 100,
+        "success": 1,
+        "rate": 0.01,
+        "peak": 0.8543367133719911,
+        "mean_steps": 297.76,
+        "median_steps": 300.0,
+        "p95_steps": 300.0,
+        "reach90": 16,
+        "regression": 15,
+        "conversion": 0.0625,
+        "depth_histogram": [
+          14127,
+          8495,
+          146,
+          89,
+          103,
+          1138
+        ],
+        "horizons": 4,
+        "frames": 29776,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "known": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9655611230632622,
+        "mean_steps": 36.14,
+        "median_steps": 35.0,
+        "p95_steps": 54.14999999999999,
+        "reach90": 100,
+        "regression": 11,
+        "conversion": 1.0,
+        "depth_histogram": [
+          78,
+          85,
+          114,
+          83,
+          79,
+          1081
+        ],
+        "horizons": 4,
+        "frames": 3614,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "auto": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9690332106059606,
+        "mean_steps": 35.8,
+        "median_steps": 36.0,
+        "p95_steps": 53.099999999999994,
+        "reach90": 100,
+        "regression": 7,
+        "conversion": 1.0,
+        "depth_histogram": [
+          88,
+          76,
+          108,
+          80,
+          69,
+          1086
+        ],
+        "horizons": 4,
+        "frames": 3580,
+        "no_block": 0,
+        "no_pusher": 0,
+        "fallback": 0,
+        "mean_absolute_calibration_xy_deg": [
+          0.005335933737605665,
+          0.00246716285250044,
+          0.18381734509099953
+        ]
+      }
+    },
+    "neg": {
+      "raw": {
+        "n": 100,
+        "success": 3,
+        "rate": 0.03,
+        "peak": 0.8238408289665267,
+        "mean_steps": 291.61,
+        "median_steps": 300.0,
+        "p95_steps": 300.0,
+        "reach90": 9,
+        "regression": 6,
+        "conversion": 0.3333333333333333,
+        "depth_histogram": [
+          16856,
+          5315,
+          120,
+          71,
+          92,
+          1047
+        ],
+        "horizons": 4,
+        "frames": 29161,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "known": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9690870587201172,
+        "mean_steps": 36.12,
+        "median_steps": 35.0,
+        "p95_steps": 55.05,
+        "reach90": 100,
+        "regression": 7,
+        "conversion": 1.0,
+        "depth_histogram": [
+          84,
+          97,
+          110,
+          83,
+          77,
+          1082
+        ],
+        "horizons": 4,
+        "frames": 3612,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "auto": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9678248077266031,
+        "mean_steps": 35.98,
+        "median_steps": 37.0,
+        "p95_steps": 55.0,
+        "reach90": 100,
+        "regression": 8,
+        "conversion": 1.0,
+        "depth_histogram": [
+          90,
+          88,
+          93,
+          80,
+          84,
+          1078
+        ],
+        "horizons": 4,
+        "frames": 3598,
+        "no_block": 0,
+        "no_pusher": 0,
+        "fallback": 0,
+        "mean_absolute_calibration_xy_deg": [
+          0.004107777288961409,
+          0.0019742535839109747,
+          0.15584129650836295
+        ]
+      }
+    },
+    "rot15": {
+      "raw": {
+        "n": 100,
+        "success": 0,
+        "rate": 0.0,
+        "peak": 0.4698251744353578,
+        "mean_steps": 300.0,
+        "median_steps": 300.0,
+        "p95_steps": 300.0,
+        "reach90": 0,
+        "regression": 0,
+        "conversion": null,
+        "depth_histogram": [
+          1557,
+          3215,
+          1774,
+          72,
+          80,
+          680
+        ],
+        "horizons": 4,
+        "frames": 30000,
+        "no_block": 0,
+        "no_pusher": 336
+      },
+      "known": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.969254453278224,
+        "mean_steps": 36.36,
+        "median_steps": 36.0,
+        "p95_steps": 55.05,
+        "reach90": 100,
+        "regression": 2,
+        "conversion": 1.0,
+        "depth_histogram": [
+          88,
+          89,
+          121,
+          67,
+          80,
+          1076
+        ],
+        "horizons": 4,
+        "frames": 3636,
+        "no_block": 0,
+        "no_pusher": 8
+      },
+      "auto": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9675524685766745,
+        "mean_steps": 37.15,
+        "median_steps": 35.5,
+        "p95_steps": 58.14999999999999,
+        "reach90": 100,
+        "regression": 5,
+        "conversion": 1.0,
+        "depth_histogram": [
+          105,
+          93,
+          109,
+          77,
+          79,
+          1082
+        ],
+        "horizons": 4,
+        "frames": 3715,
+        "no_block": 0,
+        "no_pusher": 17,
+        "fallback": 0,
+        "mean_absolute_calibration_xy_deg": [
+          0.0031665598144658158,
+          0.0018424199475116812,
+          0.151811000178452
+        ]
+      }
+    },
+    "xy": {
+      "raw": {
+        "n": 100,
+        "success": 0,
+        "rate": 0.0,
+        "peak": 0.5835146584938642,
+        "mean_steps": 300.0,
+        "median_steps": 300.0,
+        "p95_steps": 300.0,
+        "reach90": 2,
+        "regression": 2,
+        "conversion": 0.0,
+        "depth_histogram": [
+          3002,
+          3105,
+          3176,
+          107,
+          62,
+          931
+        ],
+        "horizons": 4,
+        "frames": 30000,
+        "no_block": 0,
+        "no_pusher": 18
+      },
+      "known": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9695366477752217,
+        "mean_steps": 35.24,
+        "median_steps": 35.0,
+        "p95_steps": 53.0,
+        "reach90": 100,
+        "regression": 4,
+        "conversion": 1.0,
+        "depth_histogram": [
+          83,
+          70,
+          101,
+          82,
+          80,
+          1080
+        ],
+        "horizons": 4,
+        "frames": 3524,
+        "no_block": 0,
+        "no_pusher": 0
+      },
+      "auto": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9683100245075583,
+        "mean_steps": 35.68,
+        "median_steps": 37.0,
+        "p95_steps": 54.19999999999999,
+        "reach90": 100,
+        "regression": 9,
+        "conversion": 1.0,
+        "depth_histogram": [
+          91,
+          85,
+          118,
+          74,
+          80,
+          1079
+        ],
+        "horizons": 4,
+        "frames": 3568,
+        "no_block": 0,
+        "no_pusher": 0,
+        "fallback": 0,
+        "mean_absolute_calibration_xy_deg": [
+          0.006113859636748773,
+          0.009826985293938707,
+          0.14482423592911425
+        ]
+      }
+    },
+    "varied": {
+      "raw": {
+        "n": 100,
+        "success": 5,
+        "rate": 0.05,
+        "peak": 0.7347535956198595,
+        "mean_steps": 288.49,
+        "median_steps": 300.0,
+        "p95_steps": 300.0,
+        "reach90": 18,
+        "regression": 13,
+        "conversion": 0.2777777777777778,
+        "depth_histogram": [
+          8040,
+          6280,
+          458,
+          78,
+          82,
+          1000
+        ],
+        "horizons": 4,
+        "frames": 28849,
+        "no_block": 0,
+        "no_pusher": 9,
+        "fallback": 0
+      },
+      "known": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.9670968784383268,
+        "mean_steps": 36.42,
+        "median_steps": 36.0,
+        "p95_steps": 54.05,
+        "reach90": 100,
+        "regression": 5,
+        "conversion": 1.0,
+        "depth_histogram": [
+          82,
+          70,
+          118,
+          99,
+          74,
+          1083
+        ],
+        "horizons": 4,
+        "frames": 3642,
+        "no_block": 0,
+        "no_pusher": 0,
+        "fallback": 0
+      },
+      "auto": {
+        "n": 100,
+        "success": 100,
+        "rate": 1.0,
+        "peak": 0.969252332486031,
+        "mean_steps": 36.44,
+        "median_steps": 36.0,
+        "p95_steps": 53.099999999999994,
+        "reach90": 100,
+        "regression": 7,
+        "conversion": 1.0,
+        "depth_histogram": [
+          98,
+          91,
+          120,
+          73,
+          82,
+          1075
+        ],
+        "horizons": 4,
+        "frames": 3644,
+        "no_block": 0,
+        "no_pusher": 0,
+        "fallback": 0,
+        "mean_absolute_calibration_xy_deg": [
+          0.005221864419331948,
+          0.006944303136975094,
+          0.13135319453981278
+        ]
+      }
+    }
+  },
+  "extended_auto": {
+    "n": 1000,
+    "success": 1000,
+    "rate": 1.0,
+    "peak": 0.9680719557253225,
+    "mean_steps": 35.832,
+    "median_steps": 35.0,
+    "p95_steps": 54.0,
+    "reach90": 1000,
+    "regression": 55,
+    "conversion": 1.0,
+    "depth_histogram": [
+      864,
+      878,
+      1090,
+      851,
+      750,
+      10854
+    ],
+    "horizons": 4,
+    "frames": 35832,
+    "no_block": 0,
+    "no_pusher": 72,
+    "fallback": 0,
+    "mean_absolute_calibration_xy_deg": [
+      0.006393434526794389,
+      0.006322849125997485,
+      0.13165331744229372
+    ]
+  },
+  "apparent_perfect_alignment": {
+    "base": 1.0,
+    "x1": 0.8608488515120089,
+    "x2": 0.7307276853873365,
+    "rot1": 0.9702699773178091,
+    "rot5": 0.8547331070135382,
+    "both": 0.7640609498384898,
+    "neg": 0.7657562347703843,
+    "rot15": 0.5814909740483651,
+    "xy": 0.5507069953749372
+  }
+}
