@@ -4,7 +4,7 @@
 
 Verified 6416/320000 checkpointed updates and 0/8000 closed-loop episodes.
 
-Observed 7208 formal updates including unsaved work. All eight startup and restore checks passed. Rehearsal updates are excluded.
+Observed 7658 formal updates including unsaved work. All eight startup and restore checks passed. Rehearsal updates are excluded.
 
 ## Training
 
@@ -14,9 +14,9 @@ The trailing eight intervals are weighted by update count. Timing omits the firs
 
 | Fit | Step | Saved | Passes | Joint | Action | JEPA | Grad | Clip | s/batch | GiB |
 |---|---|---|---|---|---|---|---|---|---|---|
-| J1-1000 | 2050 | 1604 | 2.558 | 0.35477 | 0.22476 | 0.01485 | 1.84 | 0.0% | 6.635 | 9.84 |
+| J1-1000 | 2300 | 1604 | 2.869 | 0.33913 | 0.21123 | 0.01409 | 1.85 | 0.0% | 6.666 | 9.84 |
 | J2-1000 | 1604 | 1604 | 2.001 | 0.30064 | 0.21038 | 0.00947 | 2.17 | 0.0% | 6.566 | 11.30 |
-| J3-1000 | 1950 | 1604 | 2.433 | 0.41382 | 0.27934 | 0.01632 | 3.17 | 0.0% | 6.870 | 9.84 |
+| J3-1000 | 2150 | 1604 | 2.682 | 0.40281 | 0.27001 | 0.01581 | 3.28 | 0.0% | 6.879 | 9.84 |
 | J4-1000 | 1604 | 1604 | 2.001 | 0.31591 | 0.22911 | 0.00796 | 3.20 | 0.0% | 6.791 | 11.30 |
 
 ![Loss and closed-loop curves](curves.png)
