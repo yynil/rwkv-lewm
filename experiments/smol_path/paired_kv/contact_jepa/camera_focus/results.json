@@ -1,0 +1,4928 @@
+{
+  "task": "gym_pusht/PushT-v0",
+  "simulated": true,
+  "controllers": [
+    "cv",
+    "before",
+    "sharp",
+    "focus"
+  ],
+  "starts": [
+    56000000,
+    56000499
+  ],
+  "episodes": 20000,
+  "max_steps": 300,
+  "criterion": "coverage > 0.95",
+  "optical_checks": {
+    "clear": {
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "p999": 0.0
+    },
+    "lateral": {
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "p999": 0.0
+    },
+    "foreaft": {
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "p999": 0.0
+    },
+    "planar": {
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "p999": 0.0
+    },
+    "center": {
+      "mae": 0.040280189365148544,
+      "max_abs": 5.0,
+      "p999": 2.0
+    },
+    "near": {
+      "mae": 0.06526090204715729,
+      "max_abs": 6.0,
+      "p999": 3.0
+    },
+    "far": {
+      "mae": 0.09203800559043884,
+      "max_abs": 10.0,
+      "p999": 3.0
+    },
+    "missed": {
+      "mae": 0.271496444940567,
+      "max_abs": 9.0,
+      "p999": 5.0
+    },
+    "hunting": {
+      "mae": 0.11803144961595535,
+      "max_abs": 10.0,
+      "p999": 4.0
+    },
+    "combined": {
+      "mae": 0.1261357069015503,
+      "max_abs": 9.0,
+      "p999": 4.0
+    },
+    "rim_slopes": [
+      [
+        45.0,
+        7.800000190734863
+      ],
+      [
+        8.0,
+        38.20000076293945
+      ]
+    ]
+  },
+  "training_data": {
+    "aug_seed": 61407,
+    "test": {
+      "plane_max_error": 2.384185791015625e-07,
+      "faults_rejected": 10,
+      "valid": 94
+    },
+    "branches": "45428483c26aa87c3e014f4d12f9649c902d177a76e079887036ff4c7e6dd680",
+    "clips": "2cf0b9e52dc90d65e51ac164c650815e7560d38bb5581ed9aed1f66cfeebe7bb",
+    "source": "26f6a86f5a15fd6851570264bbffb7b6a6c3362ee5658bd90e300b4a8140d8e4",
+    "lens": "73f9096759d68d8aaf0180dc21d34eed434ccd19338c4422c9ac367c46f4c296",
+    "camera": "395e0af5a898e3efdeffff60df4f3c938949825d7c788d98bded173bfe5d0727",
+    "contact": {
+      "raw": 12288,
+      "kept": 12107,
+      "rejected": 181,
+      "counts": {
+        "commands": 0,
+        "teacher_finite": 0,
+        "teacher_optics": 0,
+        "teacher_light": 0,
+        "teacher_continuous": 0,
+        "teacher_inside": 0,
+        "teacher_exposure": 0,
+        "teacher_subject": 0,
+        "teacher_photometry": 0,
+        "teacher_replay": 0,
+        "optics": 0,
+        "light": 0,
+        "steady": 0,
+        "finite": 0,
+        "distance": 0,
+        "speed": 0,
+        "focus": 0,
+        "continuity": 0,
+        "radius": 0,
+        "inside": 26,
+        "margin": 26,
+        "sharp_subject": 0,
+        "sharp_exposure": 0,
+        "blur_subject": 151,
+        "blur_exposure": 0,
+        "repeat": 0,
+        "blur_tone": 0,
+        "sharp_tone": 0
+      },
+      "fingerprint": "04e5ff7942c134932d655fab2e48d269829e0cc99245bb96ef06f8eed154710d",
+      "checked_frames": 503808
+    },
+    "replay": {
+      "raw": 12288,
+      "kept": 11822,
+      "rejected": 466,
+      "counts": {
+        "commands": 5,
+        "teacher_finite": 0,
+        "teacher_optics": 0,
+        "teacher_light": 0,
+        "teacher_continuous": 0,
+        "teacher_inside": 29,
+        "teacher_exposure": 0,
+        "teacher_subject": 0,
+        "teacher_photometry": 0,
+        "teacher_replay": 0,
+        "optics": 0,
+        "light": 0,
+        "steady": 0,
+        "finite": 0,
+        "distance": 0,
+        "speed": 0,
+        "focus": 0,
+        "continuity": 0,
+        "radius": 0,
+        "inside": 238,
+        "margin": 237,
+        "sharp_subject": 9,
+        "sharp_exposure": 0,
+        "blur_subject": 211,
+        "blur_exposure": 0,
+        "repeat": 0,
+        "blur_tone": 0,
+        "sharp_tone": 0
+      },
+      "fingerprint": "87914cdfe70114be25bdf448c1e4dce8425f38c2e125459e380842a2050e2d66",
+      "checked_frames": 159744
+    }
+  },
+  "paired_config": {
+    "base": "a50762a03bdaa6967aee612d9279dd4d0bead2b3911a74d69884d3594e3d4b9e",
+    "code": "24528b5f271d632fc650052ee544e463e1d3be7286d8691c94b744b0f36cbd2b",
+    "seed": 741003,
+    "epochs": 4,
+    "batch": 96,
+    "updated": 693855,
+    "frozen": 788296
+  },
+  "response_table": "8274015c55ccda3683025de1bc9eb8e3dc34f19df63e6a3df5ee2ff07b1e317b",
+  "models": {
+    "before": "a50762a03bdaa6967aee612d9279dd4d0bead2b3911a74d69884d3594e3d4b9e",
+    "sharp": "3fc875a661946170b83d9d19ea15c9bba6fabd6ef8c416efe3101e040cc4f4c2",
+    "focus": "77b063f75b330c440d12d99e4e681a7b5c0d068a74cea0d70559d61fd54602cc"
+  },
+  "training": {
+    "sharp": [
+      {
+        "epoch": 1,
+        "step": 253,
+        "loss": [
+          0.298583447933197,
+          0.20359055697917938,
+          0.10274429619312286,
+          0.07430477440357208,
+          0.18834811449050903
+        ],
+        "ms": 28.835323332070846,
+        "peak_MiB": 5592.2685546875,
+        "order": "42b05536f767e6257c8e25b32e7c28a4659159d742eae0039a928e88a2371d93"
+      },
+      {
+        "epoch": 2,
+        "step": 506,
+        "loss": [
+          0.24859048426151276,
+          0.1579974889755249,
+          0.0956418514251709,
+          0.05907105281949043,
+          0.18642324209213257
+        ],
+        "ms": 27.95307031600725,
+        "peak_MiB": 5592.2685546875,
+        "order": "9af2e4353f4101d0db901bd7ecea86a8921be58845536a4123a70f1e3913e994"
+      },
+      {
+        "epoch": 3,
+        "step": 759,
+        "loss": [
+          0.2334975004196167,
+          0.14411921799182892,
+          0.09306695312261581,
+          0.05543631315231323,
+          0.1858956664800644
+        ],
+        "ms": 27.96615917799744,
+        "peak_MiB": 5592.2685546875,
+        "order": "492856dde172f38499ada001e72a8299d9f8fb95b63c40903abd69535e999df2"
+      },
+      {
+        "epoch": 4,
+        "step": 1012,
+        "loss": [
+          0.2267783284187317,
+          0.1379435658454895,
+          0.09187430888414383,
+          0.054118022322654724,
+          0.18552802503108978
+        ],
+        "ms": 26.505378873516317,
+        "peak_MiB": 5592.2685546875,
+        "order": "c8d3090b71f9e9d97a7cc13c5e1a0ccd0b13d9d86f6a3cf9cfb621fb8cf470be"
+      }
+    ],
+    "focus": [
+      {
+        "epoch": 1,
+        "step": 253,
+        "loss": [
+          0.42545995116233826,
+          0.313973993062973,
+          0.1434863805770874,
+          0.11298228055238724,
+          0.19806134700775146
+        ],
+        "ms": 43.82200408685518,
+        "peak_MiB": 5592.2685546875,
+        "order": "42b05536f767e6257c8e25b32e7c28a4659159d742eae0039a928e88a2371d93"
+      },
+      {
+        "epoch": 2,
+        "step": 506,
+        "loss": [
+          0.2994779050350189,
+          0.20235860347747803,
+          0.11203932017087936,
+          0.0758608877658844,
+          0.1894192397594452
+        ],
+        "ms": 39.61579799201163,
+        "peak_MiB": 5592.2685546875,
+        "order": "9af2e4353f4101d0db901bd7ecea86a8921be58845536a4123a70f1e3913e994"
+      },
+      {
+        "epoch": 3,
+        "step": 759,
+        "loss": [
+          0.2738111615180969,
+          0.1791088730096817,
+          0.10633628815412521,
+          0.06926331669092178,
+          0.18832539021968842
+        ],
+        "ms": 27.71618999996344,
+        "peak_MiB": 5592.2685546875,
+        "order": "492856dde172f38499ada001e72a8299d9f8fb95b63c40903abd69535e999df2"
+      },
+      {
+        "epoch": 4,
+        "step": 1012,
+        "loss": [
+          0.2648468613624573,
+          0.1709911972284317,
+          0.10416439175605774,
+          0.06745806336402893,
+          0.18777546286582947
+        ],
+        "ms": 28.298601367567912,
+        "peak_MiB": 5592.2685546875,
+        "order": "c8d3090b71f9e9d97a7cc13c5e1a0ccd0b13d9d86f6a3cf9cfb621fb8cf470be"
+      }
+    ]
+  },
+  "closed_loop": {
+    "clear": {
+      "cv": {
+        "n": 500,
+        "success": 500,
+        "peak": 0.9646979624419241,
+        "mean_steps": 36.88,
+        "reach90": 500,
+        "regress": 0,
+        "visibility": {
+          "n": 500,
+          "frames": 18440,
+          "full": 499,
+          "full_success": 499,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "before": {
+        "n": 500,
+        "success": 487,
+        "mean_steps": 52.65,
+        "p95_steps": 74.04999999999995,
+        "peak": 0.9622088664892504,
+        "reach90": 500,
+        "regress": 75,
+        "pose_mae": [
+          2.9673972814846605,
+          0.3738601333560946,
+          4.208004384889003
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 26325,
+          "full": 499,
+          "full_success": 486,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.974
+      },
+      "sharp": {
+        "n": 500,
+        "success": 464,
+        "mean_steps": 67.186,
+        "p95_steps": 300.0,
+        "peak": 0.9587244233213995,
+        "reach90": 500,
+        "regress": 64,
+        "pose_mae": [
+          2.88393189119962,
+          0.39169487868253566,
+          3.972820911420243
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 33593,
+          "full": 499,
+          "full_success": 463,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.928
+      },
+      "focus": {
+        "n": 500,
+        "success": 274,
+        "mean_steps": 166.356,
+        "p95_steps": 300.0,
+        "peak": 0.9507848515585009,
+        "reach90": 500,
+        "regress": 110,
+        "pose_mae": [
+          3.216772339265824,
+          0.2561744829174979,
+          3.1636416981359474
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 83178,
+          "full": 499,
+          "full_success": 273,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.548
+      }
+    },
+    "lateral": {
+      "cv": {
+        "n": 500,
+        "success": 156,
+        "peak": 0.9407887786651528,
+        "mean_steps": 256.768,
+        "reach90": 498,
+        "regress": 443,
+        "visibility": {
+          "n": 500,
+          "frames": 128384,
+          "full": 496,
+          "full_success": 154,
+          "clipped_steps": [
+            0,
+            21
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.3132530120481928
+      },
+      "before": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 46.38,
+        "p95_steps": 72.0,
+        "peak": 0.9633953698676764,
+        "reach90": 500,
+        "regress": 86,
+        "pose_mae": [
+          2.6480800301433765,
+          0.5438535297793645,
+          4.843415693996059
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 23190,
+          "full": 498,
+          "full_success": 498,
+          "clipped_steps": [
+            0,
+            10
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "sharp": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 56.17,
+        "p95_steps": 111.04999999999995,
+        "peak": 0.9602755539284255,
+        "reach90": 500,
+        "regress": 100,
+        "pose_mae": [
+          3.205016019632058,
+          0.4834343738394348,
+          4.362229659006085
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 28085,
+          "full": 498,
+          "full_success": 498,
+          "clipped_steps": [
+            0,
+            9
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "focus": {
+        "n": 500,
+        "success": 386,
+        "mean_steps": 137.006,
+        "p95_steps": 300.0,
+        "peak": 0.9548346437850621,
+        "reach90": 500,
+        "regress": 225,
+        "pose_mae": [
+          3.4215999409798252,
+          0.5081256795150818,
+          3.666813559895451
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 68503,
+          "full": 498,
+          "full_success": 384,
+          "clipped_steps": [
+            0,
+            8
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.772
+      }
+    },
+    "foreaft": {
+      "cv": {
+        "n": 500,
+        "success": 118,
+        "peak": 0.9362618279485949,
+        "mean_steps": 261.826,
+        "reach90": 476,
+        "regress": 418,
+        "visibility": {
+          "n": 500,
+          "frames": 130913,
+          "full": 499,
+          "full_success": 117,
+          "clipped_steps": [
+            0,
+            6
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.24789915966386555
+      },
+      "before": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 50.706,
+        "p95_steps": 79.09999999999991,
+        "peak": 0.9627882691773035,
+        "reach90": 500,
+        "regress": 85,
+        "pose_mae": [
+          3.2908050273710314,
+          0.4503884385988273,
+          4.657663874567377
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 25353,
+          "full": 498,
+          "full_success": 498,
+          "clipped_steps": [
+            0,
+            2
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "sharp": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 52.9,
+        "p95_steps": 87.0,
+        "peak": 0.9617982101793636,
+        "reach90": 500,
+        "regress": 117,
+        "pose_mae": [
+          3.185550722480608,
+          0.4276575424261896,
+          4.427133676775085
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 26450,
+          "full": 498,
+          "full_success": 498,
+          "clipped_steps": [
+            0,
+            2
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "focus": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 51.108,
+        "p95_steps": 85.0,
+        "peak": 0.9622514489663878,
+        "reach90": 500,
+        "regress": 99,
+        "pose_mae": [
+          3.1927715052977335,
+          0.4359862080535177,
+          4.182700557044772
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 25554,
+          "full": 498,
+          "full_success": 498,
+          "clipped_steps": [
+            0,
+            2
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      }
+    },
+    "planar": {
+      "cv": {
+        "n": 500,
+        "success": 76,
+        "peak": 0.9082790791444355,
+        "mean_steps": 282.01,
+        "reach90": 306,
+        "regress": 241,
+        "visibility": {
+          "n": 500,
+          "frames": 141005,
+          "full": 492,
+          "full_success": 76,
+          "clipped_steps": [
+            11,
+            32
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.24836601307189543
+      },
+      "before": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 57.252,
+        "p95_steps": 101.0,
+        "peak": 0.9615402670329627,
+        "reach90": 500,
+        "regress": 129,
+        "pose_mae": [
+          3.7868575133789144,
+          0.5887633597620524,
+          5.581052221718807
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 28626,
+          "full": 496,
+          "full_success": 496,
+          "clipped_steps": [
+            2,
+            12
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "sharp": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 51.54,
+        "p95_steps": 89.04999999999995,
+        "peak": 0.9625666202253316,
+        "reach90": 500,
+        "regress": 121,
+        "pose_mae": [
+          3.1987978494541367,
+          0.4684605457146296,
+          4.449506625213993
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 25770,
+          "full": 495,
+          "full_success": 495,
+          "clipped_steps": [
+            0,
+            14
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "focus": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 51.518,
+        "p95_steps": 91.0,
+        "peak": 0.9632308860598792,
+        "reach90": 500,
+        "regress": 80,
+        "pose_mae": [
+          3.156459829941242,
+          0.5155274468445794,
+          4.214406014247403
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 25759,
+          "full": 495,
+          "full_success": 495,
+          "clipped_steps": [
+            0,
+            13
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      }
+    },
+    "center": {
+      "cv": {
+        "n": 500,
+        "success": 500,
+        "peak": 0.9655313463617962,
+        "mean_steps": 36.862,
+        "reach90": 500,
+        "regress": 0,
+        "visibility": {
+          "n": 500,
+          "frames": 18431,
+          "full": 499,
+          "full_success": 499,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "before": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 43.972,
+        "p95_steps": 66.0,
+        "peak": 0.9629500957904509,
+        "reach90": 500,
+        "regress": 63,
+        "pose_mae": [
+          2.688396897127902,
+          0.3788902842492086,
+          4.262092320265272
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 21986,
+          "full": 499,
+          "full_success": 499,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "sharp": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 44.028,
+        "p95_steps": 65.0,
+        "peak": 0.962686901148641,
+        "reach90": 500,
+        "regress": 67,
+        "pose_mae": [
+          2.5248520268138175,
+          0.4095963359481052,
+          3.9434671108302246
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 22014,
+          "full": 499,
+          "full_success": 499,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "focus": {
+        "n": 500,
+        "success": 494,
+        "mean_steps": 49.354,
+        "p95_steps": 80.04999999999995,
+        "peak": 0.9609356027778915,
+        "reach90": 500,
+        "regress": 66,
+        "pose_mae": [
+          2.807818668561427,
+          0.38387717065437754,
+          4.001618973036975
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 24677,
+          "full": 499,
+          "full_success": 493,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.988
+      }
+    },
+    "near": {
+      "cv": {
+        "n": 500,
+        "success": 500,
+        "peak": 0.9640307888540588,
+        "mean_steps": 37.412,
+        "reach90": 500,
+        "regress": 2,
+        "visibility": {
+          "n": 500,
+          "frames": 18706,
+          "full": 499,
+          "full_success": 499,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "before": {
+        "n": 500,
+        "success": 133,
+        "mean_steps": 232.634,
+        "p95_steps": 300.0,
+        "peak": 0.9414652222618226,
+        "reach90": 496,
+        "regress": 359,
+        "pose_mae": [
+          3.9538410123887178,
+          0.2396341499991407,
+          4.253907003192269
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 116317,
+          "full": 499,
+          "full_success": 133,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.26814516129032256
+      },
+      "sharp": {
+        "n": 500,
+        "success": 132,
+        "mean_steps": 231.55,
+        "p95_steps": 300.0,
+        "peak": 0.9386242110918979,
+        "reach90": 494,
+        "regress": 329,
+        "pose_mae": [
+          4.053463999391721,
+          0.183810674426401,
+          2.981576621124328
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 115775,
+          "full": 498,
+          "full_success": 132,
+          "clipped_steps": [
+            0,
+            2
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.26720647773279355
+      },
+      "focus": {
+        "n": 500,
+        "success": 440,
+        "mean_steps": 82.454,
+        "p95_steps": 300.0,
+        "peak": 0.9566325266929608,
+        "reach90": 500,
+        "regress": 75,
+        "pose_mae": [
+          2.943142843989869,
+          0.265802962194771,
+          3.8884236749682146
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 41227,
+          "full": 499,
+          "full_success": 439,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.88
+      }
+    },
+    "far": {
+      "cv": {
+        "n": 500,
+        "success": 500,
+        "peak": 0.9645905969298622,
+        "mean_steps": 37.12,
+        "reach90": 500,
+        "regress": 0,
+        "visibility": {
+          "n": 500,
+          "frames": 18560,
+          "full": 499,
+          "full_success": 499,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "before": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 45.142,
+        "p95_steps": 69.0,
+        "peak": 0.9638688986391571,
+        "reach90": 500,
+        "regress": 56,
+        "pose_mae": [
+          2.248454640641244,
+          0.3437279196175794,
+          4.404740730570981
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 22571,
+          "full": 499,
+          "full_success": 499,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "sharp": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 42.856,
+        "p95_steps": 63.0,
+        "peak": 0.9634534775943159,
+        "reach90": 500,
+        "regress": 67,
+        "pose_mae": [
+          2.131367064599884,
+          0.43704928473471116,
+          4.288975078749645
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 21428,
+          "full": 499,
+          "full_success": 499,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "focus": {
+        "n": 500,
+        "success": 475,
+        "mean_steps": 60.696,
+        "p95_steps": 158.44999999999322,
+        "peak": 0.9597977921424162,
+        "reach90": 500,
+        "regress": 61,
+        "pose_mae": [
+          2.8630124647930297,
+          0.32134693472630327,
+          4.056401980296082
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 30348,
+          "full": 499,
+          "full_success": 474,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.95
+      }
+    },
+    "missed": {
+      "cv": {
+        "n": 500,
+        "success": 138,
+        "peak": 0.9104335791134356,
+        "mean_steps": 264.686,
+        "reach90": 347,
+        "regress": 189,
+        "visibility": {
+          "n": 500,
+          "frames": 132343,
+          "full": 499,
+          "full_success": 138,
+          "clipped_steps": [
+            0,
+            2
+          ],
+          "rgb_range": [
+            51,
+            209
+          ]
+        },
+        "conversion90": 0.3976945244956772
+      },
+      "before": {
+        "n": 500,
+        "success": 5,
+        "mean_steps": 297.59,
+        "p95_steps": 300.0,
+        "peak": 0.48308853063075863,
+        "reach90": 32,
+        "regress": 27,
+        "pose_mae": [
+          20.191045045377123,
+          65.65327237366532,
+          18.152167368745058
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 148795,
+          "full": 498,
+          "full_success": 5,
+          "clipped_steps": [
+            6,
+            9
+          ],
+          "rgb_range": [
+            50,
+            209
+          ]
+        },
+        "conversion90": 0.15625
+      },
+      "sharp": {
+        "n": 500,
+        "success": 6,
+        "mean_steps": 297.914,
+        "p95_steps": 300.0,
+        "peak": 0.5013326811364673,
+        "reach90": 32,
+        "regress": 26,
+        "pose_mae": [
+          22.411280964771237,
+          57.295270223418434,
+          19.639647731444136
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 148957,
+          "full": 500,
+          "full_success": 6,
+          "clipped_steps": [
+            0,
+            0
+          ],
+          "rgb_range": [
+            51,
+            209
+          ]
+        },
+        "conversion90": 0.1875
+      },
+      "focus": {
+        "n": 500,
+        "success": 489,
+        "mean_steps": 51.898,
+        "p95_steps": 83.04999999999995,
+        "peak": 0.963005351918536,
+        "reach90": 500,
+        "regress": 78,
+        "pose_mae": [
+          2.783593276410161,
+          0.7031606246258285,
+          3.6806714409794465
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 25949,
+          "full": 498,
+          "full_success": 487,
+          "clipped_steps": [
+            0,
+            2
+          ],
+          "rgb_range": [
+            51,
+            209
+          ]
+        },
+        "conversion90": 0.978
+      }
+    },
+    "hunting": {
+      "cv": {
+        "n": 500,
+        "success": 500,
+        "peak": 0.9642473781878435,
+        "mean_steps": 46.204,
+        "reach90": 500,
+        "regress": 12,
+        "visibility": {
+          "n": 500,
+          "frames": 23102,
+          "full": 499,
+          "full_success": 499,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "before": {
+        "n": 500,
+        "success": 499,
+        "mean_steps": 84.814,
+        "p95_steps": 188.0,
+        "peak": 0.9623141700109892,
+        "reach90": 500,
+        "regress": 188,
+        "pose_mae": [
+          8.27652419920253,
+          9.282167100557096,
+          7.179287330692008
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 42407,
+          "full": 499,
+          "full_success": 498,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.998
+      },
+      "sharp": {
+        "n": 500,
+        "success": 497,
+        "mean_steps": 84.498,
+        "p95_steps": 172.0,
+        "peak": 0.9627706685299001,
+        "reach90": 500,
+        "regress": 185,
+        "pose_mae": [
+          9.393198596345758,
+          6.856461147889952,
+          7.569131829808402
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 42249,
+          "full": 499,
+          "full_success": 496,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.994
+      },
+      "focus": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 49.322,
+        "p95_steps": 81.04999999999995,
+        "peak": 0.9619583062304377,
+        "reach90": 500,
+        "regress": 75,
+        "pose_mae": [
+          2.9089477136804653,
+          0.39867889538396645,
+          3.8079057462507993
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 24661,
+          "full": 499,
+          "full_success": 499,
+          "clipped_steps": [
+            0,
+            1
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      }
+    },
+    "combined": {
+      "cv": {
+        "n": 500,
+        "success": 76,
+        "peak": 0.9059872778964184,
+        "mean_steps": 284.288,
+        "reach90": 303,
+        "regress": 235,
+        "visibility": {
+          "n": 500,
+          "frames": 142144,
+          "full": 493,
+          "full_success": 75,
+          "clipped_steps": [
+            7,
+            26
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.2508250825082508
+      },
+      "before": {
+        "n": 500,
+        "success": 483,
+        "mean_steps": 118.418,
+        "p95_steps": 262.0999999999999,
+        "peak": 0.9614284384687689,
+        "reach90": 500,
+        "regress": 277,
+        "pose_mae": [
+          11.313162360686986,
+          10.027198342529577,
+          10.654372458678944
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 59209,
+          "full": 494,
+          "full_success": 477,
+          "clipped_steps": [
+            2,
+            24
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 0.966
+      },
+      "sharp": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 85.578,
+        "p95_steps": 160.04999999999995,
+        "peak": 0.962707835742091,
+        "reach90": 500,
+        "regress": 205,
+        "pose_mae": [
+          11.611534333945306,
+          7.833081813702237,
+          10.38698131125553
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 42789,
+          "full": 497,
+          "full_success": 497,
+          "clipped_steps": [
+            0,
+            9
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      },
+      "focus": {
+        "n": 500,
+        "success": 500,
+        "mean_steps": 50.502,
+        "p95_steps": 83.0,
+        "peak": 0.9619747923625219,
+        "reach90": 500,
+        "regress": 80,
+        "pose_mae": [
+          3.399960707945258,
+          0.5143663641969026,
+          4.179118833736093
+        ],
+        "visibility": {
+          "n": 500,
+          "frames": 25251,
+          "full": 496,
+          "full_success": 496,
+          "clipped_steps": [
+            0,
+            12
+          ],
+          "rgb_range": [
+            35,
+            209
+          ]
+        },
+        "conversion90": 1.0
+      }
+    }
+  },
+  "focus_vs_sharp": {
+    "clear": {
+      "both": 256,
+      "focus_only": 18,
+      "sharp_only": 208,
+      "neither": 18
+    },
+    "lateral": {
+      "both": 386,
+      "focus_only": 0,
+      "sharp_only": 114,
+      "neither": 0
+    },
+    "foreaft": {
+      "both": 500,
+      "focus_only": 0,
+      "sharp_only": 0,
+      "neither": 0
+    },
+    "planar": {
+      "both": 500,
+      "focus_only": 0,
+      "sharp_only": 0,
+      "neither": 0
+    },
+    "center": {
+      "both": 494,
+      "focus_only": 0,
+      "sharp_only": 6,
+      "neither": 0
+    },
+    "near": {
+      "both": 122,
+      "focus_only": 318,
+      "sharp_only": 10,
+      "neither": 50
+    },
+    "far": {
+      "both": 475,
+      "focus_only": 0,
+      "sharp_only": 25,
+      "neither": 0
+    },
+    "missed": {
+      "both": 6,
+      "focus_only": 483,
+      "sharp_only": 0,
+      "neither": 11
+    },
+    "hunting": {
+      "both": 497,
+      "focus_only": 3,
+      "sharp_only": 0,
+      "neither": 0
+    },
+    "combined": {
+      "both": 500,
+      "focus_only": 0,
+      "sharp_only": 0,
+      "neither": 0
+    }
+  },
+  "same_motion": {
+    "before": {
+      "model": "a50762a03bdaa6967aee612d9279dd4d0bead2b3911a74d69884d3594e3d4b9e",
+      "n": 9946,
+      "horizons": [
+        1,
+        2,
+        4
+      ],
+      "turns": [
+        1581,
+        2163,
+        2881
+      ],
+      "modes": {
+        "clear": {
+          "current": {
+            "xy": [
+              3.2596311569213867
+            ],
+            "degrees": [
+              0.4918372631072998
+            ],
+            "puck": [
+              4.467461109161377
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              0.0
+            ],
+            "degrees": [
+              0.0
+            ],
+            "puck": [
+              0.0
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "degrees": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "puck": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actual": {
+            "xy": [
+              2.9928791522979736,
+              3.1008334159851074,
+              3.4856045246124268
+            ],
+            "degrees": [
+              0.6453543901443481,
+              0.7735607624053955,
+              1.1200555562973022
+            ],
+            "puck": [
+              4.0281982421875,
+              4.007952690124512,
+              4.0185933113098145
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.471414804458618,
+              4.0997748374938965,
+              5.5967841148376465
+            ],
+            "degrees": [
+              0.8362348079681396,
+              1.3095512390136719,
+              2.2976770401000977
+            ],
+            "puck": [
+              9.798572540283203,
+              17.65729331970215,
+              32.26533508300781
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.094708442687988,
+              35.11275863647461,
+              58.80792236328125
+            ],
+            "degrees": [
+              3.4122698307037354,
+              11.101380348205566,
+              18.00359344482422
+            ],
+            "puck": [
+              53.582881927490234,
+              103.34830474853516,
+              154.68687438964844
+            ]
+          },
+          "latent_drift": 0.0,
+          "sign": [
+            1515,
+            2069,
+            2693
+          ]
+        },
+        "lateral": {
+          "current": {
+            "xy": [
+              3.195396900177002
+            ],
+            "degrees": [
+              0.6738346815109253
+            ],
+            "puck": [
+              5.119198322296143
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              2.1567509174346924
+            ],
+            "degrees": [
+              0.577325165271759
+            ],
+            "puck": [
+              2.2281394004821777
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              2.1261844635009766,
+              2.11547589302063,
+              2.119353771209717
+            ],
+            "degrees": [
+              0.5932518839836121,
+              0.6021842360496521,
+              0.6253279447555542
+            ],
+            "puck": [
+              2.2721471786499023,
+              2.249155044555664,
+              2.311607599258423
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.00447416305542,
+              3.1103100776672363,
+              3.507819890975952
+            ],
+            "degrees": [
+              0.804089367389679,
+              0.920666515827179,
+              1.2468717098236084
+            ],
+            "puck": [
+              4.6890435218811035,
+              4.617615222930908,
+              4.630124568939209
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.396472930908203,
+              4.0209455490112305,
+              5.505416393280029
+            ],
+            "degrees": [
+              0.9853361248970032,
+              1.44855797290802,
+              2.4196319580078125
+            ],
+            "puck": [
+              10.149065971374512,
+              17.799890518188477,
+              32.272457122802734
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.035353660583496,
+              35.177486419677734,
+              58.800636291503906
+            ],
+            "degrees": [
+              3.492794990539551,
+              11.149816513061523,
+              18.02666473388672
+            ],
+            "puck": [
+              53.67822265625,
+              103.35884094238281,
+              154.64743041992188
+            ]
+          },
+          "latent_drift": 0.006124450359493494,
+          "sign": [
+            1507,
+            2055,
+            2688
+          ]
+        },
+        "foreaft": {
+          "current": {
+            "xy": [
+              3.6978259086608887
+            ],
+            "degrees": [
+              0.5472353100776672
+            ],
+            "puck": [
+              5.02459192276001
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              2.4632091522216797
+            ],
+            "degrees": [
+              0.5135229825973511
+            ],
+            "puck": [
+              2.6157279014587402
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              2.5015571117401123,
+              2.5221376419067383,
+              2.5758748054504395
+            ],
+            "degrees": [
+              0.569308340549469,
+              0.5853169560432434,
+              0.6213367581367493
+            ],
+            "puck": [
+              2.8663249015808105,
+              2.9379806518554688,
+              3.1193454265594482
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.5302963256835938,
+              3.6409265995025635,
+              4.022876739501953
+            ],
+            "degrees": [
+              0.6970911026000977,
+              0.821262538433075,
+              1.1765742301940918
+            ],
+            "puck": [
+              4.729335784912109,
+              4.737076759338379,
+              4.822413444519043
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.8850643634796143,
+              4.481795787811279,
+              5.926156044006348
+            ],
+            "degrees": [
+              0.8745027780532837,
+              1.3432698249816895,
+              2.326258897781372
+            ],
+            "puck": [
+              10.109395027160645,
+              17.81622886657715,
+              32.32553482055664
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.32557487487793,
+              35.33654022216797,
+              58.93732452392578
+            ],
+            "degrees": [
+              3.418973684310913,
+              11.11386775970459,
+              18.018352508544922
+            ],
+            "puck": [
+              53.6674919128418,
+              103.39251708984375,
+              154.7369384765625
+            ]
+          },
+          "latent_drift": 0.005697070155292749,
+          "sign": [
+            1515,
+            2063,
+            2693
+          ]
+        },
+        "planar": {
+          "current": {
+            "xy": [
+              4.34000301361084
+            ],
+            "degrees": [
+              0.757609486579895
+            ],
+            "puck": [
+              6.027603626251221
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              4.149646282196045
+            ],
+            "degrees": [
+              0.7283021211624146
+            ],
+            "puck": [
+              4.47489595413208
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              4.146032333374023,
+              4.135473728179932,
+              4.155858039855957
+            ],
+            "degrees": [
+              0.760166347026825,
+              0.7834417819976807,
+              0.8287166357040405
+            ],
+            "puck": [
+              4.510045528411865,
+              4.469454765319824,
+              4.595003128051758
+            ]
+          },
+          "actual": {
+            "xy": [
+              4.248171329498291,
+              4.3302998542785645,
+              4.686609745025635
+            ],
+            "degrees": [
+              0.8767312169075012,
+              0.9914834499359131,
+              1.3189133405685425
+            ],
+            "puck": [
+              5.792107582092285,
+              5.72260046005249,
+              5.810642719268799
+            ]
+          },
+          "hold": {
+            "xy": [
+              4.529026985168457,
+              5.082704067230225,
+              6.4738006591796875
+            ],
+            "degrees": [
+              1.0545756816864014,
+              1.5102001428604126,
+              2.473968744277954
+            ],
+            "puck": [
+              10.778911590576172,
+              18.22580909729004,
+              32.56596374511719
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.589435577392578,
+              35.536705017089844,
+              59.0067024230957
+            ],
+            "degrees": [
+              3.5167040824890137,
+              11.154037475585938,
+              18.049352645874023
+            ],
+            "puck": [
+              53.620033264160156,
+              103.29853820800781,
+              154.64901733398438
+            ]
+          },
+          "latent_drift": 0.008625376969575882,
+          "sign": [
+            1510,
+            2061,
+            2683
+          ]
+        },
+        "center": {
+          "current": {
+            "xy": [
+              2.9806182384490967
+            ],
+            "degrees": [
+              0.4582403004169464
+            ],
+            "puck": [
+              4.5544257164001465
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              0.8684918880462646
+            ],
+            "degrees": [
+              0.21319355070590973
+            ],
+            "puck": [
+              0.8645678758621216
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              0.8497275710105896,
+              0.842445969581604,
+              0.8401461243629456
+            ],
+            "degrees": [
+              0.22312088310718536,
+              0.22582124173641205,
+              0.23402835428714752
+            ],
+            "puck": [
+              0.8782796263694763,
+              0.8676784038543701,
+              0.8962960243225098
+            ]
+          },
+          "actual": {
+            "xy": [
+              2.7005550861358643,
+              2.8177247047424316,
+              3.2290446758270264
+            ],
+            "degrees": [
+              0.6190682053565979,
+              0.747338056564331,
+              1.0961850881576538
+            ],
+            "puck": [
+              4.067467212677002,
+              4.028627395629883,
+              4.035136699676514
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.197373151779175,
+              3.846463441848755,
+              5.360337257385254
+            ],
+            "degrees": [
+              0.813800573348999,
+              1.2905609607696533,
+              2.280841588973999
+            ],
+            "puck": [
+              9.788578033447266,
+              17.61846160888672,
+              32.203731536865234
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              11.918911933898926,
+              35.01115798950195,
+              58.68860626220703
+            ],
+            "degrees": [
+              3.3995375633239746,
+              11.092534065246582,
+              17.988100051879883
+            ],
+            "puck": [
+              53.543418884277344,
+              103.27091217041016,
+              154.5741424560547
+            ]
+          },
+          "latent_drift": 0.002225534524768591,
+          "sign": [
+            1510,
+            2069,
+            2698
+          ]
+        },
+        "near": {
+          "current": {
+            "xy": [
+              4.172397613525391
+            ],
+            "degrees": [
+              0.4750319719314575
+            ],
+            "puck": [
+              5.025021553039551
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              1.8713682889938354
+            ],
+            "degrees": [
+              0.4942229986190796
+            ],
+            "puck": [
+              1.9980778694152832
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              1.8354904651641846,
+              1.8245069980621338,
+              1.8249645233154297
+            ],
+            "degrees": [
+              0.5405451655387878,
+              0.546998918056488,
+              0.5640571117401123
+            ],
+            "puck": [
+              1.8295788764953613,
+              1.7987055778503418,
+              1.827344536781311
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.7515017986297607,
+              3.833214044570923,
+              4.175623416900635
+            ],
+            "degrees": [
+              0.693709671497345,
+              0.8273348808288574,
+              1.1826468706130981
+            ],
+            "puck": [
+              3.932912588119507,
+              3.904202938079834,
+              3.8634605407714844
+            ]
+          },
+          "hold": {
+            "xy": [
+              4.33726692199707,
+              4.902766227722168,
+              6.320797920227051
+            ],
+            "degrees": [
+              0.8402726054191589,
+              1.3195462226867676,
+              2.317042827606201
+            ],
+            "puck": [
+              9.855711936950684,
+              17.566083908081055,
+              32.09687423706055
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.32385540008545,
+              34.777610778808594,
+              58.013885498046875
+            ],
+            "degrees": [
+              3.357903003692627,
+              10.945682525634766,
+              17.789804458618164
+            ],
+            "puck": [
+              53.3365478515625,
+              102.7373046875,
+              153.69676208496094
+            ]
+          },
+          "latent_drift": 0.006526347249746323,
+          "sign": [
+            1483,
+            2043,
+            2679
+          ]
+        },
+        "far": {
+          "current": {
+            "xy": [
+              2.7172491550445557
+            ],
+            "degrees": [
+              0.4492681622505188
+            ],
+            "puck": [
+              4.60560941696167
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              2.654700517654419
+            ],
+            "degrees": [
+              0.30798929929733276
+            ],
+            "puck": [
+              2.1960906982421875
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              2.559645175933838,
+              2.528461456298828,
+              2.497540235519409
+            ],
+            "degrees": [
+              0.3672279417514801,
+              0.3802994191646576,
+              0.40482720732688904
+            ],
+            "puck": [
+              2.0965497493743896,
+              2.028109073638916,
+              2.02292799949646
+            ]
+          },
+          "actual": {
+            "xy": [
+              2.5439891815185547,
+              2.6581814289093018,
+              3.1031858921051025
+            ],
+            "degrees": [
+              0.6405782699584961,
+              0.7637848854064941,
+              1.1083240509033203
+            ],
+            "puck": [
+              4.107021331787109,
+              4.0472493171691895,
+              4.054473876953125
+            ]
+          },
+          "hold": {
+            "xy": [
+              2.947591781616211,
+              3.6158480644226074,
+              5.14388370513916
+            ],
+            "degrees": [
+              0.8034237027168274,
+              1.2819510698318481,
+              2.2720985412597656
+            ],
+            "puck": [
+              9.813211441040039,
+              17.61639976501465,
+              32.19539260864258
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              11.619298934936523,
+              34.77241897583008,
+              58.26947784423828
+            ],
+            "degrees": [
+              3.3917598724365234,
+              11.049488067626953,
+              17.906002044677734
+            ],
+            "puck": [
+              53.24989700317383,
+              102.89566802978516,
+              154.13436889648438
+            ]
+          },
+          "latent_drift": 0.0043776985257864,
+          "sign": [
+            1515,
+            2065,
+            2692
+          ]
+        },
+        "missed": {
+          "current": {
+            "xy": [
+              13.026264190673828
+            ],
+            "degrees": [
+              25.335954666137695
+            ],
+            "puck": [
+              17.842512130737305
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              10.462185859680176
+            ],
+            "degrees": [
+              25.320674896240234
+            ],
+            "puck": [
+              14.171893119812012
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              10.430044174194336,
+              10.438409805297852,
+              10.56964111328125
+            ],
+            "degrees": [
+              23.80832290649414,
+              23.803325653076172,
+              23.85635757446289
+            ],
+            "puck": [
+              11.812759399414062,
+              11.54975700378418,
+              11.485166549682617
+            ]
+          },
+          "actual": {
+            "xy": [
+              12.366077423095703,
+              12.365267753601074,
+              12.608382225036621
+            ],
+            "degrees": [
+              23.812593460083008,
+              23.827903747558594,
+              24.04187774658203
+            ],
+            "puck": [
+              14.269933700561523,
+              13.934597969055176,
+              13.766240119934082
+            ]
+          },
+          "hold": {
+            "xy": [
+              13.071670532226562,
+              13.332601547241211,
+              14.141069412231445
+            ],
+            "degrees": [
+              25.580726623535156,
+              25.907644271850586,
+              26.668258666992188
+            ],
+            "puck": [
+              19.452592849731445,
+              23.911787033081055,
+              34.73875045776367
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              17.417787551879883,
+              34.405860900878906,
+              53.191871643066406
+            ],
+            "degrees": [
+              24.760984420776367,
+              28.953014373779297,
+              33.53501510620117
+            ],
+            "puck": [
+              56.92369842529297,
+              101.97618103027344,
+              149.03321838378906
+            ]
+          },
+          "latent_drift": 0.07615723460912704,
+          "sign": [
+            1156,
+            1605,
+            2128
+          ]
+        },
+        "hunting": {
+          "current": {
+            "xy": [
+              8.041702270507812
+            ],
+            "degrees": [
+              5.277238845825195
+            ],
+            "puck": [
+              9.486695289611816
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              6.574570655822754
+            ],
+            "degrees": [
+              5.212926864624023
+            ],
+            "puck": [
+              7.036423206329346
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              6.518551349639893,
+              6.496712684631348,
+              6.526817321777344
+            ],
+            "degrees": [
+              4.931551456451416,
+              4.961582183837891,
+              5.033040523529053
+            ],
+            "puck": [
+              6.520193576812744,
+              6.3463850021362305,
+              6.386473178863525
+            ]
+          },
+          "actual": {
+            "xy": [
+              7.690776824951172,
+              7.744034767150879,
+              8.056989669799805
+            ],
+            "degrees": [
+              5.091983795166016,
+              5.213768482208252,
+              5.558605194091797
+            ],
+            "puck": [
+              8.208719253540039,
+              8.031522750854492,
+              8.022833824157715
+            ]
+          },
+          "hold": {
+            "xy": [
+              8.194369316101074,
+              8.666837692260742,
+              9.829608917236328
+            ],
+            "degrees": [
+              5.602126121520996,
+              6.045653343200684,
+              6.986578941345215
+            ],
+            "puck": [
+              13.440237998962402,
+              20.115779876708984,
+              33.453487396240234
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              14.843966484069824,
+              35.246795654296875,
+              56.84931564331055
+            ],
+            "degrees": [
+              7.3246750831604,
+              14.123177528381348,
+              20.447906494140625
+            ],
+            "puck": [
+              54.576637268066406,
+              102.58587646484375,
+              152.41973876953125
+            ]
+          },
+          "latent_drift": 0.035228848457336426,
+          "sign": [
+            1378,
+            1906,
+            2494
+          ]
+        },
+        "combined": {
+          "current": {
+            "xy": [
+              11.859333992004395
+            ],
+            "degrees": [
+              6.63929557800293
+            ],
+            "puck": [
+              13.413846969604492
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              11.204113006591797
+            ],
+            "degrees": [
+              6.597346782684326
+            ],
+            "puck": [
+              11.88591194152832
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              11.326563835144043,
+              11.270544052124023,
+              11.257309913635254
+            ],
+            "degrees": [
+              6.231983661651611,
+              6.269319534301758,
+              6.3646111488342285
+            ],
+            "puck": [
+              11.453420639038086,
+              11.105570793151855,
+              11.144683837890625
+            ]
+          },
+          "actual": {
+            "xy": [
+              11.774384498596191,
+              11.767879486083984,
+              11.966554641723633
+            ],
+            "degrees": [
+              6.327472686767578,
+              6.434091567993164,
+              6.776248455047607
+            ],
+            "puck": [
+              12.523358345031738,
+              12.162992477416992,
+              12.169060707092285
+            ]
+          },
+          "hold": {
+            "xy": [
+              11.974177360534668,
+              12.348238945007324,
+              13.3556547164917
+            ],
+            "degrees": [
+              6.926146507263184,
+              7.3474040031433105,
+              8.254535675048828
+            ],
+            "puck": [
+              16.85994529724121,
+              22.914104461669922,
+              35.56940460205078
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              18.099802017211914,
+              37.70065689086914,
+              58.79183578491211
+            ],
+            "degrees": [
+              8.439865112304688,
+              15.006214141845703,
+              21.251893997192383
+            ],
+            "puck": [
+              55.699615478515625,
+              103.205078125,
+              152.91664123535156
+            ]
+          },
+          "latent_drift": 0.040479134768247604,
+          "sign": [
+            1369,
+            1884,
+            2482
+          ]
+        }
+      }
+    },
+    "sharp": {
+      "model": "3fc875a661946170b83d9d19ea15c9bba6fabd6ef8c416efe3101e040cc4f4c2",
+      "n": 9946,
+      "horizons": [
+        1,
+        2,
+        4
+      ],
+      "turns": [
+        1581,
+        2163,
+        2881
+      ],
+      "modes": {
+        "clear": {
+          "current": {
+            "xy": [
+              3.3500161170959473
+            ],
+            "degrees": [
+              0.5528143644332886
+            ],
+            "puck": [
+              4.622900485992432
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              0.0
+            ],
+            "degrees": [
+              0.0
+            ],
+            "puck": [
+              0.0
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "degrees": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "puck": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.1004014015197754,
+              3.218684673309326,
+              3.5867724418640137
+            ],
+            "degrees": [
+              0.6760199666023254,
+              0.7935546636581421,
+              1.1323145627975464
+            ],
+            "puck": [
+              4.286133766174316,
+              4.260995388031006,
+              4.266223907470703
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.5453639030456543,
+              4.1665215492248535,
+              5.656656742095947
+            ],
+            "degrees": [
+              0.8751294612884521,
+              1.3448245525360107,
+              2.326859474182129
+            ],
+            "puck": [
+              9.955767631530762,
+              17.786169052124023,
+              32.379940032958984
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.245725631713867,
+              35.47050094604492,
+              59.38786315917969
+            ],
+            "degrees": [
+              3.450260639190674,
+              11.187438011169434,
+              18.125219345092773
+            ],
+            "puck": [
+              53.79423904418945,
+              103.6419906616211,
+              155.07630920410156
+            ]
+          },
+          "latent_drift": 0.0,
+          "sign": [
+            1521,
+            2077,
+            2708
+          ]
+        },
+        "lateral": {
+          "current": {
+            "xy": [
+              3.610945224761963
+            ],
+            "degrees": [
+              0.6430822610855103
+            ],
+            "puck": [
+              4.8547539710998535
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              1.0223135948181152
+            ],
+            "degrees": [
+              0.3873949944972992
+            ],
+            "puck": [
+              1.1214497089385986
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              1.0175325870513916,
+              1.0241658687591553,
+              1.0460896492004395
+            ],
+            "degrees": [
+              0.40413230657577515,
+              0.4118306040763855,
+              0.42947182059288025
+            ],
+            "puck": [
+              1.3365662097930908,
+              1.4000202417373657,
+              1.526014804840088
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.349757432937622,
+              3.457756996154785,
+              3.812575340270996
+            ],
+            "degrees": [
+              0.7595029473304749,
+              0.8723846077919006,
+              1.202828049659729
+            ],
+            "puck": [
+              4.46897554397583,
+              4.429612159729004,
+              4.430149078369141
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.7862954139709473,
+              4.387762069702148,
+              5.8471527099609375
+            ],
+            "degrees": [
+              0.9521384835243225,
+              1.4203969240188599,
+              2.3953895568847656
+            ],
+            "puck": [
+              10.04397964477539,
+              17.816574096679688,
+              32.37736892700195
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.401907920837402,
+              35.55665588378906,
+              59.433387756347656
+            ],
+            "degrees": [
+              3.5046300888061523,
+              11.226053237915039,
+              18.15329360961914
+            ],
+            "puck": [
+              53.858516693115234,
+              103.6574935913086,
+              155.04737854003906
+            ]
+          },
+          "latent_drift": 0.004788313060998917,
+          "sign": [
+            1518,
+            2071,
+            2704
+          ]
+        },
+        "foreaft": {
+          "current": {
+            "xy": [
+              3.670804262161255
+            ],
+            "degrees": [
+              0.5226487517356873
+            ],
+            "puck": [
+              4.9805006980896
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              2.2962498664855957
+            ],
+            "degrees": [
+              0.36867088079452515
+            ],
+            "puck": [
+              2.4311633110046387
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              2.3385822772979736,
+              2.35734224319458,
+              2.405038833618164
+            ],
+            "degrees": [
+              0.42622455954551697,
+              0.44402870535850525,
+              0.48017388582229614
+            ],
+            "puck": [
+              2.715177536010742,
+              2.7857680320739746,
+              2.9682860374450684
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.511558771133423,
+              3.6353087425231934,
+              4.017882347106934
+            ],
+            "degrees": [
+              0.6645691990852356,
+              0.7857810854911804,
+              1.1356980800628662
+            ],
+            "puck": [
+              4.769816875457764,
+              4.77203369140625,
+              4.846771240234375
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.856994867324829,
+              4.452760219573975,
+              5.89411735534668
+            ],
+            "degrees": [
+              0.846713662147522,
+              1.3182429075241089,
+              2.301166534423828
+            ],
+            "puck": [
+              10.15770149230957,
+              17.870281219482422,
+              32.363059997558594
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.441949844360352,
+              35.68980407714844,
+              59.48285675048828
+            ],
+            "degrees": [
+              3.4356870651245117,
+              11.178356170654297,
+              18.11227035522461
+            ],
+            "puck": [
+              53.91223907470703,
+              103.71575927734375,
+              155.13510131835938
+            ]
+          },
+          "latent_drift": 0.004939865320920944,
+          "sign": [
+            1516,
+            2076,
+            2702
+          ]
+        },
+        "planar": {
+          "current": {
+            "xy": [
+              3.698805570602417
+            ],
+            "degrees": [
+              0.6260865330696106
+            ],
+            "puck": [
+              4.970059871673584
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              2.4558537006378174
+            ],
+            "degrees": [
+              0.47530561685562134
+            ],
+            "puck": [
+              2.6100432872772217
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              2.4800753593444824,
+              2.499286651611328,
+              2.5508499145507812
+            ],
+            "degrees": [
+              0.516825795173645,
+              0.5361821055412292,
+              0.5745864510536194
+            ],
+            "puck": [
+              2.900507926940918,
+              2.9741318225860596,
+              3.1705968379974365
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.539522647857666,
+              3.6589748859405518,
+              4.036175727844238
+            ],
+            "degrees": [
+              0.7485641241073608,
+              0.8668275475502014,
+              1.209385871887207
+            ],
+            "puck": [
+              4.786595344543457,
+              4.790902614593506,
+              4.875513553619385
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.8769848346710205,
+              4.468918800354004,
+              5.903733730316162
+            ],
+            "degrees": [
+              0.9424835443496704,
+              1.4097431898117065,
+              2.3865442276000977
+            ],
+            "puck": [
+              10.15958023071289,
+              17.872753143310547,
+              32.38745880126953
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.44418716430664,
+              35.66289138793945,
+              59.439453125
+            ],
+            "degrees": [
+              3.4908607006073,
+              11.198246955871582,
+              18.11871910095215
+            ],
+            "puck": [
+              53.86043167114258,
+              103.65705871582031,
+              155.080078125
+            ]
+          },
+          "latent_drift": 0.006696020718663931,
+          "sign": [
+            1512,
+            2069,
+            2693
+          ]
+        },
+        "center": {
+          "current": {
+            "xy": [
+              2.887021541595459
+            ],
+            "degrees": [
+              0.5109913945198059
+            ],
+            "puck": [
+              4.30984354019165
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              0.9000341892242432
+            ],
+            "degrees": [
+              0.2066110074520111
+            ],
+            "puck": [
+              1.4558972120285034
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              0.9030556678771973,
+              0.9006454944610596,
+              0.9031694531440735
+            ],
+            "degrees": [
+              0.22917675971984863,
+              0.2335832715034485,
+              0.24362808465957642
+            ],
+            "puck": [
+              1.50360906124115,
+              1.5017799139022827,
+              1.570762276649475
+            ]
+          },
+          "actual": {
+            "xy": [
+              2.635895013809204,
+              2.7751657962799072,
+              3.1874806880950928
+            ],
+            "degrees": [
+              0.6484686136245728,
+              0.7679594159126282,
+              1.1122974157333374
+            ],
+            "puck": [
+              3.9816524982452393,
+              3.9740614891052246,
+              4.00999116897583
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.0995593070983887,
+              3.7569539546966553,
+              5.282407283782959
+            ],
+            "degrees": [
+              0.8435390591621399,
+              1.3163516521453857,
+              2.301243543624878
+            ],
+            "puck": [
+              9.722949028015137,
+              17.634292602539062,
+              32.27049255371094
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              11.966465950012207,
+              35.285274505615234,
+              59.17103576660156
+            ],
+            "degrees": [
+              3.4284894466400146,
+              11.158491134643555,
+              18.098621368408203
+            ],
+            "puck": [
+              53.644630432128906,
+              103.4866943359375,
+              154.90594482421875
+            ]
+          },
+          "latent_drift": 0.0022056407760828733,
+          "sign": [
+            1520,
+            2074,
+            2696
+          ]
+        },
+        "near": {
+          "current": {
+            "xy": [
+              4.130374431610107
+            ],
+            "degrees": [
+              0.41120240092277527
+            ],
+            "puck": [
+              4.477005958557129
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              1.4118467569351196
+            ],
+            "degrees": [
+              0.4396567642688751
+            ],
+            "puck": [
+              1.4391822814941406
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              1.3623480796813965,
+              1.3561583757400513,
+              1.3624787330627441
+            ],
+            "degrees": [
+              0.4687756299972534,
+              0.4754657447338104,
+              0.4915961027145386
+            ],
+            "puck": [
+              1.665964961051941,
+              1.7305206060409546,
+              1.8666120767593384
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.7483632564544678,
+              3.838623046875,
+              4.169699668884277
+            ],
+            "degrees": [
+              0.6017842888832092,
+              0.7352758646011353,
+              1.095409631729126
+            ],
+            "puck": [
+              3.810509443283081,
+              3.820561408996582,
+              3.8582653999328613
+            ]
+          },
+          "hold": {
+            "xy": [
+              4.29048490524292,
+              4.8667097091674805,
+              6.298611164093018
+            ],
+            "degrees": [
+              0.768035888671875,
+              1.2489954233169556,
+              2.247662305831909
+            ],
+            "puck": [
+              9.79682445526123,
+              17.65876579284668,
+              32.2899284362793
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.41038990020752,
+              35.11931610107422,
+              58.66554260253906
+            ],
+            "degrees": [
+              3.35060715675354,
+              11.016676902770996,
+              17.931177139282227
+            ],
+            "puck": [
+              53.357460021972656,
+              102.9942398071289,
+              154.20123291015625
+            ]
+          },
+          "latent_drift": 0.004675716627389193,
+          "sign": [
+            1508,
+            2067,
+            2693
+          ]
+        },
+        "far": {
+          "current": {
+            "xy": [
+              2.637470006942749
+            ],
+            "degrees": [
+              0.5308734178543091
+            ],
+            "puck": [
+              4.596136093139648
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              1.8474704027175903
+            ],
+            "degrees": [
+              0.2639537453651428
+            ],
+            "puck": [
+              2.2867398262023926
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              1.7887458801269531,
+              1.774114966392517,
+              1.7576547861099243
+            ],
+            "degrees": [
+              0.30326417088508606,
+              0.3105986714363098,
+              0.3272920250892639
+            ],
+            "puck": [
+              2.2692008018493652,
+              2.228163719177246,
+              2.28631329536438
+            ]
+          },
+          "actual": {
+            "xy": [
+              2.3929965496063232,
+              2.5371198654174805,
+              2.9785356521606445
+            ],
+            "degrees": [
+              0.6499557495117188,
+              0.7689986228942871,
+              1.1132152080535889
+            ],
+            "puck": [
+              4.182711601257324,
+              4.168819427490234,
+              4.204640865325928
+            ]
+          },
+          "hold": {
+            "xy": [
+              2.841339349746704,
+              3.5075621604919434,
+              5.0418877601623535
+            ],
+            "degrees": [
+              0.8572688698768616,
+              1.3299100399017334,
+              2.313237428665161
+            ],
+            "puck": [
+              9.782389640808105,
+              17.600921630859375,
+              32.17720031738281
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              11.822002410888672,
+              35.19976043701172,
+              58.97428512573242
+            ],
+            "degrees": [
+              3.421988010406494,
+              11.132198333740234,
+              18.039085388183594
+            ],
+            "puck": [
+              53.66783142089844,
+              103.42243957519531,
+              154.7548370361328
+            ]
+          },
+          "latent_drift": 0.003484398126602173,
+          "sign": [
+            1520,
+            2074,
+            2699
+          ]
+        },
+        "missed": {
+          "current": {
+            "xy": [
+              15.175540924072266
+            ],
+            "degrees": [
+              18.075458526611328
+            ],
+            "puck": [
+              19.495065689086914
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              12.380715370178223
+            ],
+            "degrees": [
+              18.045677185058594
+            ],
+            "puck": [
+              15.466253280639648
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              11.92004108428955,
+              11.870925903320312,
+              11.9304838180542
+            ],
+            "degrees": [
+              17.001829147338867,
+              16.997112274169922,
+              17.0577392578125
+            ],
+            "puck": [
+              12.951018333435059,
+              12.638554573059082,
+              12.559639930725098
+            ]
+          },
+          "actual": {
+            "xy": [
+              14.186673164367676,
+              14.138728141784668,
+              14.308971405029297
+            ],
+            "degrees": [
+              17.03133201599121,
+              17.05135726928711,
+              17.26750946044922
+            ],
+            "puck": [
+              16.043657302856445,
+              15.649714469909668,
+              15.456809997558594
+            ]
+          },
+          "hold": {
+            "xy": [
+              15.183403968811035,
+              15.376708984375,
+              16.044721603393555
+            ],
+            "degrees": [
+              18.29820442199707,
+              18.62643814086914,
+              19.404613494873047
+            ],
+            "puck": [
+              21.15096664428711,
+              25.514415740966797,
+              36.06026077270508
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              19.50020408630371,
+              36.74077606201172,
+              55.90324020385742
+            ],
+            "degrees": [
+              18.164783477783203,
+              23.037986755371094,
+              28.216861724853516
+            ],
+            "puck": [
+              58.456424713134766,
+              103.64776611328125,
+              150.94471740722656
+            ]
+          },
+          "latent_drift": 0.06669197976589203,
+          "sign": [
+            1181,
+            1623,
+            2177
+          ]
+        },
+        "hunting": {
+          "current": {
+            "xy": [
+              9.274809837341309
+            ],
+            "degrees": [
+              3.845949172973633
+            ],
+            "puck": [
+              10.470680236816406
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              7.48987340927124
+            ],
+            "degrees": [
+              3.7488341331481934
+            ],
+            "puck": [
+              7.831866264343262
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              7.418672561645508,
+              7.38546895980835,
+              7.402022361755371
+            ],
+            "degrees": [
+              3.6233086585998535,
+              3.6550493240356445,
+              3.7314178943634033
+            ],
+            "puck": [
+              7.415294170379639,
+              7.229118347167969,
+              7.31928014755249
+            ]
+          },
+          "actual": {
+            "xy": [
+              8.918173789978027,
+              8.967977523803711,
+              9.257319450378418
+            ],
+            "degrees": [
+              3.803938865661621,
+              3.927535057067871,
+              4.27751350402832
+            ],
+            "puck": [
+              9.45681381225586,
+              9.247292518615723,
+              9.272297859191895
+            ]
+          },
+          "hold": {
+            "xy": [
+              9.406148910522461,
+              9.858770370483398,
+              10.970105171203613
+            ],
+            "degrees": [
+              4.1511125564575195,
+              4.591935634613037,
+              5.539322376251221
+            ],
+            "puck": [
+              14.445240020751953,
+              21.044137954711914,
+              34.241058349609375
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              16.222753524780273,
+              36.714229583740234,
+              58.57912063598633
+            ],
+            "degrees": [
+              6.097074031829834,
+              13.148758888244629,
+              19.658538818359375
+            ],
+            "puck": [
+              55.33574295043945,
+              103.44495391845703,
+              153.46873474121094
+            ]
+          },
+          "latent_drift": 0.03174120932817459,
+          "sign": [
+            1388,
+            1914,
+            2511
+          ]
+        },
+        "combined": {
+          "current": {
+            "xy": [
+              11.953289031982422
+            ],
+            "degrees": [
+              5.2198262214660645
+            ],
+            "puck": [
+              13.117036819458008
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              10.512690544128418
+            ],
+            "degrees": [
+              5.129093647003174
+            ],
+            "puck": [
+              11.006900787353516
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              10.614229202270508,
+              10.56255054473877,
+              10.552817344665527
+            ],
+            "degrees": [
+              4.878263473510742,
+              4.915383815765381,
+              5.012320518493652
+            ],
+            "puck": [
+              10.718550682067871,
+              10.454261779785156,
+              10.549762725830078
+            ]
+          },
+          "actual": {
+            "xy": [
+              11.807831764221191,
+              11.81396770477295,
+              12.013057708740234
+            ],
+            "degrees": [
+              5.033214569091797,
+              5.145192623138428,
+              5.488265037536621
+            ],
+            "puck": [
+              12.322473526000977,
+              12.012402534484863,
+              12.035799980163574
+            ]
+          },
+          "hold": {
+            "xy": [
+              12.051762580871582,
+              12.445755004882812,
+              13.459860801696777
+            ],
+            "degrees": [
+              5.4981231689453125,
+              5.9236369132995605,
+              6.846410274505615
+            ],
+            "puck": [
+              16.822509765625,
+              23.041006088256836,
+              35.80129623413086
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              18.619604110717773,
+              38.425743103027344,
+              59.869529724121094
+            ],
+            "degrees": [
+              7.219252586364746,
+              13.966110229492188,
+              20.359272003173828
+            ],
+            "puck": [
+              56.307376861572266,
+              104.01903533935547,
+              153.9254150390625
+            ]
+          },
+          "latent_drift": 0.036939892917871475,
+          "sign": [
+            1384,
+            1896,
+            2514
+          ]
+        }
+      }
+    },
+    "focus": {
+      "model": "77b063f75b330c440d12d99e4e681a7b5c0d068a74cea0d70559d61fd54602cc",
+      "n": 9946,
+      "horizons": [
+        1,
+        2,
+        4
+      ],
+      "turns": [
+        1581,
+        2163,
+        2881
+      ],
+      "modes": {
+        "clear": {
+          "current": {
+            "xy": [
+              3.935662269592285
+            ],
+            "degrees": [
+              0.5261097550392151
+            ],
+            "puck": [
+              4.7206501960754395
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              0.0
+            ],
+            "degrees": [
+              0.0
+            ],
+            "puck": [
+              0.0
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "degrees": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "puck": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.709826707839966,
+              3.8093297481536865,
+              4.127570629119873
+            ],
+            "degrees": [
+              0.6612198948860168,
+              0.7814048528671265,
+              1.1220899820327759
+            ],
+            "puck": [
+              4.459004878997803,
+              4.42535400390625,
+              4.430059432983398
+            ]
+          },
+          "hold": {
+            "xy": [
+              4.091838836669922,
+              4.666098594665527,
+              6.101288795471191
+            ],
+            "degrees": [
+              0.8364500999450684,
+              1.3070435523986816,
+              2.289494276046753
+            ],
+            "puck": [
+              10.058860778808594,
+              17.863101959228516,
+              32.443965911865234
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.714517593383789,
+              35.94709777832031,
+              60.00099182128906
+            ],
+            "degrees": [
+              3.4522883892059326,
+              11.225897789001465,
+              18.216796875
+            ],
+            "puck": [
+              53.954315185546875,
+              103.88612365722656,
+              155.40997314453125
+            ]
+          },
+          "latent_drift": 0.0,
+          "sign": [
+            1517,
+            2079,
+            2713
+          ]
+        },
+        "lateral": {
+          "current": {
+            "xy": [
+              4.057607650756836
+            ],
+            "degrees": [
+              0.7189571857452393
+            ],
+            "puck": [
+              4.935814380645752
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              0.9453312158584595
+            ],
+            "degrees": [
+              0.4742985963821411
+            ],
+            "puck": [
+              1.1183538436889648
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              0.9328659772872925,
+              0.9381967782974243,
+              0.962003767490387
+            ],
+            "degrees": [
+              0.45695602893829346,
+              0.460428386926651,
+              0.4765961766242981
+            ],
+            "puck": [
+              1.3820868730545044,
+              1.4637155532836914,
+              1.6115202903747559
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.8116326332092285,
+              3.9019131660461426,
+              4.212096214294434
+            ],
+            "degrees": [
+              0.8068830370903015,
+              0.9135726094245911,
+              1.2363766431808472
+            ],
+            "puck": [
+              4.647111892700195,
+              4.599260330200195,
+              4.603610515594482
+            ]
+          },
+          "hold": {
+            "xy": [
+              4.197769641876221,
+              4.760234832763672,
+              6.173403263092041
+            ],
+            "degrees": [
+              1.0025675296783447,
+              1.4679368734359741,
+              2.436650514602661
+            ],
+            "puck": [
+              10.140800476074219,
+              17.897197723388672,
+              32.44511032104492
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.785722732543945,
+              35.998348236083984,
+              60.02213668823242
+            ],
+            "degrees": [
+              3.534233331680298,
+              11.282279014587402,
+              18.26393699645996
+            ],
+            "puck": [
+              54.02249526977539,
+              103.91997528076172,
+              155.4102325439453
+            ]
+          },
+          "latent_drift": 0.005721496418118477,
+          "sign": [
+            1520,
+            2072,
+            2710
+          ]
+        },
+        "foreaft": {
+          "current": {
+            "xy": [
+              3.689544200897217
+            ],
+            "degrees": [
+              0.5400899052619934
+            ],
+            "puck": [
+              4.756445407867432
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              2.475446939468384
+            ],
+            "degrees": [
+              0.3686267137527466
+            ],
+            "puck": [
+              2.6519341468811035
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              2.4845917224884033,
+              2.4951400756835938,
+              2.5346932411193848
+            ],
+            "degrees": [
+              0.4192776083946228,
+              0.4392257630825043,
+              0.47808387875556946
+            ],
+            "puck": [
+              2.8800675868988037,
+              2.935640573501587,
+              3.1127567291259766
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.550964117050171,
+              3.668081283569336,
+              4.027566909790039
+            ],
+            "degrees": [
+              0.6800451874732971,
+              0.7996894717216492,
+              1.1408873796463013
+            ],
+            "puck": [
+              4.673835277557373,
+              4.677073955535889,
+              4.763811111450195
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.8610196113586426,
+              4.4518256187438965,
+              5.891623497009277
+            ],
+            "degrees": [
+              0.8442668318748474,
+              1.3142433166503906,
+              2.2950901985168457
+            ],
+            "puck": [
+              10.089741706848145,
+              17.864429473876953,
+              32.40705490112305
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.563223838806152,
+              35.96193313598633,
+              59.94876480102539
+            ],
+            "degrees": [
+              3.453277349472046,
+              11.224574089050293,
+              18.202367782592773
+            ],
+            "puck": [
+              53.961082458496094,
+              103.89502716064453,
+              155.43734741210938
+            ]
+          },
+          "latent_drift": 0.004976153373718262,
+          "sign": [
+            1522,
+            2074,
+            2698
+          ]
+        },
+        "planar": {
+          "current": {
+            "xy": [
+              3.7117581367492676
+            ],
+            "degrees": [
+              0.6853880286216736
+            ],
+            "puck": [
+              4.810029983520508
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              2.655473470687866
+            ],
+            "degrees": [
+              0.5208553075790405
+            ],
+            "puck": [
+              2.8892159461975098
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              2.647571325302124,
+              2.6556191444396973,
+              2.695269823074341
+            ],
+            "degrees": [
+              0.562642514705658,
+              0.5804672241210938,
+              0.619075357913971
+            ],
+            "puck": [
+              3.1170244216918945,
+              3.1745753288269043,
+              3.3653533458709717
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.5651469230651855,
+              3.6782782077789307,
+              4.033782958984375
+            ],
+            "degrees": [
+              0.8092594742774963,
+              0.923566997051239,
+              1.2628628015518188
+            ],
+            "puck": [
+              4.727547645568848,
+              4.72666072845459,
+              4.819486618041992
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.877218246459961,
+              4.460673809051514,
+              5.888200759887695
+            ],
+            "degrees": [
+              0.9749476909637451,
+              1.4390982389450073,
+              2.412018299102783
+            ],
+            "puck": [
+              10.130660057067871,
+              17.88678550720215,
+              32.426292419433594
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.58179759979248,
+              35.96834945678711,
+              59.94789123535156
+            ],
+            "degrees": [
+              3.544530153274536,
+              11.285101890563965,
+              18.25101089477539
+            ],
+            "puck": [
+              53.97072982788086,
+              103.89189147949219,
+              155.43569946289062
+            ]
+          },
+          "latent_drift": 0.007083776406943798,
+          "sign": [
+            1520,
+            2068,
+            2698
+          ]
+        },
+        "center": {
+          "current": {
+            "xy": [
+              3.1950347423553467
+            ],
+            "degrees": [
+              0.504056990146637
+            ],
+            "puck": [
+              4.434025764465332
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              1.162121057510376
+            ],
+            "degrees": [
+              0.1860484629869461
+            ],
+            "puck": [
+              1.2794537544250488
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              1.1531460285186768,
+              1.1419802904129028,
+              1.1353615522384644
+            ],
+            "degrees": [
+              0.20136572420597076,
+              0.20732620358467102,
+              0.21828508377075195
+            ],
+            "puck": [
+              1.3173362016677856,
+              1.3076575994491577,
+              1.3570235967636108
+            ]
+          },
+          "actual": {
+            "xy": [
+              2.9818716049194336,
+              3.107682943344116,
+              3.483045816421509
+            ],
+            "degrees": [
+              0.6503161787986755,
+              0.7716052532196045,
+              1.1116896867752075
+            ],
+            "puck": [
+              4.1587090492248535,
+              4.135768890380859,
+              4.146620750427246
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.3807413578033447,
+              4.008856773376465,
+              5.504654407501221
+            ],
+            "degrees": [
+              0.8230984807014465,
+              1.2968510389328003,
+              2.280176877975464
+            ],
+            "puck": [
+              9.830044746398926,
+              17.70646858215332,
+              32.318702697753906
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.281927108764648,
+              35.703712463378906,
+              59.760780334472656
+            ],
+            "degrees": [
+              3.4494447708129883,
+              11.220565795898438,
+              18.200210571289062
+            ],
+            "puck": [
+              53.88721466064453,
+              103.822998046875,
+              155.332763671875
+            ]
+          },
+          "latent_drift": 0.0021408477332443,
+          "sign": [
+            1523,
+            2074,
+            2706
+          ]
+        },
+        "near": {
+          "current": {
+            "xy": [
+              3.4482991695404053
+            ],
+            "degrees": [
+              0.48288825154304504
+            ],
+            "puck": [
+              4.4302802085876465
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              0.8915247321128845
+            ],
+            "degrees": [
+              0.2547788918018341
+            ],
+            "puck": [
+              1.3495125770568848
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              0.9230310320854187,
+              0.9219943881034851,
+              0.9285640120506287
+            ],
+            "degrees": [
+              0.2830757796764374,
+              0.2881048917770386,
+              0.3005317151546478
+            ],
+            "puck": [
+              1.524422287940979,
+              1.557023286819458,
+              1.664616584777832
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.1432464122772217,
+              3.259023666381836,
+              3.619234323501587
+            ],
+            "degrees": [
+              0.63688063621521,
+              0.7570862770080566,
+              1.0993067026138306
+            ],
+            "puck": [
+              3.956134080886841,
+              3.9328086376190186,
+              3.9348645210266113
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.618783473968506,
+              4.233143329620361,
+              5.710733890533447
+            ],
+            "degrees": [
+              0.8076428771018982,
+              1.2826801538467407,
+              2.2696280479431152
+            ],
+            "puck": [
+              9.753555297851562,
+              17.638084411621094,
+              32.260398864746094
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.219594955444336,
+              35.386226654052734,
+              59.250099182128906
+            ],
+            "degrees": [
+              3.412564516067505,
+              11.140079498291016,
+              18.088430404663086
+            ],
+            "puck": [
+              53.6475830078125,
+              103.45176696777344,
+              154.82814025878906
+            ]
+          },
+          "latent_drift": 0.0034361041616648436,
+          "sign": [
+            1512,
+            2076,
+            2705
+          ]
+        },
+        "far": {
+          "current": {
+            "xy": [
+              3.3385744094848633
+            ],
+            "degrees": [
+              0.48610585927963257
+            ],
+            "puck": [
+              4.501022815704346
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              1.0269775390625
+            ],
+            "degrees": [
+              0.23727567493915558
+            ],
+            "puck": [
+              0.9825600981712341
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              0.9883925914764404,
+              0.9809590578079224,
+              0.9796982407569885
+            ],
+            "degrees": [
+              0.257540762424469,
+              0.2630939185619354,
+              0.27420419454574585
+            ],
+            "puck": [
+              1.140021562576294,
+              1.1872209310531616,
+              1.2929003238677979
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.107485055923462,
+              3.2266061305999756,
+              3.5890684127807617
+            ],
+            "degrees": [
+              0.6153770685195923,
+              0.7379499077796936,
+              1.0865967273712158
+            ],
+            "puck": [
+              4.114790916442871,
+              4.084724426269531,
+              4.075804233551025
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.503352403640747,
+              4.11722469329834,
+              5.598149299621582
+            ],
+            "degrees": [
+              0.8011398315429688,
+              1.2759264707565308,
+              2.2618794441223145
+            ],
+            "puck": [
+              9.839722633361816,
+              17.706941604614258,
+              32.319366455078125
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.337823867797852,
+              35.67012405395508,
+              59.6522216796875
+            ],
+            "degrees": [
+              3.4243531227111816,
+              11.196730613708496,
+              18.16206169128418
+            ],
+            "puck": [
+              53.826210021972656,
+              103.70481872558594,
+              155.16064453125
+            ]
+          },
+          "latent_drift": 0.0025500201154500246,
+          "sign": [
+            1521,
+            2079,
+            2718
+          ]
+        },
+        "missed": {
+          "current": {
+            "xy": [
+              2.9400885105133057
+            ],
+            "degrees": [
+              0.8604604601860046
+            ],
+            "puck": [
+              4.132426738739014
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              3.7516839504241943
+            ],
+            "degrees": [
+              0.6904595494270325
+            ],
+            "puck": [
+              4.90997314453125
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              4.161680221557617,
+              4.154239654541016,
+              4.142601490020752
+            ],
+            "degrees": [
+              0.9369344115257263,
+              0.9502305388450623,
+              0.9777884483337402
+            ],
+            "puck": [
+              5.479977130889893,
+              5.268942832946777,
+              5.3427815437316895
+            ]
+          },
+          "actual": {
+            "xy": [
+              2.3920750617980957,
+              2.5648367404937744,
+              3.124330997467041
+            ],
+            "degrees": [
+              1.197269082069397,
+              1.2756479978561401,
+              1.5669782161712646
+            ],
+            "puck": [
+              3.3491597175598145,
+              3.3258934020996094,
+              3.519473075866699
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.287437915802002,
+              4.002528190612793,
+              5.592021465301514
+            ],
+            "degrees": [
+              1.1586638689041138,
+              1.6178754568099976,
+              2.5873560905456543
+            ],
+            "puck": [
+              9.805227279663086,
+              17.714824676513672,
+              32.379554748535156
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              10.015429496765137,
+              31.32392120361328,
+              52.97608184814453
+            ],
+            "degrees": [
+              3.4140079021453857,
+              10.518078804016113,
+              17.032276153564453
+            ],
+            "puck": [
+              50.42205810546875,
+              98.91471099853516,
+              149.05572509765625
+            ]
+          },
+          "latent_drift": 0.019534742459654808,
+          "sign": [
+            1456,
+            2003,
+            2649
+          ]
+        },
+        "hunting": {
+          "current": {
+            "xy": [
+              3.2086336612701416
+            ],
+            "degrees": [
+              0.5134830474853516
+            ],
+            "puck": [
+              4.251534938812256
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              1.646411418914795
+            ],
+            "degrees": [
+              0.3543979823589325
+            ],
+            "puck": [
+              2.0545263290405273
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              1.7293580770492554,
+              1.7318209409713745,
+              1.7473458051681519
+            ],
+            "degrees": [
+              0.431676983833313,
+              0.4417398273944855,
+              0.46392500400543213
+            ],
+            "puck": [
+              2.33724308013916,
+              2.3285703659057617,
+              2.440835475921631
+            ]
+          },
+          "actual": {
+            "xy": [
+              2.839761257171631,
+              2.9805476665496826,
+              3.412545680999756
+            ],
+            "degrees": [
+              0.7230879068374634,
+              0.8363415002822876,
+              1.1785067319869995
+            ],
+            "puck": [
+              3.6306684017181396,
+              3.65128493309021,
+              3.7139296531677246
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.4158172607421875,
+              4.062108516693115,
+              5.576082229614258
+            ],
+            "degrees": [
+              0.8324102163314819,
+              1.306838035583496,
+              2.2945334911346436
+            ],
+            "puck": [
+              9.748740196228027,
+              17.67203140258789,
+              32.334476470947266
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              11.601146697998047,
+              34.325462341308594,
+              57.642215728759766
+            ],
+            "degrees": [
+              3.3843071460723877,
+              10.975400924682617,
+              17.82445526123047
+            ],
+            "puck": [
+              52.87161636352539,
+              102.3460922241211,
+              153.41342163085938
+            ]
+          },
+          "latent_drift": 0.009605523198843002,
+          "sign": [
+            1508,
+            2051,
+            2694
+          ]
+        },
+        "combined": {
+          "current": {
+            "xy": [
+              3.796701669692993
+            ],
+            "degrees": [
+              0.6610507965087891
+            ],
+            "puck": [
+              4.712291240692139
+            ]
+          },
+          "state_drift": {
+            "xy": [
+              2.4545037746429443
+            ],
+            "degrees": [
+              0.5547827482223511
+            ],
+            "puck": [
+              2.9201114177703857
+            ]
+          },
+          "forecast_drift": {
+            "xy": [
+              2.556791067123413,
+              2.565790891647339,
+              2.6015565395355225
+            ],
+            "degrees": [
+              0.6314620971679688,
+              0.6452991366386414,
+              0.6791683435440063
+            ],
+            "puck": [
+              3.1755001544952393,
+              3.168854236602783,
+              3.3064181804656982
+            ]
+          },
+          "actual": {
+            "xy": [
+              3.5207762718200684,
+              3.639786720275879,
+              4.017868995666504
+            ],
+            "degrees": [
+              0.8448198437690735,
+              0.9551010727882385,
+              1.282211184501648
+            ],
+            "puck": [
+              4.232460021972656,
+              4.230632305145264,
+              4.3059210777282715
+            ]
+          },
+          "hold": {
+            "xy": [
+              3.9691779613494873,
+              4.558478355407715,
+              6.005353927612305
+            ],
+            "degrees": [
+              0.9570103883743286,
+              1.4258877038955688,
+              2.4014384746551514
+            ],
+            "puck": [
+              10.070433616638184,
+              17.87306785583496,
+              32.44675064086914
+            ]
+          },
+          "shuffled": {
+            "xy": [
+              12.011491775512695,
+              34.56558609008789,
+              57.75150680541992
+            ],
+            "degrees": [
+              3.4583029747009277,
+              11.001509666442871,
+              17.829524993896484
+            ],
+            "puck": [
+              52.97199630737305,
+              102.40062713623047,
+              153.45651245117188
+            ]
+          },
+          "latent_drift": 0.011365390382707119,
+          "sign": [
+            1490,
+            2042,
+            2681
+          ]
+        }
+      }
+    }
+  },
+  "contacts": {
+    "seed": 683114,
+    "pairs": 512,
+    "models": {
+      "before": "a50762a03bdaa6967aee612d9279dd4d0bead2b3911a74d69884d3594e3d4b9e",
+      "sharp": "3fc875a661946170b83d9d19ea15c9bba6fabd6ef8c416efe3101e040cc4f4c2",
+      "focus": "77b063f75b330c440d12d99e4e681a7b5c0d068a74cea0d70559d61fd54602cc"
+    },
+    "modes": {
+      "clear": {
+        "before": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.563337840651073,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "sharp": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.434808628518828,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "focus": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.454830593638806,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        }
+      },
+      "lateral": {
+        "before": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.5701079932526267,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "sharp": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.4436807519684884,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "focus": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.4608910444237821,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        }
+      },
+      "foreaft": {
+        "before": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.6063314692968276,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "sharp": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.4943402548192066,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "focus": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.5111609594988185,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        }
+      },
+      "planar": {
+        "before": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.6704585878109928,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "sharp": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.498118463798641,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "focus": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.5205840350489954,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        }
+      },
+      "center": {
+        "before": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.5474220274246755,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "sharp": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.4377011018630617,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "focus": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.4379606771150693,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        }
+      },
+      "near": {
+        "before": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.5933015098080388,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "sharp": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.4687935838911006,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "focus": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.4440171859366253,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        }
+      },
+      "far": {
+        "before": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.5629846571662347,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "sharp": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.4266063660010824,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        },
+        "focus": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.4310721569428135,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        }
+      },
+      "missed": {
+        "before": {
+          "n_pairs": 512,
+          "sign": 0.9794921875,
+          "both": 0.9609375,
+          "opposite": 0.962890625,
+          "error": 3.068771191984875,
+          "swap_sign": 0.0205078125,
+          "correct_pairs": 492
+        },
+        "sharp": {
+          "n_pairs": 512,
+          "sign": 0.9833984375,
+          "both": 0.966796875,
+          "opposite": 0.966796875,
+          "error": 2.7338497547382223,
+          "swap_sign": 0.0166015625,
+          "correct_pairs": 495
+        },
+        "focus": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.8371564248626475,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        }
+      },
+      "hunting": {
+        "before": {
+          "n_pairs": 512,
+          "sign": 0.9873046875,
+          "both": 0.98046875,
+          "opposite": 0.986328125,
+          "error": 2.180138591056621,
+          "swap_sign": 0.0126953125,
+          "correct_pairs": 502
+        },
+        "sharp": {
+          "n_pairs": 512,
+          "sign": 0.994140625,
+          "both": 0.98828125,
+          "opposite": 0.98828125,
+          "error": 2.06619802028753,
+          "swap_sign": 0.005859375,
+          "correct_pairs": 506
+        },
+        "focus": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.5640283702470705,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        }
+      },
+      "combined": {
+        "before": {
+          "n_pairs": 512,
+          "sign": 0.9892578125,
+          "both": 0.978515625,
+          "opposite": 0.978515625,
+          "error": 2.4690367982032004,
+          "swap_sign": 0.0107421875,
+          "correct_pairs": 501
+        },
+        "sharp": {
+          "n_pairs": 512,
+          "sign": 0.9892578125,
+          "both": 0.98046875,
+          "opposite": 0.982421875,
+          "error": 2.324503732929564,
+          "swap_sign": 0.0107421875,
+          "correct_pairs": 502
+        },
+        "focus": {
+          "n_pairs": 512,
+          "sign": 1.0,
+          "both": 1.0,
+          "opposite": 1.0,
+          "error": 1.600497173611777,
+          "swap_sign": 0.0,
+          "correct_pairs": 512
+        }
+      }
+    }
+  },
+  "hunting_last_actions": {
+    "before": {
+      "n": 500,
+      "model": "a50762a03bdaa6967aee612d9279dd4d0bead2b3911a74d69884d3594e3d4b9e",
+      "success": 499,
+      "frames": 42407,
+      "groups": {
+        "both_below_one": {
+          "frames": 24903,
+          "success_steps": 462,
+          "pose_mae": [
+            2.6782372421713134,
+            0.3206211899292806,
+            4.01783420869238
+          ],
+          "episodes_with_frame": 500
+        },
+        "both_at_least_two": {
+          "frames": 8558,
+          "success_steps": 3,
+          "pose_mae": [
+            16.76045899316243,
+            42.47798367213712,
+            13.706272689803507
+          ],
+          "episodes_with_frame": 473
+        },
+        "other": {
+          "frames": 8946,
+          "success_steps": 34,
+          "pose_mae": [
+            15.744512811345903,
+            2.4723727335529047,
+            9.735930120081822
+          ],
+          "episodes_with_frame": 495
+        }
+      }
+    },
+    "sharp": {
+      "n": 500,
+      "model": "3fc875a661946170b83d9d19ea15c9bba6fabd6ef8c416efe3101e040cc4f4c2",
+      "success": 497,
+      "frames": 42249,
+      "groups": {
+        "both_below_one": {
+          "frames": 24707,
+          "success_steps": 481,
+          "pose_mae": [
+            2.362218643848974,
+            0.3770296939747731,
+            3.8636133916618363
+          ],
+          "episodes_with_frame": 500
+        },
+        "both_at_least_two": {
+          "frames": 8505,
+          "success_steps": 3,
+          "pose_mae": [
+            19.971871117182587,
+            31.332427173372565,
+            14.102520913999998
+          ],
+          "episodes_with_frame": 471
+        },
+        "other": {
+          "frames": 9037,
+          "success_steps": 13,
+          "pose_mae": [
+            18.6598592023679,
+            1.536025371100359,
+            11.5511800637619
+          ],
+          "episodes_with_frame": 497
+        }
+      }
+    },
+    "focus": {
+      "n": 500,
+      "model": "77b063f75b330c440d12d99e4e681a7b5c0d068a74cea0d70559d61fd54602cc",
+      "success": 500,
+      "frames": 24661,
+      "groups": {
+        "both_below_one": {
+          "frames": 13421,
+          "success_steps": 285,
+          "pose_mae": [
+            2.947179119657084,
+            0.36936269001174354,
+            4.024757617981254
+          ],
+          "episodes_with_frame": 500
+        },
+        "both_at_least_two": {
+          "frames": 5872,
+          "success_steps": 132,
+          "pose_mae": [
+            2.721402798614464,
+            0.5396011288939636,
+            3.086105127647554
+          ],
+          "episodes_with_frame": 468
+        },
+        "other": {
+          "frames": 5368,
+          "success_steps": 83,
+          "pose_mae": [
+            3.018515530680405,
+            0.31782148799385224,
+            4.055305944079405
+          ],
+          "episodes_with_frame": 497
+        }
+      }
+    }
+  },
+  "clear_readout_on_timeouts": {
+    "before": {
+      "model": "a50762a03bdaa6967aee612d9279dd4d0bead2b3911a74d69884d3594e3d4b9e",
+      "n": 500,
+      "first": 56000000,
+      "timeouts": 13,
+      "true_mean_last20": 0.9389854530317594,
+      "inferred_mean_last20": 0.9901165098376575,
+      "inferred_pass_last": 13,
+      "inferred_pass_any20": 13,
+      "inferred_pass_all20": 13,
+      "true_max_last20": 0.9468362328923876
+    },
+    "sharp": {
+      "model": "3fc875a661946170b83d9d19ea15c9bba6fabd6ef8c416efe3101e040cc4f4c2",
+      "n": 500,
+      "first": 56000000,
+      "timeouts": 36,
+      "true_mean_last20": 0.9382156207455419,
+      "inferred_mean_last20": 0.9915209951269203,
+      "inferred_pass_last": 36,
+      "inferred_pass_any20": 36,
+      "inferred_pass_all20": 36,
+      "true_max_last20": 0.9480293842105084
+    },
+    "focus": {
+      "model": "77b063f75b330c440d12d99e4e681a7b5c0d068a74cea0d70559d61fd54602cc",
+      "n": 500,
+      "first": 56000000,
+      "timeouts": 226,
+      "true_mean_last20": 0.9271461853656704,
+      "inferred_mean_last20": 0.988591705431604,
+      "inferred_pass_last": 225,
+      "inferred_pass_any20": 226,
+      "inferred_pass_all20": 225,
+      "true_max_last20": 0.949633151924455
+    }
+  }
+}
