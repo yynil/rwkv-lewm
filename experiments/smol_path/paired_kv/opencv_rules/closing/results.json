@@ -1,0 +1,247 @@
+{
+  "handover": {
+    "all": {
+      "boundary": {
+        "final_wins": 370,
+        "lost": 0,
+        "median_remaining_steps_to_success": 8,
+        "rescued": 80,
+        "switch_wins": 239,
+        "switched": 240
+      },
+      "eligible_at90": 351,
+      "episodes": 400,
+      "failed_after90": 81,
+      "failed_after90_back_first": 67,
+      "failed_after90_slip": 76,
+      "failed_after90_slip_in_chunk": 38,
+      "failed_after90_stall24": 25,
+      "hold_next8": 34,
+      "oracle": {
+        "final_wins": 371,
+        "lost": 0,
+        "median_remaining_steps_to_success": 5,
+        "rescued": 81,
+        "switch_wins": 351,
+        "switched": 351
+      },
+      "original_next8": 133,
+      "reached90": 371,
+      "rule_next8": 296,
+      "steps": 82693,
+      "visual": {
+        "final_wins": 373,
+        "lost": 0,
+        "median_remaining_steps_to_success": 7,
+        "rescued": 83,
+        "switch_wins": 315,
+        "switched": 315
+      },
+      "visual_gain_scene_bootstrap_95_pp": [
+        16.75,
+        24.75
+      ],
+      "wins": 290
+    },
+    "fixed": {
+      "boundary": {
+        "final_wins": 187,
+        "lost": 0,
+        "median_remaining_steps_to_success": 8.0,
+        "rescued": 42,
+        "switch_wins": 124,
+        "switched": 124
+      },
+      "eligible_at90": 174,
+      "episodes": 200,
+      "failed_after90": 42,
+      "failed_after90_back_first": 36,
+      "failed_after90_slip": 41,
+      "failed_after90_slip_in_chunk": 23,
+      "failed_after90_stall24": 12,
+      "hold_next8": 15,
+      "oracle": {
+        "final_wins": 187,
+        "lost": 0,
+        "median_remaining_steps_to_success": 5.0,
+        "rescued": 42,
+        "switch_wins": 174,
+        "switched": 174
+      },
+      "original_next8": 60,
+      "reached90": 187,
+      "rule_next8": 148,
+      "steps": 41382,
+      "visual": {
+        "final_wins": 188,
+        "lost": 0,
+        "median_remaining_steps_to_success": 7,
+        "rescued": 43,
+        "switch_wins": 165,
+        "switched": 165
+      },
+      "visual_gain_scene_bootstrap_95_pp": [
+        16.0,
+        27.5
+      ],
+      "wins": 145
+    },
+    "reserved": {
+      "boundary": {
+        "final_wins": 183,
+        "lost": 0,
+        "median_remaining_steps_to_success": 8,
+        "rescued": 38,
+        "switch_wins": 115,
+        "switched": 116
+      },
+      "eligible_at90": 177,
+      "episodes": 200,
+      "failed_after90": 39,
+      "failed_after90_back_first": 31,
+      "failed_after90_slip": 35,
+      "failed_after90_slip_in_chunk": 15,
+      "failed_after90_stall24": 13,
+      "hold_next8": 19,
+      "oracle": {
+        "final_wins": 184,
+        "lost": 0,
+        "median_remaining_steps_to_success": 5,
+        "rescued": 39,
+        "switch_wins": 177,
+        "switched": 177
+      },
+      "original_next8": 73,
+      "reached90": 184,
+      "rule_next8": 148,
+      "steps": 41311,
+      "visual": {
+        "final_wins": 185,
+        "lost": 0,
+        "median_remaining_steps_to_success": 7.0,
+        "rescued": 40,
+        "switch_wins": 150,
+        "switched": 150
+      },
+      "visual_gain_scene_bootstrap_95_pp": [
+        14.5,
+        25.5
+      ],
+      "wins": 145
+    }
+  },
+  "rules": {
+    "base": {
+      "fixed": {
+        "reached90": 100,
+        "slips": 0,
+        "steps": 3717,
+        "wins": 100
+      },
+      "reserved": {
+        "reached90": 100,
+        "slips": 0,
+        "steps": 3616,
+        "wins": 100
+      }
+    },
+    "depth": {
+      "fixed": {
+        "reached90": 100,
+        "slips": 0,
+        "steps": 5439,
+        "wins": 100
+      },
+      "reserved": {
+        "reached90": 100,
+        "slips": 0,
+        "steps": 6186,
+        "wins": 100
+      }
+    },
+    "no_cap": {
+      "fixed": {
+        "reached90": 100,
+        "slips": 0,
+        "steps": 3636,
+        "wins": 100
+      },
+      "reserved": {
+        "reached90": 100,
+        "slips": 0,
+        "steps": 3587,
+        "wins": 100
+      }
+    },
+    "no_lag": {
+      "fixed": {
+        "reached90": 100,
+        "slips": 59,
+        "steps": 10106,
+        "wins": 98
+      },
+      "reserved": {
+        "reached90": 100,
+        "slips": 65,
+        "steps": 11042,
+        "wins": 99
+      }
+    },
+    "no_release": {
+      "fixed": {
+        "reached90": 100,
+        "slips": 0,
+        "steps": 3708,
+        "wins": 100
+      },
+      "reserved": {
+        "reached90": 100,
+        "slips": 0,
+        "steps": 3616,
+        "wins": 100
+      }
+    },
+    "no_torque": {
+      "fixed": {
+        "reached90": 7,
+        "slips": 1,
+        "steps": 28893,
+        "wins": 6
+      },
+      "reserved": {
+        "reached90": 6,
+        "slips": 4,
+        "steps": 29652,
+        "wins": 3
+      }
+    },
+    "ranking": {
+      "fixed": {
+        "reached90": 26,
+        "slips": 12,
+        "steps": 28729,
+        "wins": 13
+      },
+      "reserved": {
+        "reached90": 19,
+        "slips": 6,
+        "steps": 28932,
+        "wins": 12
+      }
+    },
+    "shift": {
+      "fixed": {
+        "reached90": 92,
+        "slips": 66,
+        "steps": 26284,
+        "wins": 14
+      },
+      "reserved": {
+        "reached90": 95,
+        "slips": 71,
+        "steps": 26847,
+        "wins": 12
+      }
+    }
+  }
+}
